@@ -1,0 +1,94 @@
+{
+  "row": 32,
+  "kind": "query",
+  "name": "labor_jobs",
+  "document": "labor_jobs",
+  "url": "https://developer.shiphero.com/schema/queries/labor-jobs.html",
+  "example": "https://developer.shiphero.com/schema/queries/labor-jobs.html#query",
+  "official_query": "query labor_jobs(\n  $warehouse_id: String!,\n  $first: Int,\n  $cursor: String,\n  $analyze: Boolean\n) {\n  labor_jobs(\n    warehouse_id: $warehouse_id,\n    first: $first,\n    cursor: $cursor,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...LaborJobPageFragment+\n    \n      edges {\n        ...LaborJobEdgeFragment+\n      \n        node {\n          ...LaborJobFragment+\n        \n          id\n          type\n          name\n          activated\n          parent_job {\n            ...LaborJobReferenceFragment+\n          \n            id\n            name\n            type\n            parent_job {\n              ...LaborJobReferenceFragment\n            }\n          }\n          subjobs {\n            ...LaborJobReferenceFragment+\n          \n            id\n            name\n            type\n            parent_job {\n              ...LaborJobReferenceFragment\n            }\n          }\n          created_at\n          updated_at\n        }\n      }\n      page_info {\n        ...WorkforceHeroPageInfoFragment+\n      \n        has_next_page\n        has_previous_page\n        start_cursor\n        end_cursor\n      }\n    }\n  }\n}",
+  "blocks": [
+    "warehouse_id",
+    "String",
+    "first",
+    "Int",
+    "cursor",
+    "String",
+    "analyze",
+    "Boolean",
+    "query labor_jobs(\n  $warehouse_id: String!,\n  $first: Int,\n  $cursor: String,\n  $analyze: Boolean\n) {\n  labor_jobs(\n    warehouse_id: $warehouse_id,\n    first: $first,\n    cursor: $cursor,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...LaborJobPageFragment+\n    \n      edges {\n        ...LaborJobEdgeFragment+\n      \n        node {\n          ...LaborJobFragment+\n        \n          id\n          type\n          name\n          activated\n          parent_job {\n            ...LaborJobReferenceFragment+\n          \n            id\n            name\n            type\n            parent_job {\n              ...LaborJobReferenceFragment\n            }\n          }\n          subjobs {\n            ...LaborJobReferenceFragment+\n          \n            id\n            name\n            type\n            parent_job {\n              ...LaborJobReferenceFragment\n            }\n          }\n          created_at\n          updated_at\n        }\n      }\n      page_info {\n        ...WorkforceHeroPageInfoFragment+\n      \n        has_next_page\n        has_previous_page\n        start_cursor\n        end_cursor\n      }\n    }\n  }\n}",
+    "{\n  \"warehouse_id\": \"V2FyZWhvdXNlOjEyMzQ=\",\n  \"first\": 50,\n  \"cursor\": \"eyJwYWdlIjoyfQ==\",\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"labor_jobs\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": {id: \"TGFib3JKb2JQYWdlOjEyMzQ=\"}\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "labor_jobs",
+    "definitions": [
+      {
+        "name": "labor_jobs",
+        "kind": "query",
+        "args": [
+          {
+            "name": "warehouse_id",
+            "type": "String!",
+            "description": "Base64-encoded public API warehouse ID. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+          },
+          {
+            "name": "first",
+            "type": "Int",
+            "description": "Page size (workforce_hero cursor pagination). Defaults to 20. Example: 50"
+          },
+          {
+            "name": "cursor",
+            "type": "String",
+            "description": "Cursor returned by a previous page. Example: \"eyJwYWdlIjoyfQ==\""
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "LaborJobsResult",
+        "description": "Returns a paginated list of top-level active jobs in a warehouse. Example: {id: \"V2FyZWhvdXNlOjEyMzQ=\", identifier: \"Primary Warehouse\"}. Please note that this query is EXPERIMENTAL and may be changed, renamed, or removed without notice. For that reason, it must not be used for integrations."
+      },
+      {
+        "name": "LaborJobsResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "LaborJobPage",
+            "description": "Labor jobs result returned by this query. Example: {id: \"TGFib3JKb2JQYWdlOjEyMzQ=\"}"
+          }
+        ]
+      },
+      {
+        "name": "LaborJobPage",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "edges",
+            "type": "[LaborJobEdge]",
+            "description": "Connection edges containing records and cursors for pagination. Example: [{id: \"TGFib3JKb2JFZGdlOjEyMzQ=\"}]"
+          },
+          {
+            "name": "page_info",
+            "type": "WorkforceHeroPageInfo",
+            "description": "Pagination metadata for this connection. Example: {id: \"V29ya2ZvcmNlSGVyb1BhZ2VJbmZvOjEyMzQ=\"}"
+          }
+        ],
+        "description": "A pass-through page mirroring workforce_hero's getJobs connection."
+      }
+    ],
+    "examples": []
+  }
+}

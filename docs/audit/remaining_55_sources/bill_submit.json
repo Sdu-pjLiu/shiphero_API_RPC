@@ -1,0 +1,49 @@
+{
+  "row": 89,
+  "kind": "mutation",
+  "name": "bill_submit",
+  "document": "bill_submit",
+  "url": "https://developer.shiphero.com/schema/mutations/bill-submit.html",
+  "example": "https://developer.shiphero.com/schema/mutations/bill-submit.html#mutation",
+  "official_query": "mutation bill_submit(\n  $data: SubmitBillInput!\n) {\n  bill_submit(\n    data: $data\n  ) {\n    request_id\n    complexity\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation bill_submit(\n  $data: SubmitBillInput!\n) {\n  bill_submit(\n    data: $data\n  ) {\n    request_id\n    complexity\n  }\n}",
+    "{\n  \"data\": {\n    \"customer_account_id\": \"QWNjb3VudDoxMjM0\",\n    \"id\": \"QmlsbDoxMjM0\"\n  }\n}",
+    "{\n  \"data\": {\n    \"bill_submit\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "bill_submit",
+    "definitions": [
+      {
+        "name": "bill_submit",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "SubmitBillInput!"
+          }
+        ],
+        "return_type": "MutationOutput",
+        "description": "Sends a finalized bill to the customer by email. The customer must have bill access, and each bill can be\nsubmitted only once."
+      },
+      {
+        "name": "MutationOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

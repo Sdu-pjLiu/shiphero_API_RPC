@@ -1,0 +1,179 @@
+{
+  "row": 33,
+  "kind": "query",
+  "name": "labor_units",
+  "document": "labor_units",
+  "url": "https://developer.shiphero.com/schema/queries/labor-units.html",
+  "example": "https://developer.shiphero.com/schema/queries/labor-units.html#query",
+  "official_query": "query labor_units(\n  $warehouse_id: String,\n  $analyze: Boolean\n) {\n  labor_units(\n    warehouse_id: $warehouse_id,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...LaborUnitConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...LaborUnitEdgeFragment+\n      \n        node {\n          ...BillingLaborUnitFragment+\n        \n          id\n          legacy_id\n          name\n          warehouse_id\n        }\n        cursor\n      }\n    }\n  }\n}",
+  "blocks": [
+    "warehouse_id",
+    "String",
+    "analyze",
+    "Boolean",
+    "query labor_units(\n  $warehouse_id: String,\n  $analyze: Boolean\n) {\n  labor_units(\n    warehouse_id: $warehouse_id,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...LaborUnitConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...LaborUnitEdgeFragment+\n      \n        node {\n          ...BillingLaborUnitFragment+\n        \n          id\n          legacy_id\n          name\n          warehouse_id\n        }\n        cursor\n      }\n    }\n  }\n}",
+    "{\n  \"warehouse_id\": \"V2FyZWhvdXNlOjEyMzQ=\",\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"labor_units\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": [{id: \"TGFib3JVbml0OjEyMzQ=\"}]\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "labor_units",
+    "definitions": [
+      {
+        "name": "labor_units",
+        "kind": "query",
+        "args": [
+          {
+            "name": "warehouse_id",
+            "type": "String",
+            "description": "Filter by public API warehouse ID. Use this ID field when selecting a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "LaborUnitsQueryResult",
+        "description": "Fetch labor units matching the supplied arguments. Example: {id: \"TGFib3JVbml0c1F1ZXJ5UmVzdWx0OjEyMzQ=\"}"
+      },
+      {
+        "name": "LaborUnitsQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "LaborUnitConnection",
+            "description": "Paginated labor units returned by this query. Example: [{id: \"TGFib3JVbml0OjEyMzQ=\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "LaborUnitConnection",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "pageInfo",
+            "type": "PageInfo!",
+            "description": "Pagination data for this connection."
+          },
+          {
+            "name": "edges",
+            "type": "[LaborUnitEdge]!",
+            "description": "Contains the nodes in this connection."
+          }
+        ]
+      },
+      {
+        "name": "LaborUnitEdge",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "node",
+            "type": "BillingLaborUnit",
+            "description": "The item at the end of the edge"
+          },
+          {
+            "name": "cursor",
+            "type": "String!",
+            "description": "A cursor for use in pagination"
+          }
+        ],
+        "description": "A Relay edge containing a `LaborUnit` and its cursor."
+      },
+      {
+        "name": "BillingLaborUnit",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "description": "Human-readable name for this labor unit. Example: \"Acme Corp\""
+          },
+          {
+            "name": "warehouse_id",
+            "type": "String",
+            "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+          }
+        ]
+      },
+      {
+        "name": "PageInfo",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "hasNextPage",
+            "type": "Boolean!",
+            "description": "When paginating forwards, are there more items?"
+          },
+          {
+            "name": "hasPreviousPage",
+            "type": "Boolean!",
+            "description": "When paginating backwards, are there more items?"
+          },
+          {
+            "name": "startCursor",
+            "type": "String",
+            "description": "When paginating backwards, the cursor to continue."
+          },
+          {
+            "name": "endCursor",
+            "type": "String",
+            "description": "When paginating forwards, the cursor to continue."
+          }
+        ],
+        "description": "The Relay compliant `PageInfo` type, containing data necessary to paginate this connection."
+      }
+    ],
+    "examples": [
+      {
+        "name": "minimal",
+        "document": "query LaborUnits($first: Int) { labor_units { request_id complexity data(first: $first) { pageInfo { hasNextPage endCursor } edges { node { id name warehouse_id } } } } }",
+        "variables": {
+          "first": 10
+        }
+      }
+    ]
+  }
+}

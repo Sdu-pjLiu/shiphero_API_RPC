@@ -1,0 +1,97 @@
+query bills(
+  $from_date: ISODateTime
+  $to_date: ISODateTime
+  $status: String
+  $customer_account_id: String
+  $out_of_date: Boolean
+  $analyze: Boolean
+) {
+  bills(
+    from_date: $from_date
+    to_date: $to_date
+    status: $status
+    customer_account_id: $customer_account_id
+    out_of_date: $out_of_date
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data { ...BillConnectionFields }
+  }
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment FeeCategoryTotalFields on FeeCategoryTotal {
+  id
+  legacy_id
+  amount
+  label
+  category
+  quantity
+}
+
+fragment FeeCategoryTotalEdgeFields on FeeCategoryTotalEdge {
+  node { ...FeeCategoryTotalFields }
+  cursor
+}
+
+fragment FeeCategoryTotalPageFields on FeeCategoryTotalConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...FeeCategoryTotalEdgeFields }
+}
+
+fragment BillExportsFields on BillExports {
+  id
+  legacy_id
+  status
+  file_type
+  created_at
+  file_url
+}
+
+fragment BillExportsEdgeFields on BillExportsEdge {
+  node { ...BillExportsFields }
+  cursor
+}
+
+fragment BillExportsPageFields on BillExportsConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...BillExportsEdgeFields }
+}
+
+fragment BillingPeriodFields on BillingPeriod {
+  start
+  end
+}
+
+fragment BillFields on Bill {
+  id
+  legacy_id
+  status
+  customer_name
+  profile_name
+  created_at
+  due_date
+  amount
+  totals { ...FeeCategoryTotalPageFields }
+  bill_exports { ...BillExportsPageFields }
+  billing_period { ...BillingPeriodFields }
+  billing_frequency
+  out_of_date
+}
+
+fragment BillEdgeFields on BillEdge {
+  node { ...BillFields }
+  cursor
+}
+
+fragment BillConnectionFields on BillConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...BillEdgeFields }
+}

@@ -1,0 +1,332 @@
+{
+  "name": "wholesale_order_fulfill",
+  "definitions": [
+    {
+      "name": "wholesale_order_fulfill",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "FulfillWholesaleOrderInput!"
+        }
+      ],
+      "return_type": "WholesaleOrderMutationOutput",
+      "description": "Fulfills the pending shipment of a wholesale order. The order must have exactly one pending shipment."
+    },
+    {
+      "name": "WholesaleOrderMutationOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "wholesale_order",
+          "type": "WholesaleOrder",
+          "description": "Wholesale order returned by this operation. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        }
+      ]
+    },
+    {
+      "name": "WholesaleOrder",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "version",
+          "type": "WholesaleOrderVersion",
+          "description": "Version for this wholesale order. Example: \"V2\""
+        },
+        {
+          "name": "fulfillment_flow",
+          "type": "WholesaleFulfillmentFlowOptions",
+          "description": "Fulfillment flow for this wholesale order. Example: \"OUTBOUND\""
+        },
+        {
+          "name": "shipping_option",
+          "type": "WholesaleShippingOptions",
+          "description": "Shipping option for this wholesale order. Example: \"LTL\""
+        },
+        {
+          "name": "staging_location_id",
+          "type": "Int",
+          "description": "Public API staging location ID that identifies the related record. Example: 1234"
+        },
+        {
+          "name": "picking_flow",
+          "type": "WholesaleOrderPickingFlow",
+          "description": "Picking flow for this wholesale order. Example: \"PICK_TO_TOTE\""
+        },
+        {
+          "name": "outbound_progress",
+          "type": "WholesaleOrderOutboundProgress",
+          "description": "Outbound progress for this wholesale order. Example: \"NOT_STARTED\""
+        },
+        {
+          "name": "pickup_date",
+          "type": "ISODateTime",
+          "description": "Pickup date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "status",
+          "type": "WholesaleOrderStatus",
+          "description": "Current status; use the API status values returned by this field when filtering or updating. Example: \"pending\""
+        },
+        {
+          "name": "status_message",
+          "type": "String",
+          "description": "Status message for this wholesale order. Example: \"pending\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Last update of the wholesale order record itself, as an ISO-8601 datetime returned in UTC. This is the timestamp that the wholesale_orders updated_from/updated_to filters use. Persisted changes to the wholesale order record, such as status changes, update it. Changes confined to related records may not update it: the underlying order, wholesale line items, shipping details, and attribute-backed fields such as order_type or reference_fields are stored separately. It is not a last-modified time for the whole order. For the underlying order's timestamp, use order.updated_at. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "preparation_date",
+          "type": "ISODateTime",
+          "description": "Preparation date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "is_packed_externally",
+          "type": "Boolean",
+          "description": "Indicates whether the wholesale order was fulfilled as externally packed. Example: true"
+        },
+        {
+          "name": "packing_layout",
+          "type": "GenericScalar",
+          "description": "We will return this field only after the packing layout is completely defined, which happens once the order is in 'packed' status or has moved further along in the processing line. Example: {\"containers\": [{\"type\": \"Box\", \"details\": {\"container_number\": 1, \"lpn_barcode\": \"LPN-000123\"}}]}"
+        },
+        {
+          "name": "order_type",
+          "type": "String",
+          "description": "Order type for this wholesale order. Example: \"retail\""
+        },
+        {
+          "name": "gs1_labels_required",
+          "type": "Boolean",
+          "description": "Whether GS1 carton labels are required for this wholesale order. Example: true"
+        },
+        {
+          "name": "trading_partner_id",
+          "type": "String",
+          "description": "Public API trading partner ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "trading_partner_name",
+          "type": "String",
+          "description": "Trading partner name for this wholesale order. Example: \"SO-100045\""
+        },
+        {
+          "name": "store_location_number",
+          "type": "String",
+          "description": "Store location number for this wholesale order. Example: \"STORE-100\""
+        },
+        {
+          "name": "store_address1",
+          "type": "String",
+          "description": "Store address1 for this wholesale order. Example: \"123 Fulfillment Ave\""
+        },
+        {
+          "name": "store_city",
+          "type": "String",
+          "description": "Store city for this wholesale order. Example: \"New York\""
+        },
+        {
+          "name": "store_country",
+          "type": "String",
+          "description": "Store country for this wholesale order. Example: \"US\""
+        },
+        {
+          "name": "store_state",
+          "type": "String",
+          "description": "Store state for this wholesale order. Example: \"NY\""
+        },
+        {
+          "name": "store_zip",
+          "type": "String",
+          "description": "Store zip for this wholesale order. Example: \"10001\""
+        },
+        {
+          "name": "distribution_center",
+          "type": "String",
+          "description": "Distribution center for this wholesale order. Example: \"DC-East\""
+        },
+        {
+          "name": "distribution_center_number",
+          "type": "String",
+          "description": "Distribution center number for this wholesale order. Example: \"DC-01\""
+        },
+        {
+          "name": "purchase_order_type",
+          "type": "String",
+          "description": "Purchase order type for this wholesale order. Example: \"standard\""
+        },
+        {
+          "name": "vendor",
+          "type": "String",
+          "description": "Vendor associated with this wholesale order. Example: \"Acme Supplies\""
+        },
+        {
+          "name": "vendor_id",
+          "type": "String",
+          "description": "Public API vendor ID that identifies the related record. Example: \"VmVuZG9yOjEyMzQ=\""
+        },
+        {
+          "name": "requested_delivery_date",
+          "type": "ISODateTime",
+          "description": "Requested delivery date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "ship_not_before_date",
+          "type": "ISODateTime",
+          "description": "Ship not before date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "ship_no_later_than_date",
+          "type": "ISODateTime",
+          "description": "Ship no later than date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "depositor_order_number",
+          "type": "String",
+          "description": "Depositor order number for this wholesale order. Example: \"SO-100045\""
+        },
+        {
+          "name": "department",
+          "type": "String",
+          "description": "Department for this wholesale order. Example: \"Apparel\""
+        },
+        {
+          "name": "department_number",
+          "type": "String",
+          "description": "Department number for this wholesale order. Example: \"42\""
+        },
+        {
+          "name": "customer_po_number",
+          "type": "String",
+          "description": "Customer PO number for this wholesale order. Example: \"PO-12345\""
+        },
+        {
+          "name": "division",
+          "type": "String",
+          "description": "Division for this wholesale order. Example: \"North\""
+        },
+        {
+          "name": "service_level",
+          "type": "String",
+          "description": "Service level for this wholesale order. Example: \"standard\""
+        },
+        {
+          "name": "internal_supplier_number",
+          "type": "String",
+          "description": "Internal supplier number for this wholesale order. Example: \"SUP-1001\""
+        },
+        {
+          "name": "terms_of_sale",
+          "type": "String",
+          "description": "Terms of sale for this wholesale order. Example: \"NET30\""
+        },
+        {
+          "name": "retailer_notes",
+          "type": "String",
+          "description": "Retailer notes for this wholesale order. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "quote_number",
+          "type": "String",
+          "description": "Quote number for this wholesale order. Example: \"Q-100045\""
+        },
+        {
+          "name": "sales_requirement_code",
+          "type": "String",
+          "description": "Sales requirement code for this wholesale order. Example: \"STANDARD\""
+        },
+        {
+          "name": "reference_fields",
+          "type": "JSONObjectScalar",
+          "description": "JSON object containing reference fields for this wholesale order. Example: {\"reference_id\": \"REF-100045\", \"notes\": \"Fragile\"}"
+        },
+        {
+          "name": "order_id",
+          "type": "String",
+          "description": "Public API order ID associated with this wholesale order. Example: \"T3JkZXI6MTIzNA==\""
+        },
+        {
+          "name": "order",
+          "type": "Order",
+          "description": "Order associated with this wholesale order. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        },
+        {
+          "name": "wholesale_shipping_details",
+          "type": "[WholesaleShippingDetails]",
+          "description": "List of wholesale shipping details for this wholesale order. Example: [{id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}]"
+        },
+        {
+          "name": "wholesale_line_items",
+          "type": "WholesaleLineItemsQuerySpecConnection",
+          "description": "Wholesale line items for this wholesale order. Example: [{sku: \"BLUE-TEE-M\", quantity: 2}]",
+          "args": [
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "search",
+              "type": "GenericScalar"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FulfillWholesaleOrderInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "order_id",
+          "type": "String!",
+          "description": "Public API order ID for the wholesale order to update. Example: \"T3JkZXI6MTIzNA==\""
+        },
+        {
+          "name": "is_packed_externally",
+          "type": "Boolean!",
+          "description": "If true, the order is going to be packed externally. Example: true"
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

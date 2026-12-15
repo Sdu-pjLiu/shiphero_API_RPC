@@ -1,0 +1,50 @@
+{
+  "name": "wholesale_order_print_manual_picking_sheet",
+  "definitions": [
+    {
+      "name": "wholesale_order_print_manual_picking_sheet",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "WholesaleOrderPrintManualPickingSheetInput!"
+        }
+      ],
+      "return_type": "WholesaleOrderPrintManualPickingSheetOutput",
+      "description": "Generates the manual picking sheet for a wholesale order and returns its URL."
+    },
+    {
+      "name": "WholesaleOrderPrintManualPickingSheetOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "picking_sheet_url",
+          "type": "String!",
+          "description": "URL of the picking sheet. Example: \"https://example.com/resource\""
+        }
+      ]
+    },
+    {
+      "name": "WholesaleOrderPrintManualPickingSheetInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "order_id",
+          "type": "String!",
+          "description": "Public API order ID for the wholesale order to update. Example: \"T3JkZXI6MTIzNA==\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

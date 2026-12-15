@@ -1,0 +1,260 @@
+{
+  "name": "location_update",
+  "definitions": [
+    {
+      "name": "location_update",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "UpdateLocationInput!"
+        }
+      ],
+      "return_type": "LocationOutput",
+      "description": "Updates an existing warehouse location, such as its zone, type, pickable or sellable flags, or size."
+    },
+    {
+      "name": "LocationOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "location",
+          "type": "Location",
+          "description": "Location for this location. Example: {id: \"TG9jYXRpb246MTIzNA==\", name: \"A01-01-01\"}"
+        }
+      ]
+    },
+    {
+      "name": "Location",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"TG9jYXRpb246MTIzNA==\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "type",
+          "type": "LocationType",
+          "description": "Type for this location. Example: {id: \"TG9jYXRpb246MTIzNA==\", name: \"A01-01-01\"}"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "Human-readable name for this location. Example: \"A01-01-01\""
+        },
+        {
+          "name": "zone",
+          "type": "String",
+          "description": "Zone for this location. Example: \"A\""
+        },
+        {
+          "name": "pickable",
+          "type": "Boolean",
+          "description": "Whether inventory in this location can be picked for fulfillment. Example: true"
+        },
+        {
+          "name": "sellable",
+          "type": "Boolean",
+          "description": "Whether inventory in this location counts toward sellable availability. Example: true"
+        },
+        {
+          "name": "is_hospital",
+          "type": "Boolean",
+          "description": "Whether this location is currently marked as a hospital location. Example: true"
+        },
+        {
+          "name": "staging",
+          "type": "Boolean",
+          "description": "Indicates if this location is designated as a staging area for wholesale orders. Requires wholesale feature to be enabled for your account. Example: true"
+        },
+        {
+          "name": "is_cart",
+          "type": "Boolean",
+          "description": "Whether this location is cart. Example: true"
+        },
+        {
+          "name": "pick_priority",
+          "type": "Int",
+          "description": "Pick priority as a numeric value. Example: 1"
+        },
+        {
+          "name": "dimensions",
+          "type": "Dimensions",
+          "description": "Package or item dimensions. Length, width, and height are in inches unless account or carrier configuration specifies another unit. Example: {length: 12.5, width: 8.0, height: 4.0}"
+        },
+        {
+          "name": "length",
+          "type": "String",
+          "description": "Length as a decimal number in inches unless the account or carrier configuration specifies another unit. Example: \"default\""
+        },
+        {
+          "name": "width",
+          "type": "String",
+          "description": "Width as a decimal number in inches unless the account or carrier configuration specifies another unit. Example: \"default\""
+        },
+        {
+          "name": "height",
+          "type": "String",
+          "description": "Height as a decimal number in inches unless the account or carrier configuration specifies another unit. Example: \"default\""
+        },
+        {
+          "name": "max_weight",
+          "type": "String",
+          "description": "Max weight for this location. Deprecated; see the deprecation reason for current behavior. Example: \"1.25\""
+        },
+        {
+          "name": "temperature",
+          "type": "String",
+          "description": "Temperature for this location. Example: \"4.5\""
+        },
+        {
+          "name": "products",
+          "type": "ProductConnection",
+          "description": "List of products associated with this location. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]",
+          "args": [
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        },
+        {
+          "name": "last_counted",
+          "type": "ISODateTime",
+          "description": "Last counted as an ISO-8601 datetime, returned in UTC unless otherwise noted. Deprecated; see the deprecation reason for current behavior. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "expiration_lots",
+          "type": "LotConnection",
+          "description": "Expiration lots for this location. Example: [{id: \"TG9jYXRpb246MTIzNA==\", name: \"A01-01-01\"}]",
+          "args": [
+            {
+              "name": "customer_account_id",
+              "type": "String",
+              "description": "Filter by 3PL child/customer account ID; omit to use the authenticated account. Example: \"QWNjb3VudDoxMjM0\""
+            },
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UpdateLocationInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "location_id",
+          "type": "String!",
+          "description": "Public API location ID for the location to update. Example: \"TG9jYXRpb246MTIzNA==\""
+        },
+        {
+          "name": "zone",
+          "type": "String",
+          "description": "Zone for this location. Example: \"A\""
+        },
+        {
+          "name": "location_type_id",
+          "type": "String",
+          "description": "Public API location type ID that identifies the related record. Example: \"TG9jYXRpb25UeXBlOjEyMzQ=\""
+        },
+        {
+          "name": "pickable",
+          "type": "Boolean",
+          "description": "Whether inventory in this location can be picked for fulfillment. Example: true"
+        },
+        {
+          "name": "sellable",
+          "type": "Boolean",
+          "description": "Whether inventory in this location counts toward sellable availability. Example: true"
+        },
+        {
+          "name": "is_cart",
+          "type": "Boolean",
+          "description": "Whether this location is cart. Example: true"
+        },
+        {
+          "name": "pick_priority",
+          "type": "Int",
+          "description": "Pick priority as a numeric value. Example: 1"
+        },
+        {
+          "name": "dimensions",
+          "type": "DimensionsInput",
+          "description": "Package or item dimensions. Length, width, and height are in inches unless account or carrier configuration specifies another unit. Example: {length: 12.5, width: 8.0, height: 4.0}"
+        },
+        {
+          "name": "temperature",
+          "type": "String",
+          "description": "Temperature for this location. Example: \"4.5\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

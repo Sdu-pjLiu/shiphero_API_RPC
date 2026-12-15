@@ -1,0 +1,54 @@
+{
+  "row": 175,
+  "kind": "mutation",
+  "name": "tote_delete",
+  "document": "tote_delete",
+  "url": "https://developer.shiphero.com/schema/mutations/tote-delete.html",
+  "example": "https://developer.shiphero.com/schema/mutations/tote-delete.html#mutation",
+  "official_query": "mutation tote_delete(\n  $data: DeleteToteInput!\n) {\n  tote_delete(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation tote_delete(\n  $data: DeleteToteInput!\n) {\n  tote_delete(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+    "{\n  \"data\": {\n    \"customer_account_id\": \"QWNjb3VudDoxMjM0\",\n    \"tote_id\": \"VG90ZToxMjM0\"\n  }\n}",
+    "{\n  \"data\": {\n    \"tote_delete\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"ok\": true\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "tote_delete",
+    "definitions": [
+      {
+        "name": "tote_delete",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "DeleteToteInput!"
+          }
+        ],
+        "return_type": "DeleteToteOutput",
+        "description": "Deletes a tote. Fails if the tote still has current picks."
+      },
+      {
+        "name": "DeleteToteOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "ok",
+            "type": "Boolean",
+            "description": "True when the mutation completed successfully. Example: true"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

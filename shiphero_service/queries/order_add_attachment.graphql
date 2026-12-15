@@ -1,0 +1,20 @@
+mutation order_add_attachment($data: OrderAddAttachmentInput!) {
+  order_add_attachment(data: $data) {
+    request_id
+    complexity
+    attachment { ...OrderAttachmentFields }
+  }
+}
+
+fragment OrderAttachmentFields on OrderAttachment {
+  id
+  legacy_id
+  order_id
+  account_id
+  description
+  url
+  filename
+  file_type
+  file_size
+  created_at
+}

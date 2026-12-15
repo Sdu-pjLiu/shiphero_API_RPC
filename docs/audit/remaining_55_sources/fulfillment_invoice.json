@@ -1,0 +1,270 @@
+{
+  "row": 18,
+  "kind": "query",
+  "name": "fulfillment_invoice",
+  "document": "fulfillment_invoice",
+  "url": "https://developer.shiphero.com/schema/queries/fulfillment-invoice.html",
+  "example": "https://developer.shiphero.com/schema/queries/fulfillment-invoice.html#query",
+  "official_query": "query fulfillment_invoice(\n  $id: String,\n  $analyze: Boolean\n) {\n  fulfillment_invoice(\n    id: $id,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...FulfillmentInvoiceFragment+\n    \n      id\n      legacy_id\n      stripe_charge_id\n      stripe_invoice_id\n      stripe_invoice_number\n      stripe_invoice_status\n      stripe_invoice_url\n      stripe_next_payment_attempt\n      account_id\n      cc_info\n      amount\n      created_at\n      shipping_items {\n        ...FulfillmentInvoiceShippingItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceShippingItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceShippingItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            invoice_id\n            order_id\n            shipment_id\n            shipping_label_id\n            amount\n            shipping_rate\n            processing_fee\n            picking_fee\n            overcharge_fee\n            created_at\n          }\n          cursor\n        }\n      }\n      inbound_shipping_items {\n        ...FulfillmentInvoiceInboundShippingItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceInboundShippingItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceInboundShippingItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            invoice_id\n            purchase_order_id\n            shipment_id\n            shipping_label_id\n            amount\n            cost\n            created_at\n          }\n          cursor\n        }\n      }\n      returns_items {\n        ...FulfillmentInvoiceReturnItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceReturnItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceReturnItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            invoice_id\n            order_id\n            rma_id\n            rma_label_id\n            amount\n            shipping_rate\n            picking_fee\n            inspection_fee\n            restocking_fee\n            created_at\n          }\n          cursor\n        }\n      }\n      returns_fulfillment_items {\n        ...FulfillmentInvoiceReturnFulfillmentItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceReturnFulfillmentItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceReturnFulfillmentItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            invoice_id\n            order_id\n            rma_id\n            rma_label_id\n            amount\n            sub_total_amount\n            picking_fee\n            inspection_fee\n            restocking_fee\n            fulfillment_taxes\n            created_at\n          }\n          cursor\n        }\n      }\n      storage_items {\n        ...FulfillmentInvoiceStorageItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceStorageItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceStorageItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            warehouse_id\n            invoice_id\n            amount\n            created_at\n          }\n          cursor\n        }\n      }\n    }\n  }\n}",
+  "blocks": [
+    "id",
+    "String",
+    "analyze",
+    "Boolean",
+    "query fulfillment_invoice(\n  $id: String,\n  $analyze: Boolean\n) {\n  fulfillment_invoice(\n    id: $id,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...FulfillmentInvoiceFragment+\n    \n      id\n      legacy_id\n      stripe_charge_id\n      stripe_invoice_id\n      stripe_invoice_number\n      stripe_invoice_status\n      stripe_invoice_url\n      stripe_next_payment_attempt\n      account_id\n      cc_info\n      amount\n      created_at\n      shipping_items {\n        ...FulfillmentInvoiceShippingItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceShippingItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceShippingItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            invoice_id\n            order_id\n            shipment_id\n            shipping_label_id\n            amount\n            shipping_rate\n            processing_fee\n            picking_fee\n            overcharge_fee\n            created_at\n          }\n          cursor\n        }\n      }\n      inbound_shipping_items {\n        ...FulfillmentInvoiceInboundShippingItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceInboundShippingItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceInboundShippingItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            invoice_id\n            purchase_order_id\n            shipment_id\n            shipping_label_id\n            amount\n            cost\n            created_at\n          }\n          cursor\n        }\n      }\n      returns_items {\n        ...FulfillmentInvoiceReturnItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceReturnItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceReturnItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            invoice_id\n            order_id\n            rma_id\n            rma_label_id\n            amount\n            shipping_rate\n            picking_fee\n            inspection_fee\n            restocking_fee\n            created_at\n          }\n          cursor\n        }\n      }\n      returns_fulfillment_items {\n        ...FulfillmentInvoiceReturnFulfillmentItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceReturnFulfillmentItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceReturnFulfillmentItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            invoice_id\n            order_id\n            rma_id\n            rma_label_id\n            amount\n            sub_total_amount\n            picking_fee\n            inspection_fee\n            restocking_fee\n            fulfillment_taxes\n            created_at\n          }\n          cursor\n        }\n      }\n      storage_items {\n        ...FulfillmentInvoiceStorageItemConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FulfillmentInvoiceStorageItemEdgeFragment+\n        \n          node {\n            ...FulfillmentInvoiceStorageItemFragment+\n          \n            id\n            legacy_id\n            account_id\n            warehouse_id\n            invoice_id\n            amount\n            created_at\n          }\n          cursor\n        }\n      }\n    }\n  }\n}",
+    "{\n  \"id\": \"UmVjb3JkOjEyMzQ=\",\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"fulfillment_invoice\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": {id: \"RnVsZmlsbG1lbnRJbnZvaWNlOjEyMzQ=\"}\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "fulfillment_invoice",
+    "definitions": [
+      {
+        "name": "fulfillment_invoice",
+        "kind": "query",
+        "args": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Filter by ID; pass the public API ID unless the field name says legacy ID. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "FulfillmentInvoiceQueryResult",
+        "description": "Fetch fulfillment invoice records matching the supplied arguments. Example: {id: \"RnVsZmlsbG1lbnRJbnZvaWNlUXVlcnlSZXN1bHQ6MTIzNA==\"}"
+      },
+      {
+        "name": "FulfillmentInvoiceQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "FulfillmentInvoice",
+            "description": "Fulfillment invoice returned by this query. Example: {id: \"RnVsZmlsbG1lbnRJbnZvaWNlOjEyMzQ=\"}"
+          }
+        ]
+      },
+      {
+        "name": "FulfillmentInvoice",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "stripe_charge_id",
+            "type": "String",
+            "description": "Public API stripe charge ID that identifies the related record. Example: \"Q2hhcmdlOjEyMzQ=\""
+          },
+          {
+            "name": "stripe_invoice_id",
+            "type": "String",
+            "description": "Public API stripe invoice ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "stripe_invoice_number",
+            "type": "String",
+            "description": "Stripe invoice number for this fulfillment invoice. Example: \"INV-100045\""
+          },
+          {
+            "name": "stripe_invoice_status",
+            "type": "String",
+            "description": "Current stripe invoice status; use the API status values returned by this field when filtering or updating. Example: \"pending\""
+          },
+          {
+            "name": "stripe_invoice_url",
+            "type": "String",
+            "description": "URL for the stripe invoice URL resource. Example: \"https://example.com/resource\""
+          },
+          {
+            "name": "stripe_next_payment_attempt",
+            "type": "ISODateTime",
+            "description": "Stripe next payment attempt as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "account_id",
+            "type": "String",
+            "description": "Public API account ID that identifies the related record. Example: \"QWNjb3VudDoxMjM0\""
+          },
+          {
+            "name": "cc_info",
+            "type": "String",
+            "description": "Cc info for this fulfillment invoice. Example: \"INV-100045\""
+          },
+          {
+            "name": "amount",
+            "type": "String",
+            "description": "Monetary amount as a decimal value in the record currency; not cents. Example: \"19.99\""
+          },
+          {
+            "name": "created_at",
+            "type": "ISODateTime",
+            "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "shipping_items",
+            "type": "FulfillmentInvoiceShippingItemConnection",
+            "description": "Shipping items for this fulfillment invoice. Example: [{id: \"RnVsZmlsbG1lbnRJbnZvaWNlU2hpcHBpbmdJdGVtOjEyMzQ=\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          },
+          {
+            "name": "inbound_shipping_items",
+            "type": "FulfillmentInvoiceInboundShippingItemConnection",
+            "description": "Inbound shipping items for this fulfillment invoice. Example: [{id: \"RnVsZmlsbG1lbnRJbnZvaWNlSW5ib3VuZFNoaXBwaW5nSXRlbToxMjM0\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          },
+          {
+            "name": "returns_items",
+            "type": "FulfillmentInvoiceReturnItemConnection",
+            "description": "Returns items for this fulfillment invoice. Example: [{id: \"RnVsZmlsbG1lbnRJbnZvaWNlUmV0dXJuSXRlbToxMjM0\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          },
+          {
+            "name": "returns_fulfillment_items",
+            "type": "FulfillmentInvoiceReturnFulfillmentItemConnection",
+            "description": "Returns fulfillment items for this fulfillment invoice. Example: [{id: \"RnVsZmlsbG1lbnRJbnZvaWNlUmV0dXJuRnVsZmlsbG1lbnRJdGVtOjEyMzQ=\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          },
+          {
+            "name": "storage_items",
+            "type": "FulfillmentInvoiceStorageItemConnection",
+            "description": "Storage items for this fulfillment invoice. Example: [{id: \"RnVsZmlsbG1lbnRJbnZvaWNlU3RvcmFnZUl0ZW06MTIzNA==\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "name": "minimal",
+        "document": "query FulfillmentInvoice { fulfillment_invoice { request_id complexity data { id stripe_charge_id stripe_invoice_id stripe_invoice_number stripe_invoice_status } } }",
+        "variables": {}
+      }
+    ]
+  }
+}

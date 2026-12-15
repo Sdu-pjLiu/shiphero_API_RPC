@@ -1,0 +1,3 @@
+mutation inventory_sync($data: InventorySyncInput!) {
+  inventory_sync(data: $data) { request_id complexity sync_id }
+}

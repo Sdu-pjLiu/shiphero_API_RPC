@@ -1,0 +1,9 @@
+-r requirements.txt
+
+# 本地验证工具，不作为服务运行依赖。
+pytest==9.2.0
+pytest-cov==7.1.0
+black==26.12.0
+mypy==2.4.1
+types-protobuf==7.37.0.20261218
+ruff==0.17.7

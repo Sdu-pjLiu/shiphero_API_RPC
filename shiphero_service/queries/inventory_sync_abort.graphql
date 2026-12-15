@@ -1,0 +1,9 @@
+mutation inventory_sync_abort($data: AbortInventorySyncInput!) {
+  inventory_sync_abort(data: $data) {
+    request_id complexity
+    sync {
+      id url user_id account_id warehouse_id customer_account_id total_count status error
+      created_at updated_at success_count error_count finished_count
+    }
+  }
+}

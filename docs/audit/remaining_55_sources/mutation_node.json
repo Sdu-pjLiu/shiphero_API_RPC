@@ -1,0 +1,46 @@
+{
+  "row": 127,
+  "kind": "mutation",
+  "name": "node",
+  "document": "mutation_node",
+  "url": "https://developer.shiphero.com/schema/mutations/node.html",
+  "example": "https://developer.shiphero.com/schema/mutations/node.html#mutation",
+  "official_query": "mutation node(\n  $id: ID!\n) {\n  node(\n    id: $id\n  ) {\n    id\n  }\n}",
+  "blocks": [
+    "id",
+    "ID",
+    "mutation node(\n  $id: ID!\n) {\n  node(\n    id: $id\n  ) {\n    id\n  }\n}",
+    "{\n  \"id\": \"abc123\"\n}",
+    "{\n  \"data\": {\n    \"node\": {\n      \"id\": \"abc123\"\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "node",
+    "definitions": [
+      {
+        "name": "node",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "id",
+            "type": "ID!",
+            "description": "The ID of the object"
+          }
+        ],
+        "return_type": "Node"
+      },
+      {
+        "name": "Node",
+        "kind": "interface",
+        "fields": [
+          {
+            "name": "id",
+            "type": "ID!",
+            "description": "The ID of the object"
+          }
+        ],
+        "description": "An object with an ID"
+      }
+    ],
+    "examples": []
+  }
+}

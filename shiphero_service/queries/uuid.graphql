@@ -1,0 +1,20 @@
+query uuid(
+  $legacy_id: BigInt!,
+  $entity: EntityType!,
+  $analyze: Boolean
+) {
+  uuid(
+    legacy_id: $legacy_id,
+    entity: $entity,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      legacy_id
+      id
+    }
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "row": 13,
+  "kind": "query",
+  "name": "custom_boxes",
+  "document": "custom_boxes",
+  "url": "https://developer.shiphero.com/schema/queries/custom-boxes.html",
+  "example": "https://developer.shiphero.com/schema/queries/custom-boxes.html#query",
+  "official_query": "query custom_boxes(\n  $warehouse_id: String,\n  $only_active: Boolean,\n  $only_in_stock: Boolean,\n  $analyze: Boolean\n) {\n  custom_boxes(\n    warehouse_id: $warehouse_id,\n    only_active: $only_active,\n    only_in_stock: $only_in_stock,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...CustomBoxConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...CustomBoxEdgeFragment+\n      \n        node {\n          ...CustomBoxFragment+\n        \n          id\n          legacy_id\n          account_id\n          warehouse_id\n          warehouse_identifier\n          barcode\n          name\n          dimensions {\n            ...DimensionsFragment+\n          \n            weight\n            height\n            width\n            length\n          }\n          active\n          on_hand\n          cost\n          packaging_type\n          price\n        }\n        cursor\n      }\n      total_count\n    }\n  }\n}",
+  "blocks": [
+    "warehouse_id",
+    "String",
+    "only_active",
+    "Boolean",
+    "only_in_stock",
+    "Boolean",
+    "analyze",
+    "Boolean",
+    "query custom_boxes(\n  $warehouse_id: String,\n  $only_active: Boolean,\n  $only_in_stock: Boolean,\n  $analyze: Boolean\n) {\n  custom_boxes(\n    warehouse_id: $warehouse_id,\n    only_active: $only_active,\n    only_in_stock: $only_in_stock,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...CustomBoxConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...CustomBoxEdgeFragment+\n      \n        node {\n          ...CustomBoxFragment+\n        \n          id\n          legacy_id\n          account_id\n          warehouse_id\n          warehouse_identifier\n          barcode\n          name\n          dimensions {\n            ...DimensionsFragment+\n          \n            weight\n            height\n            width\n            length\n          }\n          active\n          on_hand\n          cost\n          packaging_type\n          price\n        }\n        cursor\n      }\n      total_count\n    }\n  }\n}",
+    "{\n  \"warehouse_id\": \"V2FyZWhvdXNlOjEyMzQ=\",\n  \"only_active\": true,\n  \"only_in_stock\": true,\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"custom_boxes\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": [{id: \"Q3VzdG9tQm94Q29ubmVjdGlvbjoxMjM0\"}]\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "custom_boxes",
+    "definitions": [
+      {
+        "name": "custom_boxes",
+        "kind": "query",
+        "args": [
+          {
+            "name": "warehouse_id",
+            "type": "String",
+            "description": "Filter by public API warehouse ID. Use this ID field when selecting a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+          },
+          {
+            "name": "only_active",
+            "type": "Boolean",
+            "description": "Whether to show only active boxes. Example: true"
+          },
+          {
+            "name": "only_in_stock",
+            "type": "Boolean",
+            "description": "Whether to only show boxes in stock. Example: true"
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "CustomBoxesQueryResult",
+        "description": "Fetch custom boxes matching the supplied arguments. Example: {id: \"Q3VzdG9tQm94ZXNRdWVyeVJlc3VsdDoxMjM0\"}"
+      },
+      {
+        "name": "CustomBoxesQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "CustomBoxConnection",
+            "description": "Paginated custom boxes returned by this query. Example: [{id: \"Q3VzdG9tQm94Q29ubmVjdGlvbjoxMjM0\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "search",
+                "type": "GenericScalar"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "CustomBoxConnection",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "pageInfo",
+            "type": "PageInfo!",
+            "description": "Pagination data for this connection."
+          },
+          {
+            "name": "edges",
+            "type": "[CustomBoxEdge]!",
+            "description": "Contains the nodes in this connection."
+          },
+          {
+            "name": "total_count",
+            "type": "Int"
+          }
+        ]
+      },
+      {
+        "name": "CustomBoxEdge",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "node",
+            "type": "CustomBox",
+            "description": "The item at the end of the edge"
+          },
+          {
+            "name": "cursor",
+            "type": "String!",
+            "description": "A cursor for use in pagination"
+          }
+        ],
+        "description": "A Relay edge containing a `CustomBox` and its cursor."
+      },
+      {
+        "name": "CustomBox",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "account_id",
+            "type": "String",
+            "description": "Public API account ID that identifies the related record. Example: \"Q3VzdG9tQm94OjEyMzQ=\""
+          },
+          {
+            "name": "warehouse_id",
+            "type": "String",
+            "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"Q3VzdG9tQm94OjEyMzQ=\""
+          },
+          {
+            "name": "warehouse_identifier",
+            "type": "String",
+            "description": "Warehouse display identifier, usually Primary or Secondary. Use warehouse_id for the public API warehouse ID. Example: \"Primary Warehouse\""
+          },
+          {
+            "name": "barcode",
+            "type": "String",
+            "description": "Barcode value for the custom box. Example: \"012345678905\""
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "description": "Human-readable name for this custom box. Example: \"12x10x4 Box\""
+          },
+          {
+            "name": "dimensions",
+            "type": "Dimensions",
+            "description": "Package or item dimensions. Length, width, and height are in inches unless account or carrier configuration specifies another unit. Example: {length: 12.5, width: 8.0, height: 4.0}"
+          },
+          {
+            "name": "active",
+            "type": "Boolean",
+            "description": "Whether this custom box is active and available for use. Example: true"
+          },
+          {
+            "name": "on_hand",
+            "type": "Int",
+            "description": "On hand as a whole-unit count. Example: 2"
+          },
+          {
+            "name": "cost",
+            "type": "Decimal",
+            "description": "Internal cost as a decimal monetary amount; distinct from customer-facing price. Example: 19.99"
+          },
+          {
+            "name": "packaging_type",
+            "type": "String",
+            "description": "The packaging type for the custom box, for example BOX or MAILER. Example: \"BOX\""
+          },
+          {
+            "name": "price",
+            "type": "Decimal",
+            "description": "Customer-facing charge amount as a decimal monetary value in the order currency; distinct from value/customs_value used for declared value. Example: 19.99"
+          }
+        ]
+      },
+      {
+        "name": "PageInfo",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "hasNextPage",
+            "type": "Boolean!",
+            "description": "When paginating forwards, are there more items?"
+          },
+          {
+            "name": "hasPreviousPage",
+            "type": "Boolean!",
+            "description": "When paginating backwards, are there more items?"
+          },
+          {
+            "name": "startCursor",
+            "type": "String",
+            "description": "When paginating backwards, the cursor to continue."
+          },
+          {
+            "name": "endCursor",
+            "type": "String",
+            "description": "When paginating forwards, the cursor to continue."
+          }
+        ],
+        "description": "The Relay compliant `PageInfo` type, containing data necessary to paginate this connection."
+      }
+    ],
+    "examples": [
+      {
+        "name": "minimal",
+        "document": "query CustomBoxes($first: Int) { custom_boxes { request_id complexity data(first: $first) { pageInfo { hasNextPage endCursor } edges { node { id account_id warehouse_id warehouse_identifier barcode } } } } }",
+        "variables": {
+          "first": 10
+        }
+      }
+    ]
+  }
+}

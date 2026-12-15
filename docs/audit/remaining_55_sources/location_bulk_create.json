@@ -1,0 +1,64 @@
+{
+  "row": 118,
+  "kind": "mutation",
+  "name": "location_bulk_create",
+  "document": "location_bulk_create",
+  "url": "https://developer.shiphero.com/schema/mutations/location-bulk-create.html",
+  "example": "https://developer.shiphero.com/schema/mutations/location-bulk-create.html#mutation",
+  "official_query": "mutation location_bulk_create(\n  $data: CreateLocationsBulkInput!\n) {\n  location_bulk_create(\n    data: $data\n  ) {\n    request_id\n    complexity\n    created_count\n    skipped_count\n    skipped_names\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation location_bulk_create(\n  $data: CreateLocationsBulkInput!\n) {\n  location_bulk_create(\n    data: $data\n  ) {\n    request_id\n    complexity\n    created_count\n    skipped_count\n    skipped_names\n  }\n}",
+    "{\n  \"data\": {\n    \"warehouse_id\": \"V2FyZWhvdXNlOjEyMzQ=\",\n    \"zone\": \"\\\"A\\\". Defaults to the same zone new locations get when zone is omitted from location_create.\",\n    \"location_type_id\": \"TG9jYXRpb25UeXBlOjEyMzQ=\",\n    \"location_type\": \"Bin\",\n    \"segments\": [[{literal: \"A\"}, {from: 1, to: 30, padding: 2}, {values: [\"A\", \"B\", \"C\", \"D\", \"E\"]}, {from: 1, to: 8, padding: 2}] with separator \"-\" generates \"A-01-A-01\" through \"A-30-E-08\".],\n    \"names\": [\"RSC 01\", \"RSC 02\", \"Receiving - 1\"],\n    \"separator\": \"-\",\n    \"pickable\": true,\n    \"sellable\": true,\n    \"staging\": true,\n    \"is_cart\": true,\n    \"pick_priority\": 1,\n    \"dimensions\": {length: 12.5, width: 8.0, height: 4.0},\n    \"temperature\": \"4.5\"\n  }\n}",
+    "{\n  \"data\": {\n    \"location_bulk_create\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"created_count\": 45,\n      \"skipped_count\": 3,\n      \"skipped_names\": [\"A-01-01-A-01\"]\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "location_bulk_create",
+    "definitions": [
+      {
+        "name": "location_bulk_create",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "CreateLocationsBulkInput!"
+          }
+        ],
+        "return_type": "CreateLocationsBulkOutput",
+        "description": "Creates up to 1300 warehouse locations from a list of names or a naming pattern. Names that already exist\nare skipped, so it is safe to retry."
+      },
+      {
+        "name": "CreateLocationsBulkOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "created_count",
+            "type": "Int",
+            "description": "Number of locations actually created. Can be lower than the requested name count if some names already existed - those are skipped, not treated as an error, so the call is safe to retry. Example: 45"
+          },
+          {
+            "name": "skipped_count",
+            "type": "Int",
+            "description": "Number of requested names that already existed and were skipped. Example: 3"
+          },
+          {
+            "name": "skipped_names",
+            "type": "[String]",
+            "description": "Names that already existed and were skipped, truncated to the first 100; use skipped_count for the exact total. Example: [\"A-01-01-A-01\"]"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

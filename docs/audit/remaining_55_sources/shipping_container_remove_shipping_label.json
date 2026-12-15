@@ -1,0 +1,54 @@
+{
+  "row": 171,
+  "kind": "mutation",
+  "name": "shipping_container_remove_shipping_label",
+  "document": "shipping_container_remove_shipping_label",
+  "url": "https://developer.shiphero.com/schema/mutations/shipping-container-remove-shipping-label.html",
+  "example": "https://developer.shiphero.com/schema/mutations/shipping-container-remove-shipping-label.html#mutation",
+  "official_query": "mutation shipping_container_remove_shipping_label(\n  $data: RemoveShippingLabelFromShippingContainerInput!\n) {\n  shipping_container_remove_shipping_label(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation shipping_container_remove_shipping_label(\n  $data: RemoveShippingLabelFromShippingContainerInput!\n) {\n  shipping_container_remove_shipping_label(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+    "{\n  \"data\": {\n    \"shipping_label_id\": \"U2hpcHBpbmdMYWJlbDoxMjM0\",\n    \"shipping_container_id\": \"U2hpcHBpbmdDb250YWluZXI6MTIzNA==\",\n    \"shipping_container_barcode\": \"SC1234\"\n  }\n}",
+    "{\n  \"data\": {\n    \"shipping_container_remove_shipping_label\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"ok\": true\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "shipping_container_remove_shipping_label",
+    "definitions": [
+      {
+        "name": "shipping_container_remove_shipping_label",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "RemoveShippingLabelFromShippingContainerInput!"
+          }
+        ],
+        "return_type": "RemoveShippingLabelFromShippingContainerOutput",
+        "description": "Removes a shipping label from a shipping container, identified by its ID or barcode."
+      },
+      {
+        "name": "RemoveShippingLabelFromShippingContainerOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "ok",
+            "type": "Boolean",
+            "description": "True when the shipping label was removed from the container. Example: true"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

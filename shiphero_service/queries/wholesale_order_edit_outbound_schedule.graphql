@@ -1,0 +1,7 @@
+mutation wholesale_order_edit_outbound_schedule($data: WholesaleOrderEditOutboundScheduleInput!) {
+  wholesale_order_edit_outbound_schedule(data: $data) {
+    request_id
+    complexity
+    ok
+  }
+}

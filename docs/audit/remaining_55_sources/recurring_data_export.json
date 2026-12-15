@@ -1,0 +1,92 @@
+{
+  "row": 55,
+  "kind": "query",
+  "name": "recurring_data_export",
+  "document": "recurring_data_export",
+  "url": "https://developer.shiphero.com/schema/queries/recurring-data-export.html",
+  "example": "https://developer.shiphero.com/schema/queries/recurring-data-export.html#query",
+  "official_query": "query recurring_data_export(\n  $date: String,\n  $run_hour_utc: Int,\n  $analyze: Boolean\n) {\n  recurring_data_export(\n    date: $date,\n    run_hour_utc: $run_hour_utc,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...LakeheroDataExportFragment+\n    \n      files {\n        ...DataExportFileFragment+\n      \n        table_name\n        signed_url\n        created_at\n        size\n        export_type\n        run_timestamp\n      }\n      expires_at\n    }\n  }\n}",
+  "blocks": [
+    "date",
+    "String",
+    "run_hour_utc",
+    "Int",
+    "analyze",
+    "Boolean",
+    "query recurring_data_export(\n  $date: String,\n  $run_hour_utc: Int,\n  $analyze: Boolean\n) {\n  recurring_data_export(\n    date: $date,\n    run_hour_utc: $run_hour_utc,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...LakeheroDataExportFragment+\n    \n      files {\n        ...DataExportFileFragment+\n      \n        table_name\n        signed_url\n        created_at\n        size\n        export_type\n        run_timestamp\n      }\n      expires_at\n    }\n  }\n}",
+    "{\n  \"date\": \"2026-07-15\",\n  \"run_hour_utc\": 100,\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"recurring_data_export\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": {id: \"TGFrZWhlcm9EYXRhRXhwb3J0OjEyMzQ=\"}\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "recurring_data_export",
+    "definitions": [
+      {
+        "name": "recurring_data_export",
+        "kind": "query",
+        "args": [
+          {
+            "name": "date",
+            "type": "String",
+            "description": "Date in YYYY-MM-DD format. Example: \"2026-07-15\""
+          },
+          {
+            "name": "run_hour_utc",
+            "type": "Int",
+            "description": "UTC hour used to select the closest export run. Example: 100"
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "LakeheroDataExportQueryResult",
+        "description": "Fetch recurring data export records matching the supplied arguments. Example: {id: \"TGFrZWhlcm9EYXRhRXhwb3J0UXVlcnlSZXN1bHQ6MTIzNA==\"}"
+      },
+      {
+        "name": "LakeheroDataExportQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "LakeheroDataExport",
+            "description": "Data export returned by this query. Example: {id: \"TGFrZWhlcm9EYXRhRXhwb3J0OjEyMzQ=\"}"
+          }
+        ]
+      },
+      {
+        "name": "LakeheroDataExport",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "files",
+            "type": "[DataExportFile]",
+            "description": "List of export files with signed URLs. Example: [{id: \"RGF0YUV4cG9ydEZpbGU6MTIzNA==\"}]"
+          },
+          {
+            "name": "expires_at",
+            "type": "String",
+            "description": "Expiration timestamp of the URLs. Example: \"2026-07-09T15:30:00Z\""
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "name": "minimal",
+        "document": "query RecurringDataExport { recurring_data_export { request_id complexity data { expires_at } } }",
+        "variables": {}
+      }
+    ]
+  }
+}

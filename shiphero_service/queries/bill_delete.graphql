@@ -1,0 +1,10 @@
+mutation bill_delete(
+  $data: DeleteBillInput!
+) {
+  bill_delete(
+    data: $data
+  ) {
+    request_id
+    complexity
+  }
+}

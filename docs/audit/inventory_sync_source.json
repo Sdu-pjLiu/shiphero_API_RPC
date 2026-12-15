@@ -1,0 +1,60 @@
+{
+  "name": "inventory_sync",
+  "definitions": [
+    {
+      "name": "inventory_sync",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "InventorySyncInput!"
+        }
+      ],
+      "return_type": "InventorySyncOutput",
+      "description": "Starts a background sync that updates inventory in a warehouse from a file at the given URL.\nOnly one sync can be pending or running per account and warehouse."
+    },
+    {
+      "name": "InventorySyncOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "sync_id",
+          "type": "String",
+          "description": "Public API sync ID that identifies the related record. Example: \"SW52ZW50b3J5U3luY0JhdGNoOjEyMzQ=\""
+        }
+      ]
+    },
+    {
+      "name": "InventorySyncInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Use this when you are a 3PL acting on behalf of one of your customers. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "url",
+          "type": "String!",
+          "description": "URL for the URL resource. Example: \"https://example.com/resource\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String!",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"SW52ZW50b3J5U3luY0JhdGNoOjEyMzQ=\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

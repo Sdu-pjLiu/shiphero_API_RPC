@@ -1,0 +1,447 @@
+{
+  "name": "warehouse_profile_create",
+  "definitions": [
+    {
+      "name": "warehouse_profile_create",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "WarehouseProfileCreateInput!"
+        }
+      ],
+      "return_type": "WarehouseProfileCreateOutput",
+      "description": "Creates a profile for an existing warehouse with its own invoice and label addresses and invoice settings.\nDownloads the invoice logo from the URL given."
+    },
+    {
+      "name": "WarehouseProfileCreateOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "warehouse_profile",
+          "type": "WarehouseProfile",
+          "description": "Warehouse profile created by this operation."
+        }
+      ]
+    },
+    {
+      "name": "WarehouseProfile",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "identifier",
+          "type": "String",
+          "description": "Name of the warehouse. Example: \"Primary Warehouse\""
+        },
+        {
+          "name": "dynamic_slotting",
+          "type": "Boolean",
+          "description": "Deprecated. dynamic_slotting is now always True"
+        },
+        {
+          "name": "invoice_email",
+          "type": "String",
+          "description": "Email address for the invoice contact. Example: \"customer@example.com\""
+        },
+        {
+          "name": "invoice_note",
+          "type": "String",
+          "description": "Note displayed on invoices. Example: \"Thank you for your order.\""
+        },
+        {
+          "name": "invoice_logo_url",
+          "type": "String",
+          "description": "Shareable URL of the invoice logo stored by ShipHero."
+        },
+        {
+          "name": "phone_number",
+          "type": "String",
+          "description": "Phone number for the phone number contact. Example: \"+1-555-0100\""
+        },
+        {
+          "name": "profile",
+          "type": "String",
+          "description": "Profile for this warehouse. Example: \"default\""
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "description": "Invoice language code. Example: \"en\""
+        },
+        {
+          "name": "manual_order_prefix",
+          "type": "String",
+          "description": "Prefix used for manually created orders. Example: \"MO\""
+        },
+        {
+          "name": "show_phone_on_invoice",
+          "type": "Boolean",
+          "description": "Whether the phone number is displayed on invoices."
+        },
+        {
+          "name": "only_pick_orders_with_required_ship_date_today_or_earlier",
+          "type": "Boolean",
+          "description": "Whether picking is limited to orders required to ship today or earlier."
+        },
+        {
+          "name": "exclude_stock_from_available_to_sell",
+          "type": "Boolean",
+          "description": "Whether this warehouse profile's stock is excluded from available-to-sell calculations."
+        },
+        {
+          "name": "address",
+          "type": "Address",
+          "description": "Address details for this warehouse. Example: {address1: \"123 Fulfillment Ave\", city: \"New York\", country: \"US\"}"
+        },
+        {
+          "name": "return_address",
+          "type": "Address",
+          "description": "Return address for this warehouse. Example: {address1: \"123 Fulfillment Ave\", city: \"New York\", country: \"US\"}"
+        },
+        {
+          "name": "invoice_address",
+          "type": "Address",
+          "description": "Sender/company address displayed on invoices."
+        },
+        {
+          "name": "label_address",
+          "type": "Address",
+          "description": "Return address displayed on shipping labels."
+        },
+        {
+          "name": "company_name",
+          "type": "String",
+          "description": "Company name for this warehouse. Example: \"Acme Corp\""
+        },
+        {
+          "name": "company_alias",
+          "type": "String",
+          "description": "Company alias for this warehouse. Example: \"Acme Corp\""
+        },
+        {
+          "name": "active",
+          "type": "Boolean",
+          "description": "Whether this warehouse is active. Example: true"
+        },
+        {
+          "name": "products",
+          "type": "ProductConnection",
+          "description": "List of products associated with this warehouse. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]",
+          "args": [
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Public API ID of the source physical warehouse associated with this profile."
+        }
+      ]
+    },
+    {
+      "name": "WarehouseProfileCreateInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "warehouse_id",
+          "type": "String!",
+          "description": "Public API ID of the physical warehouse that will own this profile."
+        },
+        {
+          "name": "profile",
+          "type": "String!",
+          "description": "Non-default profile name. Example: \"Retail Store\""
+        },
+        {
+          "name": "invoice_address",
+          "type": "WarehouseProfileAddressInput!",
+          "description": "Sender/company address displayed on invoices."
+        },
+        {
+          "name": "label_address",
+          "type": "WarehouseProfileAddressInput!",
+          "description": "Return address displayed on shipping labels."
+        },
+        {
+          "name": "phone_number",
+          "type": "String",
+          "description": "Contact phone number. Example: \"+1-555-0100\""
+        },
+        {
+          "name": "invoice_email",
+          "type": "String",
+          "description": "Invoice contact email. Example: \"invoices@example.com\""
+        },
+        {
+          "name": "invoice_note",
+          "type": "String",
+          "description": "Note displayed on invoices. Example: \"Thank you for your order.\""
+        },
+        {
+          "name": "invoice_logo_url",
+          "type": "String",
+          "description": "Public HTTPS URL of a PNG or JPEG logo. ShipHero downloads and stores the image in S3."
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "description": "Invoice language code. Example: \"en\""
+        },
+        {
+          "name": "manual_order_prefix",
+          "type": "String",
+          "description": "Prefix for manual orders, up to 10 characters. Example: \"MO\""
+        },
+        {
+          "name": "show_phone_on_invoice",
+          "type": "Boolean",
+          "description": "Whether to display the phone number on invoices."
+        },
+        {
+          "name": "only_pick_orders_with_required_ship_date_today_or_earlier",
+          "type": "Boolean",
+          "description": "Whether picking is limited to orders required to ship today or earlier."
+        },
+        {
+          "name": "exclude_stock_from_available_to_sell",
+          "type": "Boolean",
+          "description": "Whether this warehouse profile's stock is excluded from available-to-sell calculations."
+        }
+      ]
+    },
+    {
+      "name": "WarehouseProfileAddressInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "name",
+          "type": "String!",
+          "description": "Company or person name shown with the address. Example: \"Acme Corp\""
+        },
+        {
+          "name": "address1",
+          "type": "String!",
+          "description": "Address line 1. Example: \"123 Fulfillment Ave\""
+        },
+        {
+          "name": "address2",
+          "type": "String",
+          "description": "Address line 2. Example: \"Suite 100\""
+        },
+        {
+          "name": "city",
+          "type": "String!",
+          "description": "City. Example: \"New York\""
+        },
+        {
+          "name": "state",
+          "type": "String!",
+          "description": "State or province code. Example: \"NY\""
+        },
+        {
+          "name": "zip",
+          "type": "String!",
+          "description": "Postal or ZIP code. Example: \"10001\""
+        },
+        {
+          "name": "country",
+          "type": "String!",
+          "description": "ISO country code. Example: \"US\""
+        }
+      ]
+    },
+    {
+      "name": "WarehouseProfile",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "identifier",
+          "type": "String",
+          "description": "Name of the warehouse. Example: \"Primary Warehouse\""
+        },
+        {
+          "name": "dynamic_slotting",
+          "type": "Boolean",
+          "description": "Deprecated. dynamic_slotting is now always True"
+        },
+        {
+          "name": "invoice_email",
+          "type": "String",
+          "description": "Email address for the invoice contact. Example: \"customer@example.com\""
+        },
+        {
+          "name": "invoice_note",
+          "type": "String",
+          "description": "Note displayed on invoices. Example: \"Thank you for your order.\""
+        },
+        {
+          "name": "invoice_logo_url",
+          "type": "String",
+          "description": "Shareable URL of the invoice logo stored by ShipHero."
+        },
+        {
+          "name": "phone_number",
+          "type": "String",
+          "description": "Phone number for the phone number contact. Example: \"+1-555-0100\""
+        },
+        {
+          "name": "profile",
+          "type": "String",
+          "description": "Profile for this warehouse. Example: \"default\""
+        },
+        {
+          "name": "language",
+          "type": "String",
+          "description": "Invoice language code. Example: \"en\""
+        },
+        {
+          "name": "manual_order_prefix",
+          "type": "String",
+          "description": "Prefix used for manually created orders. Example: \"MO\""
+        },
+        {
+          "name": "show_phone_on_invoice",
+          "type": "Boolean",
+          "description": "Whether the phone number is displayed on invoices."
+        },
+        {
+          "name": "only_pick_orders_with_required_ship_date_today_or_earlier",
+          "type": "Boolean",
+          "description": "Whether picking is limited to orders required to ship today or earlier."
+        },
+        {
+          "name": "exclude_stock_from_available_to_sell",
+          "type": "Boolean",
+          "description": "Whether this warehouse profile's stock is excluded from available-to-sell calculations."
+        },
+        {
+          "name": "address",
+          "type": "Address",
+          "description": "Address details for this warehouse. Example: {address1: \"123 Fulfillment Ave\", city: \"New York\", country: \"US\"}"
+        },
+        {
+          "name": "return_address",
+          "type": "Address",
+          "description": "Return address for this warehouse. Example: {address1: \"123 Fulfillment Ave\", city: \"New York\", country: \"US\"}"
+        },
+        {
+          "name": "invoice_address",
+          "type": "Address",
+          "description": "Sender/company address displayed on invoices."
+        },
+        {
+          "name": "label_address",
+          "type": "Address",
+          "description": "Return address displayed on shipping labels."
+        },
+        {
+          "name": "company_name",
+          "type": "String",
+          "description": "Company name for this warehouse. Example: \"Acme Corp\""
+        },
+        {
+          "name": "company_alias",
+          "type": "String",
+          "description": "Company alias for this warehouse. Example: \"Acme Corp\""
+        },
+        {
+          "name": "active",
+          "type": "Boolean",
+          "description": "Whether this warehouse is active. Example: true"
+        },
+        {
+          "name": "products",
+          "type": "ProductConnection",
+          "description": "List of products associated with this warehouse. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]",
+          "args": [
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Public API ID of the source physical warehouse associated with this profile."
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

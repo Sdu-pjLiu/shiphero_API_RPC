@@ -1,0 +1,106 @@
+{
+  "row": 47,
+  "kind": "query",
+  "name": "pickers_performance_dashboard",
+  "document": "pickers_performance_dashboard",
+  "url": "https://developer.shiphero.com/schema/queries/pickers-performance-dashboard.html",
+  "example": "https://developer.shiphero.com/schema/queries/pickers-performance-dashboard.html#query",
+  "official_query": "query pickers_performance_dashboard(\n  $warehouse_id: ID!,\n  $date_from: ISODateTime,\n  $date_to: ISODateTime,\n  $first: Int,\n  $cursor: String,\n  $analyze: Boolean\n) {\n  pickers_performance_dashboard(\n    warehouse_id: $warehouse_id,\n    date_from: $date_from,\n    date_to: $date_to,\n    first: $first,\n    cursor: $cursor,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...PickerPerformancePageFragment+\n    \n      edges {\n        ...PickerPerformanceEdgeFragment+\n      \n        node {\n          ...PickerPerformanceStatsFragment+\n        \n          user_id\n          worker_name\n          batches\n          orders\n          units\n          total_picking_seconds\n          transition_time\n          time_in_job\n          alerted_time\n          score\n          productivity\n        }\n      }\n      page_info {\n        ...WorkforceHeroPageInfoFragment+\n      \n        has_next_page\n        has_previous_page\n        start_cursor\n        end_cursor\n      }\n    }\n  }\n}",
+  "blocks": [
+    "warehouse_id",
+    "ID",
+    "date_from",
+    "date_to",
+    "first",
+    "Int",
+    "cursor",
+    "String",
+    "analyze",
+    "Boolean",
+    "query pickers_performance_dashboard(\n  $warehouse_id: ID!,\n  $date_from: ISODateTime,\n  $date_to: ISODateTime,\n  $first: Int,\n  $cursor: String,\n  $analyze: Boolean\n) {\n  pickers_performance_dashboard(\n    warehouse_id: $warehouse_id,\n    date_from: $date_from,\n    date_to: $date_to,\n    first: $first,\n    cursor: $cursor,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...PickerPerformancePageFragment+\n    \n      edges {\n        ...PickerPerformanceEdgeFragment+\n      \n        node {\n          ...PickerPerformanceStatsFragment+\n        \n          user_id\n          worker_name\n          batches\n          orders\n          units\n          total_picking_seconds\n          transition_time\n          time_in_job\n          alerted_time\n          score\n          productivity\n        }\n      }\n      page_info {\n        ...WorkforceHeroPageInfoFragment+\n      \n        has_next_page\n        has_previous_page\n        start_cursor\n        end_cursor\n      }\n    }\n  }\n}",
+    "{\n  \"warehouse_id\": \"V2FyZWhvdXNlOjEyMzQ=\",\n  \"date_from\": \"2026-07-09T15:30:00Z\",\n  \"date_to\": \"2026-07-09T15:30:00Z\",\n  \"first\": 50,\n  \"cursor\": \"eyJwYWdlIjoyfQ==\",\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"pickers_performance_dashboard\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": {id: \"UGlja2VyUGVyZm9ybWFuY2VQYWdlOjEyMzQ=\"}\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "pickers_performance_dashboard",
+    "definitions": [
+      {
+        "name": "pickers_performance_dashboard",
+        "kind": "query",
+        "args": [
+          {
+            "name": "warehouse_id",
+            "type": "ID!",
+            "description": "Public API warehouse ID. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+          },
+          {
+            "name": "date_from",
+            "type": "ISODateTime",
+            "description": "Inclusive start of the date range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "date_to",
+            "type": "ISODateTime",
+            "description": "Inclusive end of the date range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "first",
+            "type": "Int",
+            "description": "Page size (workforce_hero cursor pagination). Defaults to 20. Example: 50"
+          },
+          {
+            "name": "cursor",
+            "type": "String",
+            "description": "Cursor returned by a previous page. Example: \"eyJwYWdlIjoyfQ==\""
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "PickersPerformanceDashboardResult",
+        "description": "Returns a paginated list of picker performance stats for a warehouse. All duration fields are returned in seconds. Results are ordered by score DESC by default. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}. Please note that this query is EXPERIMENTAL and may be changed, renamed, or removed without notice. For that reason, it must not be used for integrations."
+      },
+      {
+        "name": "PickersPerformanceDashboardResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "PickerPerformancePage",
+            "description": "Pickers performance dashboard result returned by this query. Example: {id: \"UGlja2VyUGVyZm9ybWFuY2VQYWdlOjEyMzQ=\"}"
+          }
+        ]
+      },
+      {
+        "name": "PickerPerformancePage",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "edges",
+            "type": "[PickerPerformanceEdge]",
+            "description": "Connection edges containing records and cursors for pagination. Example: [{id: \"UGlja2VyUGVyZm9ybWFuY2VFZGdlOjEyMzQ=\"}]"
+          },
+          {
+            "name": "page_info",
+            "type": "WorkforceHeroPageInfo",
+            "description": "Pagination metadata for this connection. Example: {id: \"V29ya2ZvcmNlSGVyb1BhZ2VJbmZvOjEyMzQ=\"}"
+          }
+        ],
+        "description": "A pass-through page mirroring workforce_hero's getPickingStats connection."
+      }
+    ],
+    "examples": []
+  }
+}

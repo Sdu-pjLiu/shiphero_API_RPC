@@ -1,0 +1,201 @@
+{
+  "name": "cycle_count_recount_create",
+  "definitions": [
+    {
+      "name": "cycle_count_recount_create",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "CreateRecountCycleCountInput!"
+        }
+      ],
+      "return_type": "CycleCountOutput",
+      "description": "Creates a cycle count that recounts items flagged with discrepancies in an earlier count."
+    },
+    {
+      "name": "CycleCountOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "cycle_count",
+          "type": "CycleCountBatch",
+          "description": "Cycle count returned by this operation. Example: {id: \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\"}"
+        }
+      ]
+    },
+    {
+      "name": "CycleCountBatch",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "Human-readable name for this cycle count batch. Example: \"2\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\""
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\""
+        },
+        {
+          "name": "count_type",
+          "type": "DSCycleCountBatchCountTypes",
+          "description": "Count type for this cycle count batch. Example: {id: \"Q3ljbGVDb3VudEJhdGNoQ291bnRUeXBlOjEyMzQ=\"}"
+        },
+        {
+          "name": "queue_status",
+          "type": "DSCycleCountBatchQueueStatusTypes",
+          "description": "Current queue status; use the API status values returned by this field when filtering or updating. Example: {id: \"Q3ljbGVDb3VudEJhdGNoUXVldWVTdGF0dXM6MTIzNA==\"}"
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "description": "uncounted | in_progress | closed. Example: \"pending\""
+        },
+        {
+          "name": "progress",
+          "type": "Int",
+          "description": "Percentage of items counted (0-100). Example: 2"
+        },
+        {
+          "name": "counted",
+          "type": "Int",
+          "description": "Number of items counted. Example: 2"
+        },
+        {
+          "name": "uncounted",
+          "type": "Int",
+          "description": "Number of items not yet counted. Example: 2"
+        },
+        {
+          "name": "due_date",
+          "type": "ISODateTime",
+          "description": "Due date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "started_at",
+          "type": "ISODateTime",
+          "description": "Started at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "ended_at",
+          "type": "ISODateTime",
+          "description": "Ended at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "locations",
+          "type": "CycleCountProgressType",
+          "description": "Location count progress (total/counted). Example: {id: \"TG9jYXRpb246MTIzNA==\", name: \"A01-01-01\"}"
+        },
+        {
+          "name": "skus",
+          "type": "CycleCountProgressType",
+          "description": "SKU count progress (total/counted). Example: {id: \"Q3ljbGVDb3VudFByb2dyZXNzVHlwZToxMjM0\"}"
+        }
+      ]
+    },
+    {
+      "name": "CreateRecountCycleCountInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Use this when you are a 3PL acting on behalf of one of your customers. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "name",
+          "type": "String!",
+          "description": "Name for the cycle count batch. Example: \"2\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String!",
+          "description": "ID of the warehouse to count. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "due_date",
+          "type": "ISODateTime",
+          "description": "Due date for the cycle count. Defaults to 30 days from now. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "sort_by",
+          "type": "String",
+          "description": "Sort order for the generated cycle count tasks. Defaults to QUANTITY_DESC.\nSupported values:\nQUANTITY_ASC, QUANTITY_DESC, LOCATION_NAME_ASC, LOCATION_NAME_DESC,\nLAST_COUNTED_ASC, LAST_COUNTED_DESC, ITEM_NAME_ASC, ITEM_NAME_DESC.\nExample: \"QUANTITY_DESC\""
+        },
+        {
+          "name": "max_items",
+          "type": "Int",
+          "description": "Maximum number of items to include in the batch. Example: 2"
+        },
+        {
+          "name": "assigned_user_ids",
+          "type": "[String]",
+          "description": "User IDs to assign to this cycle count. Example: [\"VXNlcjoxMjM0\", \"VXNlcjo1Njc4\"]"
+        },
+        {
+          "name": "skus",
+          "type": "[String]",
+          "description": "List of SKUs to recount. If empty, all items with discrepancies are included. Example: [\"BLUE-TEE-M\", \"RED-HOODIE-L\"]"
+        },
+        {
+          "name": "client_ids",
+          "type": "[String]",
+          "description": "Account IDs of clients to include (for 3PL accounts). Defaults to the current account. Example: [\"QWNjb3VudDoxMjM0\", \"QWNjb3VudDo1Njc4\"]"
+        },
+        {
+          "name": "vendor_ids",
+          "type": "[String]",
+          "description": "Vendor IDs to filter items by. Example: [\"VmVuZG9yOjEyMzQ=\", \"VmVuZG9yOjU2Nzg=\"]"
+        },
+        {
+          "name": "tags",
+          "type": "[String]",
+          "description": "Product tags to filter items by. Example: [\"priority\", \"vip\"]"
+        },
+        {
+          "name": "exclude_location_type_ids",
+          "type": "[String]",
+          "description": "Location type IDs to exclude from the recount. Example: [\"TG9jYXRpb25UeXBlOjEyMzQ=\", \"TG9jYXRpb25UeXBlOjU2Nzg=\"]"
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

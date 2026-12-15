@@ -1,0 +1,22 @@
+query inventory_sync_status($id: String, $analyze: Boolean) {
+  inventory_sync_status(id: $id, analyze: $analyze) {
+    request_id
+    complexity
+    data {
+      id
+      url
+      user_id
+      account_id
+      warehouse_id
+      customer_account_id
+      total_count
+      status
+      error
+      created_at
+      updated_at
+      success_count
+      error_count
+      finished_count
+    }
+  }
+}

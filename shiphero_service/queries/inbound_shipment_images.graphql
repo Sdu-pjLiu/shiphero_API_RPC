@@ -1,0 +1,17 @@
+query inbound_shipment_images($inbound_shipment_id: String!, $analyze: Boolean) {
+  inbound_shipment_images(inbound_shipment_id: $inbound_shipment_id, analyze: $analyze) {
+    request_id
+    complexity
+    data { ...InboundShipmentImageFields }
+  }
+}
+
+fragment InboundShipmentImageFields on InboundShipmentImage {
+  url
+  filename
+  mimetype
+  file_size_bytes
+  description
+  created_at
+  updated_at
+}

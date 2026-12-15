@@ -1,0 +1,352 @@
+{
+  "name": "kit_remove_components",
+  "definitions": [
+    {
+      "name": "kit_remove_components",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "RemoveKitComponentsInput!"
+        }
+      ],
+      "return_type": "ProductMutationOutput",
+      "description": "Removes the given components from a kit."
+    },
+    {
+      "name": "ProductMutationOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "product",
+          "type": "Product",
+          "description": "Product returned by this operation. Example: {sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}"
+        }
+      ]
+    },
+    {
+      "name": "Product",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "Name of the product. Example: \"Blue Tee\""
+        },
+        {
+          "name": "sku",
+          "type": "String",
+          "description": "Stock Keeping Unit. Example: \"BLUE-TEE-M\""
+        },
+        {
+          "name": "price",
+          "type": "String",
+          "description": "Customer-facing product price as a decimal monetary amount; distinct from value/customs_value used for declared value. Example: \"19.99\""
+        },
+        {
+          "name": "value",
+          "type": "String",
+          "description": "Declared or purchase value as a decimal monetary amount; distinct from customer-facing price. Example: \"19.99\""
+        },
+        {
+          "name": "value_currency",
+          "type": "String",
+          "description": "ISO 4217 currency code for the monetary values on this product. Example: \"19.99\""
+        },
+        {
+          "name": "barcode",
+          "type": "String",
+          "description": "Product barcode. Example: \"012345678905\""
+        },
+        {
+          "name": "country_of_manufacture",
+          "type": "String",
+          "description": "ISO country code for country of manufacture. Example: \"US\""
+        },
+        {
+          "name": "dimensions",
+          "type": "Dimensions",
+          "description": "Package or item dimensions. Length, width, and height are in inches unless account or carrier configuration specifies another unit. Example: {length: 12.5, width: 8.0, height: 4.0}"
+        },
+        {
+          "name": "tariff_code",
+          "type": "String",
+          "description": "Tariff code for this product. Example: \"STANDARD\""
+        },
+        {
+          "name": "kit",
+          "type": "Boolean",
+          "description": "Whether this product is a kit parent SKU. Example: true"
+        },
+        {
+          "name": "kit_build",
+          "type": "Boolean",
+          "description": "Whether this product participates in kit build workflows. Example: true"
+        },
+        {
+          "name": "no_air",
+          "type": "Boolean",
+          "description": "Whether this product is restricted from air shipping services. Example: true"
+        },
+        {
+          "name": "dangerous_goods_code",
+          "type": "DangerousGoodsCode",
+          "description": "Dangerous goods classification configured for this product; null when none is configured. Shared by every warehouse of the account. Example: {id: \"RGFuZ2Vyb3VzR29vZHNDb2Rlczo3\", legacy_id: 7, name: \"Lithium ion standalone\"}"
+        },
+        {
+          "name": "final_sale",
+          "type": "Boolean",
+          "description": "Whether this product is final sale and not eligible for standard returns. Example: true"
+        },
+        {
+          "name": "customs_value",
+          "type": "String",
+          "description": "Declared or purchase value as a decimal monetary amount; distinct from customer-facing price. Example: \"19.99\""
+        },
+        {
+          "name": "customs_description",
+          "type": "String",
+          "description": "Customs description for this product. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "not_owned",
+          "type": "Boolean",
+          "description": "Whether this product is not owned by the account holding inventory. Example: true"
+        },
+        {
+          "name": "dropship",
+          "type": "Boolean",
+          "description": "Whether this product is fulfilled by dropshipping instead of warehouse inventory. Example: true"
+        },
+        {
+          "name": "needs_serial_number",
+          "type": "Boolean",
+          "description": "True when this product needs serial number; false otherwise. Example: true"
+        },
+        {
+          "name": "thumbnail",
+          "type": "String",
+          "description": "Thumbnail for this product. Example: \"https://example.com/images/blue-tee.jpg\""
+        },
+        {
+          "name": "large_thumbnail",
+          "type": "String",
+          "description": "Large thumbnail for this product. Example: \"https://example.com/images/blue-tee.jpg\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "product_note",
+          "type": "String",
+          "description": "Product note for this product. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "virtual",
+          "type": "Boolean",
+          "description": "Whether this product is virtual and not represented by physical stock. Example: true"
+        },
+        {
+          "name": "ignore_on_invoice",
+          "type": "Boolean",
+          "description": "Whether to ignore on invoice for this product. Example: false"
+        },
+        {
+          "name": "ignore_on_customs",
+          "type": "Boolean",
+          "description": "Whether to ignore on customs for this product. Example: false"
+        },
+        {
+          "name": "active",
+          "type": "Boolean",
+          "description": "Deprecated warehouse-specific active flag for this product; use warehouse product active instead. Example: true"
+        },
+        {
+          "name": "needs_lot_tracking",
+          "type": "Boolean",
+          "description": "True when this product needs lot tracking; false otherwise. Example: true"
+        },
+        {
+          "name": "is_assembly",
+          "type": "Boolean",
+          "description": "Whether this product is assembly. Example: true"
+        },
+        {
+          "name": "packer_note",
+          "type": "String",
+          "description": "Packer note for this product. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "size",
+          "type": "String",
+          "description": "The product's size (e.g. S, M, L). Example: \"M\""
+        },
+        {
+          "name": "style",
+          "type": "String",
+          "description": "The product's style. Example: \"crew-neck\""
+        },
+        {
+          "name": "merchant_product_id",
+          "type": "String",
+          "description": "EU De Minimis merchant product identifier (M-PID). Example: \"12345\""
+        },
+        {
+          "name": "non_standard_manufacturer_product_id",
+          "type": "String",
+          "description": "EU De Minimis non-standardized manufacturer product identifier (NS-PID). Example: \"SH123456-L\""
+        },
+        {
+          "name": "standard_manufacturer_product_id",
+          "type": "String",
+          "description": "EU De Minimis standardized manufacturer product identifier (S-PID): a GTIN, EAN, UPC or ISBN barcode of 8, 12, 13 or 14 digits, or \"Y081\" when none exists. Example: \"0012345678905\""
+        },
+        {
+          "name": "vendor_part_number",
+          "type": "String",
+          "description": "Vendor part number for this product. Example: \"VP-100045\""
+        },
+        {
+          "name": "consumer_package_code",
+          "type": "String",
+          "description": "Consumer package code for this product. Example: \"STANDARD\""
+        },
+        {
+          "name": "buyer_part_number",
+          "type": "String",
+          "description": "Buyer part number for this product. Example: \"BP-100045\""
+        },
+        {
+          "name": "buyer_style_number",
+          "type": "String",
+          "description": "Buyer style number for this product. Example: \"crew-neck\""
+        },
+        {
+          "name": "auto_pack",
+          "type": "Boolean",
+          "description": "Whether this product can be packed automatically without manual packing choices. Example: true"
+        },
+        {
+          "name": "must_ship_alone",
+          "type": "Boolean",
+          "description": "Whether the product is configured to ship separately. Example: true"
+        },
+        {
+          "name": "warehouse_products",
+          "type": "[WarehouseProduct]",
+          "description": "The physical instances of the product, stored in warehouses. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]"
+        },
+        {
+          "name": "fba_inventory",
+          "type": "[FbaInventory]",
+          "description": "Inventory available at FBA. Example: [\"FBA\"]"
+        },
+        {
+          "name": "images",
+          "type": "[ProductImage]",
+          "description": "List of images associated with this product. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]"
+        },
+        {
+          "name": "tags",
+          "type": "[String]",
+          "description": "List of tags for this product. Example: [\"priority\", \"vip\"]"
+        },
+        {
+          "name": "vendors",
+          "type": "[ProductVendor]",
+          "description": "List of vendors associated with this product. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]"
+        },
+        {
+          "name": "components",
+          "type": "[Product]",
+          "description": "For kits, this will be the list of products that make up the kit. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]"
+        },
+        {
+          "name": "kit_components",
+          "type": "[KitComponent]",
+          "description": "For kits, this will be the list of references to the products that make up the kit and their quantities. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]"
+        },
+        {
+          "name": "assembly_components",
+          "type": "[AssemblyComponent]",
+          "description": "For assembly products, the list of components and their quantities. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]"
+        },
+        {
+          "name": "cases",
+          "type": "[Case]",
+          "description": "List of cases for this product. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]"
+        }
+      ]
+    },
+    {
+      "name": "RemoveKitComponentsInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Use this when you are a 3PL acting on behalf of one of your customers. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "sku",
+          "type": "String!",
+          "description": "SKU. SKU matching is case-insensitive and ignores surrounding whitespace. Example: \"BLUE-TEE-M\""
+        },
+        {
+          "name": "components",
+          "type": "[RemoveKitComponentInput]!",
+          "description": "List of components associated with this kit components. Example: [{id: \"UmVtb3ZlS2l0Q29tcG9uZW50SW5wdXQ6MTIzNA==\"}]"
+        }
+      ]
+    },
+    {
+      "name": "RemoveKitComponentInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Use this when you are a 3PL acting on behalf of one of your customers. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "sku",
+          "type": "String!",
+          "description": "SKU. SKU matching is case-insensitive and ignores surrounding whitespace. Example: \"BLUE-TEE-M\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

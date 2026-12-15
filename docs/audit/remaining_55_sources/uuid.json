@@ -1,0 +1,84 @@
+{
+  "row": 70,
+  "kind": "query",
+  "name": "uuid",
+  "document": "uuid",
+  "url": "https://developer.shiphero.com/schema/queries/uuid.html",
+  "example": "https://developer.shiphero.com/examples/#uuid",
+  "official_query": "query uuid(\n  $legacy_id: BigInt!,\n  $entity: EntityType!,\n  $analyze: Boolean\n) {\n  uuid(\n    legacy_id: $legacy_id,\n    entity: $entity,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...LegacyIdFragment+\n    \n      legacy_id\n      id\n    }\n  }\n}",
+  "blocks": [
+    "legacy_id",
+    "entity",
+    "analyze",
+    "Boolean",
+    "query uuid(\n  $legacy_id: BigInt!,\n  $entity: EntityType!,\n  $analyze: Boolean\n) {\n  uuid(\n    legacy_id: $legacy_id,\n    entity: $entity,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...LegacyIdFragment+\n    \n      legacy_id\n      id\n    }\n  }\n}",
+    "{\n  \"legacy_id\": 1234,\n  \"entity\": \"order\",\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"uuid\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": {id: \"TGVnYWN5SWQ6MTIzNA==\"}\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "uuid",
+    "definitions": [
+      {
+        "name": "uuid",
+        "kind": "query",
+        "args": [
+          {
+            "name": "legacy_id",
+            "type": "BigInt!",
+            "description": "Filter by numeric legacy ID; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "entity",
+            "type": "EntityType!",
+            "description": "Filter by entity. Required. Example: \"order\""
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "LegacyIdQueryResult",
+        "description": "When using the old webhooks, you might receive resource IDs as numeric IDs. If you need any of those IDs in one of our new queries or mutations, you can use this query to retrieve the UUID corresponding to that resource or entity's numeric ID. Example: {name: \"Order Shipped Webhook\", url: \"https://example.com/webhooks/shiphero\"}"
+      },
+      {
+        "name": "LegacyIdQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "LegacyId",
+            "description": "Legacy id returned by this query. Example: {id: \"TGVnYWN5SWQ6MTIzNA==\"}"
+          }
+        ]
+      },
+      {
+        "name": "LegacyId",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this legacy ID; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this legacy ID. Example: \"UmVjb3JkOjEyMzQ=\""
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "row": 170,
+  "kind": "mutation",
+  "name": "shipping_container_print_barcode_labels",
+  "document": "shipping_container_print_barcode_labels",
+  "url": "https://developer.shiphero.com/schema/mutations/shipping-container-print-barcode-labels.html",
+  "example": "https://developer.shiphero.com/schema/mutations/shipping-container-print-barcode-labels.html#mutation",
+  "official_query": "mutation shipping_container_print_barcode_labels(\n  $data: PrintShippingContainerBarcodeLabelsInput!\n) {\n  shipping_container_print_barcode_labels(\n    data: $data\n  ) {\n    request_id\n    complexity\n    barcode_label_urls {\n      ...ShippingContainerBarcodeLabelUrlFragment+\n    \n      shipping_container_id\n      url\n    }\n    barcode_labels_url\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation shipping_container_print_barcode_labels(\n  $data: PrintShippingContainerBarcodeLabelsInput!\n) {\n  shipping_container_print_barcode_labels(\n    data: $data\n  ) {\n    request_id\n    complexity\n    barcode_label_urls {\n      ...ShippingContainerBarcodeLabelUrlFragment+\n    \n      shipping_container_id\n      url\n    }\n    barcode_labels_url\n  }\n}",
+    "{\n  \"data\": {\n    \"shipping_container_ids\": [\"U2hpcHBpbmdDb250YWluZXI6MTIzNA==\"],\n    \"print_single_document\": true\n  }\n}",
+    "{\n  \"data\": {\n    \"shipping_container_print_barcode_labels\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"barcode_label_urls\": [ShippingContainerBarcodeLabelUrl],\n      \"barcode_labels_url\": \"abc123\"\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "shipping_container_print_barcode_labels",
+    "definitions": [
+      {
+        "name": "shipping_container_print_barcode_labels",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "PrintShippingContainerBarcodeLabelsInput!"
+          }
+        ],
+        "return_type": "PrintShippingContainerBarcodeLabelsOutput",
+        "description": "Generates barcode label PDFs for up to 100 shipping containers.\nReturns one PDF per container or one combined document."
+      },
+      {
+        "name": "PrintShippingContainerBarcodeLabelsOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "barcode_label_urls",
+            "type": "[ShippingContainerBarcodeLabelUrl]",
+            "description": "Barcode label URLs grouped by shipping container."
+          },
+          {
+            "name": "barcode_labels_url",
+            "type": "String",
+            "description": "Combined PDF URL for all shipping container barcode labels."
+          }
+        ]
+      },
+      {
+        "name": "ShippingContainerBarcodeLabelUrl",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "shipping_container_id",
+            "type": "String!",
+            "description": "Public API shipping container ID for the barcode label."
+          },
+          {
+            "name": "url",
+            "type": "String!",
+            "description": "PDF URL for the shipping container barcode label."
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

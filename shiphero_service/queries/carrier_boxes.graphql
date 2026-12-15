@@ -1,0 +1,18 @@
+query carrier_boxes($warehouse_id: String, $warehouse_identifier: String, $carrier: String, $only_active: Boolean, $only_in_stock: Boolean, $analyze: Boolean) {
+  carrier_boxes(warehouse_id: $warehouse_id, warehouse_identifier: $warehouse_identifier, carrier: $carrier, only_active: $only_active, only_in_stock: $only_in_stock, analyze: $analyze) {
+    request_id
+    complexity
+    data {
+      pageInfo { hasNextPage hasPreviousPage startCursor endCursor }
+      edges {
+        node {
+          account_id box_code warehouse_identifier warehouse_id on_hand active price carrier carrier_code name area
+          dimensions { weight height width length }
+          international barcode
+        }
+        cursor
+      }
+      total_count
+    }
+  }
+}

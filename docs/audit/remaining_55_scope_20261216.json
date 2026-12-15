@@ -1,0 +1,552 @@
+[
+  {
+    "row": 10,
+    "kind": "query",
+    "name": "carrier_box",
+    "description": "查询指定承运商包装箱",
+    "url": "https://developer.shiphero.com/schema/queries/carrier-box.html",
+    "example": "https://developer.shiphero.com/schema/queries/carrier-box.html#query",
+    "module": "包装",
+    "document": "carrier_box"
+  },
+  {
+    "row": 11,
+    "kind": "query",
+    "name": "carrier_boxes",
+    "description": "查询承运商包装箱列表",
+    "url": "https://developer.shiphero.com/schema/queries/carrier-boxes.html",
+    "example": "https://developer.shiphero.com/schema/queries/carrier-boxes.html#query",
+    "module": "包装",
+    "document": "carrier_boxes"
+  },
+  {
+    "row": 12,
+    "kind": "query",
+    "name": "custom_box",
+    "description": "查询指定自定义包装箱",
+    "url": "https://developer.shiphero.com/schema/queries/custom-box.html",
+    "example": "https://developer.shiphero.com/schema/queries/custom-box.html#query",
+    "module": "包装",
+    "document": "custom_box"
+  },
+  {
+    "row": 13,
+    "kind": "query",
+    "name": "custom_boxes",
+    "description": "查询自定义包装箱列表",
+    "url": "https://developer.shiphero.com/schema/queries/custom-boxes.html",
+    "example": "https://developer.shiphero.com/schema/queries/custom-boxes.html#query",
+    "module": "包装",
+    "document": "custom_boxes"
+  },
+  {
+    "row": 14,
+    "kind": "query",
+    "name": "cycle_count",
+    "description": "查询指定循环盘点任务",
+    "url": "https://developer.shiphero.com/schema/queries/cycle-count.html",
+    "example": "https://developer.shiphero.com/examples/#cycle-count",
+    "module": "盘点",
+    "document": "cycle_count"
+  },
+  {
+    "row": 15,
+    "kind": "query",
+    "name": "cycle_counts",
+    "description": "查询循环盘点任务列表",
+    "url": "https://developer.shiphero.com/schema/queries/cycle-counts.html",
+    "example": "https://developer.shiphero.com/examples/#cycle-counts",
+    "module": "盘点",
+    "document": "cycle_counts"
+  },
+  {
+    "row": 16,
+    "kind": "query",
+    "name": "data_exports",
+    "description": "查询数据导出任务及文件",
+    "url": "https://developer.shiphero.com/schema/queries/data-exports.html",
+    "example": "https://developer.shiphero.com/schema/queries/data-exports.html#query",
+    "module": "数据导出",
+    "document": "data_exports"
+  },
+  {
+    "row": 18,
+    "kind": "query",
+    "name": "fulfillment_invoice",
+    "description": "查询指定履约账单",
+    "url": "https://developer.shiphero.com/schema/queries/fulfillment-invoice.html",
+    "example": "https://developer.shiphero.com/schema/queries/fulfillment-invoice.html#query",
+    "module": "计费",
+    "document": "fulfillment_invoice"
+  },
+  {
+    "row": 19,
+    "kind": "query",
+    "name": "fulfillment_invoices",
+    "description": "查询履约账单列表",
+    "url": "https://developer.shiphero.com/schema/queries/fulfillment-invoices.html",
+    "example": "https://developer.shiphero.com/schema/queries/fulfillment-invoices.html#query",
+    "module": "计费",
+    "document": "fulfillment_invoices"
+  },
+  {
+    "row": 32,
+    "kind": "query",
+    "name": "labor_jobs",
+    "description": "查询人工作业任务",
+    "url": "https://developer.shiphero.com/schema/queries/labor-jobs.html",
+    "example": "https://developer.shiphero.com/schema/queries/labor-jobs.html#query",
+    "module": "人员绩效",
+    "document": "labor_jobs"
+  },
+  {
+    "row": 33,
+    "kind": "query",
+    "name": "labor_units",
+    "description": "查询人工服务计量单位",
+    "url": "https://developer.shiphero.com/schema/queries/labor-units.html",
+    "example": "https://developer.shiphero.com/schema/queries/labor-units.html#query",
+    "module": "人员绩效",
+    "document": "labor_units"
+  },
+  {
+    "row": 34,
+    "kind": "query",
+    "name": "labor_workers",
+    "description": "查询仓库作业人员",
+    "url": "https://developer.shiphero.com/schema/queries/labor-workers.html",
+    "example": "https://developer.shiphero.com/schema/queries/labor-workers.html#query",
+    "module": "人员绩效",
+    "document": "labor_workers"
+  },
+  {
+    "row": 35,
+    "kind": "query",
+    "name": "lakehero_data_export",
+    "description": "查询LakeHero 数据导出信息",
+    "url": "https://developer.shiphero.com/schema/queries/lakehero-data-export.html",
+    "example": "https://developer.shiphero.com/schema/queries/lakehero-data-export.html#query",
+    "module": "数据导出",
+    "document": "lakehero_data_export"
+  },
+  {
+    "row": 36,
+    "kind": "query",
+    "name": "license_plate_numbers",
+    "description": "查询物流容器编号及关联信息",
+    "url": "https://developer.shiphero.com/schema/queries/license-plate-numbers.html",
+    "example": "https://developer.shiphero.com/examples/#license-plate-numbers",
+    "module": "LPN",
+    "document": "license_plate_numbers"
+  },
+  {
+    "row": 41,
+    "kind": "query",
+    "name": "node",
+    "description": "查询按全局 ID 获取节点对象",
+    "url": "https://developer.shiphero.com/schema/queries/node.html",
+    "example": "https://developer.shiphero.com/schema/queries/node.html#query",
+    "module": "通用",
+    "document": "query_node"
+  },
+  {
+    "row": 45,
+    "kind": "query",
+    "name": "packers_performance_dashboard",
+    "description": "查询打包人员绩效统计",
+    "url": "https://developer.shiphero.com/schema/queries/packers-performance-dashboard.html",
+    "example": "https://developer.shiphero.com/schema/queries/packers-performance-dashboard.html#query",
+    "module": "人员绩效",
+    "document": "packers_performance_dashboard"
+  },
+  {
+    "row": 46,
+    "kind": "query",
+    "name": "packs_per_day",
+    "description": "查询每日打包数量",
+    "url": "https://developer.shiphero.com/schema/queries/packs-per-day.html",
+    "example": "https://developer.shiphero.com/examples/#packs-per-day",
+    "module": "人员绩效",
+    "document": "packs_per_day"
+  },
+  {
+    "row": 47,
+    "kind": "query",
+    "name": "pickers_performance_dashboard",
+    "description": "查询拣货人员绩效统计",
+    "url": "https://developer.shiphero.com/schema/queries/pickers-performance-dashboard.html",
+    "example": "https://developer.shiphero.com/schema/queries/pickers-performance-dashboard.html#query",
+    "module": "人员绩效",
+    "document": "pickers_performance_dashboard"
+  },
+  {
+    "row": 48,
+    "kind": "query",
+    "name": "picks_per_day",
+    "description": "查询每日拣货数量",
+    "url": "https://developer.shiphero.com/schema/queries/picks-per-day.html",
+    "example": "https://developer.shiphero.com/examples/#line-items-pick",
+    "module": "人员绩效",
+    "document": "picks_per_day"
+  },
+  {
+    "row": 55,
+    "kind": "query",
+    "name": "recurring_data_export",
+    "description": "查询周期性数据导出信息",
+    "url": "https://developer.shiphero.com/schema/queries/recurring-data-export.html",
+    "example": "https://developer.shiphero.com/schema/queries/recurring-data-export.html#query",
+    "module": "数据导出",
+    "document": "recurring_data_export"
+  },
+  {
+    "row": 61,
+    "kind": "query",
+    "name": "shipping_container",
+    "description": "查询指定运输容器",
+    "url": "https://developer.shiphero.com/schema/queries/shipping-container.html",
+    "example": "https://developer.shiphero.com/schema/queries/shipping-container.html#query",
+    "module": "运输容器",
+    "document": "shipping_container"
+  },
+  {
+    "row": 62,
+    "kind": "query",
+    "name": "shipping_containers",
+    "description": "查询运输容器列表",
+    "url": "https://developer.shiphero.com/schema/queries/shipping-containers.html",
+    "example": "https://developer.shiphero.com/schema/queries/shipping-containers.html#query",
+    "module": "运输容器",
+    "document": "shipping_containers"
+  },
+  {
+    "row": 64,
+    "kind": "query",
+    "name": "tote",
+    "description": "查询指定周转箱",
+    "url": "https://developer.shiphero.com/schema/queries/tote.html",
+    "example": "https://developer.shiphero.com/schema/queries/tote.html#query",
+    "module": "周转箱",
+    "document": "tote"
+  },
+  {
+    "row": 65,
+    "kind": "query",
+    "name": "tote_history",
+    "description": "查询周转箱历史记录",
+    "url": "https://developer.shiphero.com/schema/queries/tote-history.html",
+    "example": "https://developer.shiphero.com/schema/queries/tote-history.html#query",
+    "module": "周转箱",
+    "document": "tote_history"
+  },
+  {
+    "row": 66,
+    "kind": "query",
+    "name": "totes",
+    "description": "查询周转箱列表",
+    "url": "https://developer.shiphero.com/schema/queries/totes.html",
+    "example": "https://developer.shiphero.com/schema/queries/totes.html#query",
+    "module": "周转箱",
+    "document": "totes"
+  },
+  {
+    "row": 70,
+    "kind": "query",
+    "name": "uuid",
+    "description": "查询旧版 ID 对应的全局标识",
+    "url": "https://developer.shiphero.com/schema/queries/uuid.html",
+    "example": "https://developer.shiphero.com/examples/#uuid",
+    "module": "通用",
+    "document": "uuid"
+  },
+  {
+    "row": 84,
+    "kind": "mutation",
+    "name": "bill_add_ad_hoc_charge",
+    "description": "为账单添加临时费用",
+    "url": "https://developer.shiphero.com/schema/mutations/bill-add-ad-hoc-charge.html",
+    "example": "https://developer.shiphero.com/schema/mutations/bill-add-ad-hoc-charge.html#mutation",
+    "module": "计费",
+    "document": "bill_add_ad_hoc_charge"
+  },
+  {
+    "row": 85,
+    "kind": "mutation",
+    "name": "bill_create",
+    "description": "创建账单",
+    "url": "https://developer.shiphero.com/schema/mutations/bill-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/bill-create.html#mutation",
+    "module": "计费",
+    "document": "bill_create"
+  },
+  {
+    "row": 86,
+    "kind": "mutation",
+    "name": "bill_delete",
+    "description": "删除账单",
+    "url": "https://developer.shiphero.com/schema/mutations/bill-delete.html",
+    "example": "https://developer.shiphero.com/schema/mutations/bill-delete.html#mutation",
+    "module": "计费",
+    "document": "bill_delete"
+  },
+  {
+    "row": 87,
+    "kind": "mutation",
+    "name": "bill_export_create",
+    "description": "创建账单导出任务",
+    "url": "https://developer.shiphero.com/schema/mutations/bill-export-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/bill-export-create.html#mutation",
+    "module": "计费",
+    "document": "bill_export_create"
+  },
+  {
+    "row": 88,
+    "kind": "mutation",
+    "name": "bill_recalculate",
+    "description": "重新计算账单费用",
+    "url": "https://developer.shiphero.com/schema/mutations/bill-recalculate.html",
+    "example": "https://developer.shiphero.com/schema/mutations/bill-recalculate.html#mutation",
+    "module": "计费",
+    "document": "bill_recalculate"
+  },
+  {
+    "row": 89,
+    "kind": "mutation",
+    "name": "bill_submit",
+    "description": "提交账单",
+    "url": "https://developer.shiphero.com/schema/mutations/bill-submit.html",
+    "example": "https://developer.shiphero.com/schema/mutations/bill-submit.html#mutation",
+    "module": "计费",
+    "document": "bill_submit"
+  },
+  {
+    "row": 90,
+    "kind": "mutation",
+    "name": "bill_update",
+    "description": "更新账单信息",
+    "url": "https://developer.shiphero.com/schema/mutations/bill-update.html",
+    "example": "https://developer.shiphero.com/schema/mutations/bill-update.html#mutation",
+    "module": "计费",
+    "document": "bill_update"
+  },
+  {
+    "row": 91,
+    "kind": "mutation",
+    "name": "bill_update_ad_hoc_charge",
+    "description": "更新账单临时费用",
+    "url": "https://developer.shiphero.com/schema/mutations/bill-update-ad-hoc-charge.html",
+    "example": "https://developer.shiphero.com/schema/mutations/bill-update-ad-hoc-charge.html#mutation",
+    "module": "计费",
+    "document": "bill_update_ad_hoc_charge"
+  },
+  {
+    "row": 92,
+    "kind": "mutation",
+    "name": "carrier_box_update",
+    "description": "更新承运商包装箱配置",
+    "url": "https://developer.shiphero.com/schema/mutations/carrier-box-update.html",
+    "example": "https://developer.shiphero.com/schema/mutations/carrier-box-update.html#mutation",
+    "module": "包装",
+    "document": "carrier_box_update"
+  },
+  {
+    "row": 93,
+    "kind": "mutation",
+    "name": "clear_tote",
+    "description": "清空周转箱（与 tote_clear 功能相同）",
+    "url": "https://developer.shiphero.com/schema/mutations/clear-tote.html",
+    "example": "https://developer.shiphero.com/examples/#clear-tote",
+    "module": "周转箱",
+    "document": "clear_tote"
+  },
+  {
+    "row": 94,
+    "kind": "mutation",
+    "name": "custom_box_create",
+    "description": "创建自定义包装箱",
+    "url": "https://developer.shiphero.com/schema/mutations/custom-box-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/custom-box-create.html#mutation",
+    "module": "包装",
+    "document": "custom_box_create"
+  },
+  {
+    "row": 95,
+    "kind": "mutation",
+    "name": "custom_box_delete",
+    "description": "删除自定义包装箱",
+    "url": "https://developer.shiphero.com/schema/mutations/custom-box-delete.html",
+    "example": "https://developer.shiphero.com/schema/mutations/custom-box-delete.html#mutation",
+    "module": "包装",
+    "document": "custom_box_delete"
+  },
+  {
+    "row": 96,
+    "kind": "mutation",
+    "name": "custom_box_update",
+    "description": "更新自定义包装箱规格",
+    "url": "https://developer.shiphero.com/schema/mutations/custom-box-update.html",
+    "example": "https://developer.shiphero.com/schema/mutations/custom-box-update.html#mutation",
+    "module": "包装",
+    "document": "custom_box_update"
+  },
+  {
+    "row": 116,
+    "kind": "mutation",
+    "name": "license_plate_numbers_create",
+    "description": "创建物流容器编号",
+    "url": "https://developer.shiphero.com/schema/mutations/license-plate-numbers-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/license-plate-numbers-create.html#mutation",
+    "module": "LPN",
+    "document": "license_plate_numbers_create"
+  },
+  {
+    "row": 117,
+    "kind": "mutation",
+    "name": "license_plate_numbers_move",
+    "description": "移动 LPN 对应物流单元",
+    "url": "https://developer.shiphero.com/schema/mutations/license-plate-numbers-move.html",
+    "example": "https://developer.shiphero.com/examples/#license-plate-numbers-move",
+    "module": "LPN",
+    "document": "license_plate_numbers_move"
+  },
+  {
+    "row": 118,
+    "kind": "mutation",
+    "name": "location_bulk_create",
+    "description": "批量创建库位",
+    "url": "https://developer.shiphero.com/schema/mutations/location-bulk-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/location-bulk-create.html#mutation",
+    "module": "库位",
+    "document": "location_bulk_create"
+  },
+  {
+    "row": 127,
+    "kind": "mutation",
+    "name": "node",
+    "description": "按全局 ID 返回节点；不代表通用更新操作",
+    "url": "https://developer.shiphero.com/schema/mutations/node.html",
+    "example": "https://developer.shiphero.com/schema/mutations/node.html#mutation",
+    "module": "通用",
+    "document": "mutation_node"
+  },
+  {
+    "row": 138,
+    "kind": "mutation",
+    "name": "order_fulfill",
+    "description": "执行订单履约",
+    "url": "https://developer.shiphero.com/schema/mutations/order-fulfill.html",
+    "example": "https://developer.shiphero.com/schema/mutations/order-fulfill.html#mutation",
+    "module": "订单",
+    "document": "order_fulfill"
+  },
+  {
+    "row": 167,
+    "kind": "mutation",
+    "name": "shipping_container_add_shipping_label",
+    "description": "为运输容器添加面单",
+    "url": "https://developer.shiphero.com/schema/mutations/shipping-container-add-shipping-label.html",
+    "example": "https://developer.shiphero.com/schema/mutations/shipping-container-add-shipping-label.html#mutation",
+    "module": "运输容器",
+    "document": "shipping_container_add_shipping_label"
+  },
+  {
+    "row": 168,
+    "kind": "mutation",
+    "name": "shipping_container_create",
+    "description": "创建运输容器",
+    "url": "https://developer.shiphero.com/schema/mutations/shipping-container-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/shipping-container-create.html#mutation",
+    "module": "运输容器",
+    "document": "shipping_container_create"
+  },
+  {
+    "row": 169,
+    "kind": "mutation",
+    "name": "shipping_container_delete",
+    "description": "删除运输容器",
+    "url": "https://developer.shiphero.com/schema/mutations/shipping-container-delete.html",
+    "example": "https://developer.shiphero.com/schema/mutations/shipping-container-delete.html#mutation",
+    "module": "运输容器",
+    "document": "shipping_container_delete"
+  },
+  {
+    "row": 170,
+    "kind": "mutation",
+    "name": "shipping_container_print_barcode_labels",
+    "description": "打印运输容器条码标签",
+    "url": "https://developer.shiphero.com/schema/mutations/shipping-container-print-barcode-labels.html",
+    "example": "https://developer.shiphero.com/schema/mutations/shipping-container-print-barcode-labels.html#mutation",
+    "module": "运输容器",
+    "document": "shipping_container_print_barcode_labels"
+  },
+  {
+    "row": 171,
+    "kind": "mutation",
+    "name": "shipping_container_remove_shipping_label",
+    "description": "移除运输容器关联面单",
+    "url": "https://developer.shiphero.com/schema/mutations/shipping-container-remove-shipping-label.html",
+    "example": "https://developer.shiphero.com/schema/mutations/shipping-container-remove-shipping-label.html#mutation",
+    "module": "运输容器",
+    "document": "shipping_container_remove_shipping_label"
+  },
+  {
+    "row": 172,
+    "kind": "mutation",
+    "name": "shipping_plan_create",
+    "description": "创建运输计划",
+    "url": "https://developer.shiphero.com/schema/mutations/shipping-plan-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/shipping-plan-create.html#mutation",
+    "module": "发货",
+    "document": "shipping_plan_create"
+  },
+  {
+    "row": 173,
+    "kind": "mutation",
+    "name": "tote_clear",
+    "description": "清空周转箱",
+    "url": "https://developer.shiphero.com/schema/mutations/tote-clear.html",
+    "example": "https://developer.shiphero.com/schema/mutations/tote-clear.html#mutation",
+    "module": "周转箱",
+    "document": "tote_clear"
+  },
+  {
+    "row": 174,
+    "kind": "mutation",
+    "name": "tote_create",
+    "description": "创建周转箱",
+    "url": "https://developer.shiphero.com/schema/mutations/tote-create.html",
+    "example": "https://developer.shiphero.com/examples/#tote-create",
+    "module": "周转箱",
+    "document": "tote_create"
+  },
+  {
+    "row": 175,
+    "kind": "mutation",
+    "name": "tote_delete",
+    "description": "删除周转箱",
+    "url": "https://developer.shiphero.com/schema/mutations/tote-delete.html",
+    "example": "https://developer.shiphero.com/schema/mutations/tote-delete.html#mutation",
+    "module": "周转箱",
+    "document": "tote_delete"
+  },
+  {
+    "row": 176,
+    "kind": "mutation",
+    "name": "tote_transfer_to_location",
+    "description": "将周转箱库存转移至库位",
+    "url": "https://developer.shiphero.com/schema/mutations/tote-transfer-to-location.html",
+    "example": "https://developer.shiphero.com/examples/#tote-transfer-to-location",
+    "module": "周转箱",
+    "document": "tote_transfer_to_location"
+  },
+  {
+    "row": 177,
+    "kind": "mutation",
+    "name": "tote_update",
+    "description": "更新周转箱",
+    "url": "https://developer.shiphero.com/schema/mutations/tote-update.html",
+    "example": "https://developer.shiphero.com/examples/#tote-update",
+    "module": "周转箱",
+    "document": "tote_update"
+  }
+]

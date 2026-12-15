@@ -1,0 +1,55 @@
+{
+  "name": "item_location_delete",
+  "definitions": [
+    {
+      "name": "item_location_delete",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "DeleteItemLocationInput!"
+        }
+      ],
+      "return_type": "DeleteItemLocationOutput",
+      "description": "Removes product assignments from locations. Each assignment must have a quantity of 0."
+    },
+    {
+      "name": "DeleteItemLocationOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "ok",
+          "type": "Boolean",
+          "description": "True when the mutation completed successfully. Example: true"
+        },
+        {
+          "name": "deleted_ids",
+          "type": "[String]",
+          "description": "List of public API deleted IDs identifying related records. Example: [\"UmVjb3JkOjEyMzQ=\", \"UmVjb3JkOjU2Nzg=\"]"
+        }
+      ]
+    },
+    {
+      "name": "DeleteItemLocationInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "ids",
+          "type": "[String]!",
+          "description": "Public API item-location IDs to delete. Example: [\"TG9jYXRpb246MTIzNA==\", \"TG9jYXRpb246NTY3OA==\"]"
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

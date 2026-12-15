@@ -1,0 +1,9 @@
+mutation lots_update($data: UpdateLotsInput!) {
+  lots_update(data: $data) {
+    request_id
+    complexity
+    ok
+  }
+}
+
+

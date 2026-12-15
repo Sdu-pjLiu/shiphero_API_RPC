@@ -1,0 +1,43 @@
+query tote_history(
+  $tote_name: String,
+  $tote_id: String,
+  $date_from: ISODateTime,
+  $date_to: ISODateTime,
+  $analyze: Boolean
+) {
+  tote_history(
+    tote_name: $tote_name,
+    tote_id: $tote_id,
+    date_from: $date_from,
+    date_to: $date_to,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      pageInfo {
+        
+      
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
+      }
+      edges {
+        
+      
+        node {
+          
+        
+          tote_name
+          tote_id
+          action
+          created_at
+        }
+        cursor
+      }
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "row": 176,
+  "kind": "mutation",
+  "name": "tote_transfer_to_location",
+  "document": "tote_transfer_to_location",
+  "url": "https://developer.shiphero.com/schema/mutations/tote-transfer-to-location.html",
+  "example": "https://developer.shiphero.com/examples/#tote-transfer-to-location",
+  "official_query": "mutation tote_transfer_to_location(\n  $data: TransferToteToLocationInput!\n) {\n  tote_transfer_to_location(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation tote_transfer_to_location(\n  $data: TransferToteToLocationInput!\n) {\n  tote_transfer_to_location(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+    "{\n  \"data\": {\n    \"tote_id\": \"VG90ZToxMjM0\",\n    \"location_id\": \"TG9jYXRpb246MTIzNA==\"\n  }\n}",
+    "{\n  \"data\": {\n    \"tote_transfer_to_location\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"ok\": true\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "tote_transfer_to_location",
+    "definitions": [
+      {
+        "name": "tote_transfer_to_location",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "TransferToteToLocationInput!"
+          }
+        ],
+        "return_type": "TransferToteToLocationOutput",
+        "description": "Moves all current picks in a tote into a location. The tote and location must be in the same warehouse."
+      },
+      {
+        "name": "TransferToteToLocationOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "ok",
+            "type": "Boolean",
+            "description": "True when the mutation completed successfully. Example: true"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

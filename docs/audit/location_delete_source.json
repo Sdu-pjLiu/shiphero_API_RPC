@@ -1,0 +1,45 @@
+{
+  "name": "location_delete",
+  "definitions": [
+    {
+      "name": "location_delete",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "DeleteLocationInput!"
+        }
+      ],
+      "return_type": "DeleteLocationOutput",
+      "description": "Deletes a warehouse location. The location must not hold any products."
+    },
+    {
+      "name": "DeleteLocationOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        }
+      ]
+    },
+    {
+      "name": "DeleteLocationInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "location_id",
+          "type": "String!",
+          "description": "Public API location ID for the location to delete. Example: \"TG9jYXRpb246MTIzNA==\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

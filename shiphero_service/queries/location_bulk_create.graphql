@@ -1,0 +1,13 @@
+mutation location_bulk_create(
+  $data: CreateLocationsBulkInput!
+) {
+  location_bulk_create(
+    data: $data
+  ) {
+    request_id
+    complexity
+    created_count
+    skipped_count
+    skipped_names
+  }
+}

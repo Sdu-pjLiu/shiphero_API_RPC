@@ -1,0 +1,11 @@
+query custom_box($id: String, $analyze: Boolean) {
+  custom_box(id: $id, analyze: $analyze) {
+    request_id
+    complexity
+    data {
+      id legacy_id account_id warehouse_id warehouse_identifier barcode name
+      dimensions { weight height width length }
+      active on_hand cost packaging_type price
+    }
+  }
+}

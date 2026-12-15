@@ -1,0 +1,97 @@
+query inbound_shipment_summary(
+  $inbound_shipment_id: String!
+  $only_owned_by_user: Boolean
+  $only_boxes_non_palletized: Boolean
+  $filter_by_location_id: String
+  $lpn_id: String
+  $sort_by: [String]
+  $include_rejected: Boolean
+  $analyze: Boolean
+) {
+  inbound_shipment_summary(
+    inbound_shipment_id: $inbound_shipment_id
+    only_owned_by_user: $only_owned_by_user
+    only_boxes_non_palletized: $only_boxes_non_palletized
+    filter_by_location_id: $filter_by_location_id
+    lpn_id: $lpn_id
+    sort_by: $sort_by
+    include_rejected: $include_rejected
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data { ...InboundShipmentSummaryDataFields }
+  }
+}
+
+fragment InboundShipmentSummaryBinFields on InboundShipmentSummaryBin {
+  id
+  location
+  zone
+}
+
+fragment InboundShipmentSummaryProductInfoFields on InboundShipmentSummaryProductInfo {
+  id
+  sku
+  name
+}
+
+fragment InboundShipmentSummaryLotFields on InboundShipmentSummaryLot {
+  id
+  name
+  sku
+}
+
+fragment InboundShipmentSummaryLineItemFields on InboundShipmentSummaryLineItem {
+  id
+  quantity
+  quantity_received
+  quantity_rejected
+}
+
+fragment InboundShipmentSummaryStatsFields on InboundShipmentSummaryStats {
+  unpalletized_boxes_count
+  pallets_count
+}
+
+fragment InboundShipmentSummaryLPNFields on InboundShipmentSummaryLPN {
+  id
+  barcode
+  container_type
+}
+
+fragment InboundShipmentSummaryLPNContainerFields on InboundShipmentSummaryLPNContainer {
+  lpn { ...InboundShipmentSummaryLPNFields }
+  quantity_received
+}
+
+fragment InboundShipmentSummaryWorkerFields on InboundShipmentSummaryWorker {
+  id
+  first_name
+  last_name
+}
+
+fragment InboundShipmentSummaryContentFields on InboundShipmentSummaryContent {
+  product_info { ...InboundShipmentSummaryProductInfoFields }
+  lot { ...InboundShipmentSummaryLotFields }
+  quantity_received
+  quantity_loose
+  is_unexpected
+  inbound_shipment_line_item { ...InboundShipmentSummaryLineItemFields }
+  containers { ...InboundShipmentSummaryLPNContainerFields }
+  receiving_location { ...InboundShipmentSummaryBinFields }
+  receiving_workers { ...InboundShipmentSummaryWorkerFields }
+}
+
+fragment InboundShipmentSummaryInLPNFields on InboundShipmentSummaryInLPN {
+  lpn { ...InboundShipmentSummaryLPNFields }
+  content { ...InboundShipmentSummaryContentFields }
+  quantity_received
+  quantity_loose
+  received_location { ...InboundShipmentSummaryBinFields }
+}
+
+fragment InboundShipmentSummaryDataFields on InboundShipmentSummaryData {
+  stats { ...InboundShipmentSummaryStatsFields }
+  in_lpns { ...InboundShipmentSummaryInLPNFields }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "wholesale_order_print_labels",
+  "definitions": [
+    {
+      "name": "wholesale_order_print_labels",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "WholesaleOrderPrintLabelsInput!"
+        }
+      ],
+      "return_type": "WholesaleOrderPrintLabelsOutput",
+      "description": "Marks the shipping labels of a wholesale order as printed and returns one merged labels PDF.\nThe order must be in ready_to_print, warehouse_completed, or fulfilled status.\nIt moves to warehouse_completed once every package has a printed label."
+    },
+    {
+      "name": "WholesaleOrderPrintLabelsOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "labels_url",
+          "type": "String",
+          "description": "URL of the merged shipping labels PDF. Example: \"https://example.com/labels/SHIP-1001.pdf\""
+        }
+      ]
+    },
+    {
+      "name": "WholesaleOrderPrintLabelsInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "order_id",
+          "type": "String!",
+          "description": "Public API order ID for the wholesale order to update. Example: \"T3JkZXI6MTIzNA==\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

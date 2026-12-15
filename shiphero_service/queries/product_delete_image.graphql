@@ -1,0 +1,7 @@
+mutation product_delete_image($data: DeleteProductImageInput!) {
+  product_delete_image(data: $data) {
+    request_id
+    complexity
+    removed
+  }
+}

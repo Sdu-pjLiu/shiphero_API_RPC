@@ -1,0 +1,9 @@
+mutation order_fulfillment_status_create($data: CreateOrderFulfillmentStatusInput!) {
+  order_fulfillment_status_create(data: $data) {
+    request_id
+    complexity
+    name
+  }
+}
+
+

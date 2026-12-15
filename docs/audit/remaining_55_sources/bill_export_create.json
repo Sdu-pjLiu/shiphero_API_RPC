@@ -1,0 +1,90 @@
+{
+  "row": 87,
+  "kind": "mutation",
+  "name": "bill_export_create",
+  "document": "bill_export_create",
+  "url": "https://developer.shiphero.com/schema/mutations/bill-export-create.html",
+  "example": "https://developer.shiphero.com/schema/mutations/bill-export-create.html#mutation",
+  "official_query": "mutation bill_export_create(\n  $data: CreateBillExportInput!\n) {\n  bill_export_create(\n    data: $data\n  ) {\n    request_id\n    complexity\n    bill_exports {\n      ...BillExportsFragment+\n    \n      id\n      legacy_id\n      status\n      file_type\n      created_at\n      file_url\n    }\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation bill_export_create(\n  $data: CreateBillExportInput!\n) {\n  bill_export_create(\n    data: $data\n  ) {\n    request_id\n    complexity\n    bill_exports {\n      ...BillExportsFragment+\n    \n      id\n      legacy_id\n      status\n      file_type\n      created_at\n      file_url\n    }\n  }\n}",
+    "{\n  \"data\": {\n    \"customer_account_id\": \"QWNjb3VudDoxMjM0\",\n    \"bill_id\": \"QmlsbDoxMjM0\",\n    \"file_types\": [\"CATEGORY_SUMMARY\", \"CHARGES_LIST\"]\n  }\n}",
+    "{\n  \"data\": {\n    \"bill_export_create\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"bill_exports\": [[{id: \"QmlsbEV4cG9ydHM6MTIzNA==\", file_type: \"CHARGES_LIST\"}]]\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "bill_export_create",
+    "definitions": [
+      {
+        "name": "bill_export_create",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "CreateBillExportInput!"
+          }
+        ],
+        "return_type": "CreateBillExportOutput",
+        "description": "Requests export files for a bill your account owns: the category summary, the cost summary or the charges\nlist. The files are generated in the background; read the bill's bill_exports until the export is completed\nand has a file_url. A charges list export also emails the requester when it is done. If an export of a file\ntype is already queued or exporting for the bill, that export is returned and no new one is started; a\ncharges list the customer requested is not shared, and the request fails until that export is completed.\nBills that are still calculating cannot be exported. If the request fails, some of the files may have been\nstarted anyway; repeating it returns those that are still in progress. Repeating it does not restart an\nexport that stopped progressing. Requires the billing update permission."
+      },
+      {
+        "name": "CreateBillExportOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "bill_exports",
+            "type": "[BillExports]",
+            "description": "One export per requested file type: the export already queued or exporting for the bill, or the one this request started. Example: [{id: \"QmlsbEV4cG9ydHM6MTIzNA==\", file_type: \"CHARGES_LIST\"}]"
+          }
+        ]
+      },
+      {
+        "name": "BillExports",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "description": "Export status: queued, exporting or completed. A summary export can go from queued to completed without reporting exporting. Example: \"queued\""
+          },
+          {
+            "name": "file_type",
+            "type": "BillExportFileType",
+            "description": "File this export produces. Null for older exports that did not record a file type. Example: \"CHARGES_LIST\""
+          },
+          {
+            "name": "created_at",
+            "type": "ISODateTime",
+            "description": "Date the export was requested, as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "file_url",
+            "type": "String",
+            "description": "URL to download the file once the export is completed; null until then. Example: \"https://example.com/resource\""
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "row": 95,
+  "kind": "mutation",
+  "name": "custom_box_delete",
+  "document": "custom_box_delete",
+  "url": "https://developer.shiphero.com/schema/mutations/custom-box-delete.html",
+  "example": "https://developer.shiphero.com/schema/mutations/custom-box-delete.html#mutation",
+  "official_query": "mutation custom_box_delete(\n  $data: DeleteCustomBoxInput!\n) {\n  custom_box_delete(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation custom_box_delete(\n  $data: DeleteCustomBoxInput!\n) {\n  custom_box_delete(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+    "{\n  \"data\": {\n    \"custom_box_id\": \"Q3VzdG9tQm94OjEyMzQ=\"\n  }\n}",
+    "{\n  \"data\": {\n    \"custom_box_delete\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"ok\": true\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "custom_box_delete",
+    "definitions": [
+      {
+        "name": "custom_box_delete",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "DeleteCustomBoxInput!"
+          }
+        ],
+        "return_type": "DeleteCustomBoxOutput",
+        "description": "Deletes a custom box."
+      },
+      {
+        "name": "DeleteCustomBoxOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "ok",
+            "type": "Boolean",
+            "description": "True when the mutation completed successfully. Example: true"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

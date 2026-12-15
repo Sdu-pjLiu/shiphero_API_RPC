@@ -1,0 +1,11 @@
+mutation shipping_container_delete(
+  $data: DeleteShippingContainerInput!
+) {
+  shipping_container_delete(
+    data: $data
+  ) {
+    request_id
+    complexity
+    ok
+  }
+}

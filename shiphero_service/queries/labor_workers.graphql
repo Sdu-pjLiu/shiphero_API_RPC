@@ -1,0 +1,103 @@
+query labor_workers(
+  $warehouse_id: String!,
+  $first: Int,
+  $cursor: String,
+  $analyze: Boolean
+) {
+  labor_workers(
+    warehouse_id: $warehouse_id,
+    first: $first,
+    cursor: $cursor,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      edges {
+        
+      
+        node {
+          
+        
+          worker_id
+          name
+          user_id
+          position
+          profile_image
+          alerts {
+            
+          
+            type
+            created_at
+          }
+          special_project {
+            
+          
+            id
+            name
+            started_at
+          }
+          current_shift {
+            
+          
+            started_at
+            finished_at
+          }
+          shifts_management {
+            
+          
+            id
+            name
+          }
+          current_activity {
+            
+          
+            id
+            started_at
+            finished_at
+            last_activity_at
+            job {
+              
+            
+              id
+              name
+              type
+              parent_job {
+                id name type
+              }
+            }
+            status
+            tags
+          }
+          assigned_job_info {
+            
+          
+            id
+            created_at
+            updated_at
+            job {
+              
+            
+              id
+              name
+              type
+              parent_job {
+                id name type
+              }
+            }
+          }
+        }
+      }
+      page_info {
+        
+      
+        has_next_page
+        has_previous_page
+        start_cursor
+        end_cursor
+      }
+    }
+  }
+}

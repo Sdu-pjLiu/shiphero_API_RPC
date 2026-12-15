@@ -1,0 +1,22 @@
+query carrier_box($box_code: String!, $warehouse_identifier: String, $analyze: Boolean) {
+  carrier_box(box_code: $box_code, warehouse_identifier: $warehouse_identifier, analyze: $analyze) {
+    request_id
+    complexity
+    data {
+      account_id
+      box_code
+      warehouse_identifier
+      warehouse_id
+      on_hand
+      active
+      price
+      carrier
+      carrier_code
+      name
+      area
+      dimensions { weight height width length }
+      international
+      barcode
+    }
+  }
+}

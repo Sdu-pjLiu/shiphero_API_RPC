@@ -1,0 +1,18 @@
+query custom_boxes($warehouse_id: String, $only_active: Boolean, $only_in_stock: Boolean, $analyze: Boolean) {
+  custom_boxes(warehouse_id: $warehouse_id, only_active: $only_active, only_in_stock: $only_in_stock, analyze: $analyze) {
+    request_id
+    complexity
+    data {
+      pageInfo { hasNextPage hasPreviousPage startCursor endCursor }
+      edges {
+        node {
+          id legacy_id account_id warehouse_id warehouse_identifier barcode name
+          dimensions { weight height width length }
+          active on_hand cost packaging_type price
+        }
+        cursor
+      }
+      total_count
+    }
+  }
+}

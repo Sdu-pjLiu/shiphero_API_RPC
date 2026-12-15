@@ -1,0 +1,11 @@
+mutation tote_delete(
+  $data: DeleteToteInput!
+) {
+  tote_delete(
+    data: $data
+  ) {
+    request_id
+    complexity
+    ok
+  }
+}

@@ -1,0 +1,58 @@
+query inbound_shipment_location_summary(
+  $inbound_shipment_id: String!
+  $owned_by_user: Boolean
+  $analyze: Boolean
+) {
+  inbound_shipment_location_summary(
+    inbound_shipment_id: $inbound_shipment_id
+    owned_by_user: $owned_by_user
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data { ...InboundShipmentLocationSummaryDataFields }
+  }
+}
+
+fragment InboundShipmentSummaryBinFields on InboundShipmentSummaryBin {
+  id
+  location
+  zone
+}
+
+fragment InboundShipmentSummaryProductInfoFields on InboundShipmentSummaryProductInfo {
+  id
+  sku
+  name
+}
+
+fragment InboundShipmentSummaryLotFields on InboundShipmentSummaryLot {
+  id
+  name
+  sku
+}
+
+fragment InboundShipmentSummaryLineItemFields on InboundShipmentSummaryLineItem {
+  id
+  quantity
+  quantity_received
+  quantity_rejected
+}
+
+fragment InboundShipmentLocationSummaryItemFields on InboundShipmentLocationSummaryItem {
+  product_info { ...InboundShipmentSummaryProductInfoFields }
+  lot { ...InboundShipmentSummaryLotFields }
+  eaches_quantity
+  uom
+  is_unexpected
+  inbound_shipment_line_item { ...InboundShipmentSummaryLineItemFields }
+}
+
+fragment InboundShipmentLocationSummaryLocationFields on InboundShipmentLocationSummaryLocation {
+  location { ...InboundShipmentSummaryBinFields }
+  items_at_location { ...InboundShipmentLocationSummaryItemFields }
+}
+
+fragment InboundShipmentLocationSummaryDataFields on InboundShipmentLocationSummaryData {
+  locations { ...InboundShipmentLocationSummaryLocationFields }
+}

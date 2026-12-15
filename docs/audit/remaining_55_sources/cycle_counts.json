@@ -1,0 +1,280 @@
+{
+  "row": 15,
+  "kind": "query",
+  "name": "cycle_counts",
+  "document": "cycle_counts",
+  "url": "https://developer.shiphero.com/schema/queries/cycle-counts.html",
+  "example": "https://developer.shiphero.com/examples/#cycle-counts",
+  "official_query": "query cycle_counts(\n  $warehouse_id: String!,\n  $customer_account_id: String,\n  $sku: String,\n  $status: [String],\n  $count_type: [DSCycleCountBatchCountTypes],\n  $date_from: ISODateTime,\n  $date_to: ISODateTime,\n  $analyze: Boolean\n) {\n  cycle_counts(\n    warehouse_id: $warehouse_id,\n    customer_account_id: $customer_account_id,\n    sku: $sku,\n    status: $status,\n    count_type: $count_type,\n    date_from: $date_from,\n    date_to: $date_to,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...CycleCountBatchConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...CycleCountBatchEdgeFragment+\n      \n        node {\n          ...CycleCountBatchFragment+\n        \n          id\n          legacy_id\n          name\n          warehouse_id\n          account_id\n          count_type\n          queue_status\n          status\n          progress\n          counted\n          uncounted\n          due_date\n          started_at\n          ended_at\n          created_at\n          updated_at\n          locations {\n            ...CycleCountProgressTypeFragment+\n          \n            total\n            counted\n          }\n          skus {\n            ...CycleCountProgressTypeFragment+\n          \n            total\n            counted\n          }\n        }\n        cursor\n      }\n    }\n  }\n}",
+  "blocks": [
+    "warehouse_id",
+    "String",
+    "customer_account_id",
+    "String",
+    "sku",
+    "String",
+    "status",
+    "String",
+    "count_type",
+    "date_from",
+    "date_to",
+    "analyze",
+    "Boolean",
+    "query cycle_counts(\n  $warehouse_id: String!,\n  $customer_account_id: String,\n  $sku: String,\n  $status: [String],\n  $count_type: [DSCycleCountBatchCountTypes],\n  $date_from: ISODateTime,\n  $date_to: ISODateTime,\n  $analyze: Boolean\n) {\n  cycle_counts(\n    warehouse_id: $warehouse_id,\n    customer_account_id: $customer_account_id,\n    sku: $sku,\n    status: $status,\n    count_type: $count_type,\n    date_from: $date_from,\n    date_to: $date_to,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...CycleCountBatchConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...CycleCountBatchEdgeFragment+\n      \n        node {\n          ...CycleCountBatchFragment+\n        \n          id\n          legacy_id\n          name\n          warehouse_id\n          account_id\n          count_type\n          queue_status\n          status\n          progress\n          counted\n          uncounted\n          due_date\n          started_at\n          ended_at\n          created_at\n          updated_at\n          locations {\n            ...CycleCountProgressTypeFragment+\n          \n            total\n            counted\n          }\n          skus {\n            ...CycleCountProgressTypeFragment+\n          \n            total\n            counted\n          }\n        }\n        cursor\n      }\n    }\n  }\n}",
+    "{\n  \"warehouse_id\": \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\",\n  \"customer_account_id\": \"QWNjb3VudDoxMjM0\",\n  \"sku\": \"BLUE-TEE-M\",\n  \"status\": [\"uncounted\"],\n  \"count_type\": [\"[{id: \\\"Q3ljbGVDb3VudEJhdGNoQ291bnRUeXBlOjEyMzQ=\\\"}]\"],\n  \"date_from\": \"2026-07-09T15:30:00Z\",\n  \"date_to\": \"2026-07-09T15:30:00Z\",\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"cycle_counts\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": [{id: \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\"}]\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "cycle_counts",
+    "definitions": [
+      {
+        "name": "cycle_counts",
+        "kind": "query",
+        "args": [
+          {
+            "name": "warehouse_id",
+            "type": "String!",
+            "description": "The warehouse ID to filter cycle counts by. Example: \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\""
+          },
+          {
+            "name": "customer_account_id",
+            "type": "String",
+            "description": "Filter by customer account ID (for 3PL accounts). Example: \"QWNjb3VudDoxMjM0\""
+          },
+          {
+            "name": "sku",
+            "type": "String",
+            "description": "Filter by SKU. Example: \"BLUE-TEE-M\""
+          },
+          {
+            "name": "status",
+            "type": "[String]",
+            "description": "Filter by status. Possible values: uncounted, in_progress, closed. Example: [\"uncounted\"]"
+          },
+          {
+            "name": "count_type",
+            "type": "[DSCycleCountBatchCountTypes]",
+            "description": "Filter by count type. Example: [{id: \"Q3ljbGVDb3VudEJhdGNoQ291bnRUeXBlOjEyMzQ=\"}]"
+          },
+          {
+            "name": "date_from",
+            "type": "ISODateTime",
+            "description": "Filter by created date (from). Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "date_to",
+            "type": "ISODateTime",
+            "description": "Filter by created date (to). Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "CycleCountsQueryResult",
+        "description": "Fetch cycle counts matching the supplied arguments. Example: {id: \"Q3ljbGVDb3VudHNRdWVyeVJlc3VsdDoxMjM0\"}"
+      },
+      {
+        "name": "CycleCountsQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "CycleCountBatchConnection",
+            "description": "Paginated cycle counts returned by this query. Example: [{id: \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "CycleCountBatchConnection",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "pageInfo",
+            "type": "PageInfo!",
+            "description": "Pagination data for this connection."
+          },
+          {
+            "name": "edges",
+            "type": "[CycleCountBatchEdge]!",
+            "description": "Contains the nodes in this connection."
+          }
+        ]
+      },
+      {
+        "name": "CycleCountBatchEdge",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "node",
+            "type": "CycleCountBatch",
+            "description": "The item at the end of the edge"
+          },
+          {
+            "name": "cursor",
+            "type": "String!",
+            "description": "A cursor for use in pagination"
+          }
+        ],
+        "description": "A Relay edge containing a `CycleCountBatch` and its cursor."
+      },
+      {
+        "name": "CycleCountBatch",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "description": "Human-readable name for this cycle count batch. Example: \"2\""
+          },
+          {
+            "name": "warehouse_id",
+            "type": "String",
+            "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\""
+          },
+          {
+            "name": "account_id",
+            "type": "String",
+            "description": "Public API account ID that identifies the related record. Example: \"Q3ljbGVDb3VudEJhdGNoOjEyMzQ=\""
+          },
+          {
+            "name": "count_type",
+            "type": "DSCycleCountBatchCountTypes",
+            "description": "Count type for this cycle count batch. Example: {id: \"Q3ljbGVDb3VudEJhdGNoQ291bnRUeXBlOjEyMzQ=\"}"
+          },
+          {
+            "name": "queue_status",
+            "type": "DSCycleCountBatchQueueStatusTypes",
+            "description": "Current queue status; use the API status values returned by this field when filtering or updating. Example: {id: \"Q3ljbGVDb3VudEJhdGNoUXVldWVTdGF0dXM6MTIzNA==\"}"
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "description": "uncounted | in_progress | closed. Example: \"pending\""
+          },
+          {
+            "name": "progress",
+            "type": "Int",
+            "description": "Percentage of items counted (0-100). Example: 2"
+          },
+          {
+            "name": "counted",
+            "type": "Int",
+            "description": "Number of items counted. Example: 2"
+          },
+          {
+            "name": "uncounted",
+            "type": "Int",
+            "description": "Number of items not yet counted. Example: 2"
+          },
+          {
+            "name": "due_date",
+            "type": "ISODateTime",
+            "description": "Due date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "started_at",
+            "type": "ISODateTime",
+            "description": "Started at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "ended_at",
+            "type": "ISODateTime",
+            "description": "Ended at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "created_at",
+            "type": "ISODateTime",
+            "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "updated_at",
+            "type": "ISODateTime",
+            "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "locations",
+            "type": "CycleCountProgressType",
+            "description": "Location count progress (total/counted). Example: {id: \"TG9jYXRpb246MTIzNA==\", name: \"A01-01-01\"}"
+          },
+          {
+            "name": "skus",
+            "type": "CycleCountProgressType",
+            "description": "SKU count progress (total/counted). Example: {id: \"Q3ljbGVDb3VudFByb2dyZXNzVHlwZToxMjM0\"}"
+          }
+        ]
+      },
+      {
+        "name": "PageInfo",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "hasNextPage",
+            "type": "Boolean!",
+            "description": "When paginating forwards, are there more items?"
+          },
+          {
+            "name": "hasPreviousPage",
+            "type": "Boolean!",
+            "description": "When paginating backwards, are there more items?"
+          },
+          {
+            "name": "startCursor",
+            "type": "String",
+            "description": "When paginating backwards, the cursor to continue."
+          },
+          {
+            "name": "endCursor",
+            "type": "String",
+            "description": "When paginating forwards, the cursor to continue."
+          }
+        ],
+        "description": "The Relay compliant `PageInfo` type, containing data necessary to paginate this connection."
+      }
+    ],
+    "examples": []
+  }
+}

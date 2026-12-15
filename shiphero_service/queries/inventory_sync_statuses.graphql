@@ -1,0 +1,28 @@
+query inventory_sync_statuses($warehouse_id: String, $customer_account_id: String, $status: String, $analyze: Boolean) {
+  inventory_sync_statuses(warehouse_id: $warehouse_id, customer_account_id: $customer_account_id, status: $status, analyze: $analyze) {
+    request_id
+    complexity
+    data {
+      pageInfo { hasNextPage hasPreviousPage startCursor endCursor }
+      edges {
+        node {
+          id
+          url
+          user_id
+          account_id
+          warehouse_id
+          customer_account_id
+          total_count
+          status
+          error
+          created_at
+          updated_at
+          success_count
+          error_count
+          finished_count
+        }
+        cursor
+      }
+    }
+  }
+}

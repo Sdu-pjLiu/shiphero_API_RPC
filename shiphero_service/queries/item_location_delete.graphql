@@ -1,0 +1,3 @@
+mutation item_location_delete($data: DeleteItemLocationInput!) {
+  item_location_delete(data: $data) { request_id complexity ok deleted_ids }
+}

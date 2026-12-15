@@ -1,0 +1,7 @@
+mutation wholesale_order_print_packing_slip($data: WholesaleOrderPrintPackingSlipInput!) {
+  wholesale_order_print_packing_slip(data: $data) {
+    request_id
+    complexity
+    pdf_url
+  }
+}

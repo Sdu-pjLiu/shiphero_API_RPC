@@ -1,0 +1,23 @@
+mutation webhook_disable($data: DisableWebhookInput!) {
+  webhook_disable(data: $data) {
+    request_id
+    complexity
+    webhook { ...WebhookFields }
+  }
+}
+
+fragment WebhookFields on Webhook {
+  id
+  legacy_id
+  account_id
+  shop_name
+  name
+  url
+  source
+  enabled
+  health
+  created_at
+  updated_at
+  last_enabled_change
+  shared_signature_secret
+}

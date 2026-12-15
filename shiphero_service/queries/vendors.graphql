@@ -1,0 +1,51 @@
+query vendors($analyze: Boolean) {
+  vendors(analyze: $analyze) {
+    request_id
+    complexity
+    data(first: 10) { ...VendorConnectionFields }
+  }
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment AddressFields on Address {
+  name
+  address1
+  address2
+  city
+  state
+  country
+  zip
+  phone
+}
+
+fragment VendorFields on Vendor {
+  id
+  legacy_id
+  name
+  email
+  account_number
+  account_id
+  address { ...AddressFields }
+  currency
+  internal_note
+  default_po_note
+  logo
+  partner_vendor_id
+  created_at
+}
+
+fragment VendorEdgeFields on VendorEdge {
+  node { ...VendorFields }
+  cursor
+}
+
+fragment VendorConnectionFields on VendorConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...VendorEdgeFields }
+}

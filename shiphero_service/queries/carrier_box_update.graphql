@@ -1,0 +1,35 @@
+mutation carrier_box_update(
+  $data: UpdateCarrierBoxInput!
+) {
+  carrier_box_update(
+    data: $data
+  ) {
+    request_id
+    complexity
+    carrier_box {
+      
+    
+      account_id
+      box_code
+      warehouse_identifier
+      warehouse_id
+      on_hand
+      active
+      price
+      carrier
+      carrier_code
+      name
+      area
+      dimensions {
+        
+      
+        weight
+        height
+        width
+        length
+      }
+      international
+      barcode
+    }
+  }
+}

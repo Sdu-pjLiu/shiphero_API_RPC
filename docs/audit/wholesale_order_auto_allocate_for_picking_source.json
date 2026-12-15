@@ -1,0 +1,303 @@
+{
+  "name": "wholesale_order_auto_allocate_for_picking",
+  "definitions": [
+    {
+      "name": "wholesale_order_auto_allocate_for_picking",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "WholesaleOrderAutoAllocateInput!"
+        }
+      ],
+      "return_type": "WholesaleOrderAutoAllocateForPickingMutationOutput",
+      "description": "Allocates inventory from warehouse locations for picking a wholesale order, using the given location, lot,\nand stock sorting rules. The order must have exactly one pending shipment."
+    },
+    {
+      "name": "WholesaleOrderAutoAllocateForPickingMutationOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "line_items",
+          "type": "[WholesaleOrderAutoAllocateForPickingType]",
+          "description": "List of line items associated with this wholesale order auto allocate for picking. Example: [{sku: \"BLUE-TEE-M\", quantity: 2}]"
+        }
+      ]
+    },
+    {
+      "name": "WholesaleOrderAutoAllocateForPickingType",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "line_item_id",
+          "type": "ID",
+          "description": "Public API line item ID that identifies the related record. Example: \"TGluZUl0ZW06MTIzNA==\""
+        },
+        {
+          "name": "quantity",
+          "type": "Int",
+          "description": "Quantity as a whole-unit count. Example: 2"
+        },
+        {
+          "name": "product",
+          "type": "Product",
+          "description": "Product associated with this wholesale order auto allocate for picking. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        },
+        {
+          "name": "allocations",
+          "type": "[AllocationType]",
+          "description": "List of allocations for this wholesale order auto allocate for picking. Example: [{id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}]"
+        }
+      ]
+    },
+    {
+      "name": "WholesaleOrderAutoAllocateInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "order_id",
+          "type": "String!",
+          "description": "Public API order ID for the wholesale order to update. Example: \"T3JkZXI6MTIzNA==\""
+        },
+        {
+          "name": "prioritized_location_ids",
+          "type": "[String!]",
+          "description": "List of public API prioritized location IDs identifying related records. Example: [\"Q2FsbDoxMjM0\", \"Q2FsbDo1Njc4\"]",
+          "default": "[]"
+        },
+        {
+          "name": "sort_lots",
+          "type": "WholesaleSortBinByLotsDate",
+          "description": "Sort lots for this wholesale order auto allocate. Example: \"2026-07-09T15:30:00Z\"",
+          "default": "RECEIVING_FIFO"
+        },
+        {
+          "name": "location_type",
+          "type": "WholesaleLocationType",
+          "description": "Location type for this wholesale order auto allocate. Example: \"Pick Bin\"",
+          "default": "NON_PICKABLE"
+        },
+        {
+          "name": "sort_stock",
+          "type": "WholesaleSortBinByStock",
+          "description": "Sort stock for this wholesale order auto allocate. Example: \"CREATED_AT_DESC\"",
+          "default": "LEAST"
+        },
+        {
+          "name": "prioritize_largest_uom",
+          "type": "Boolean",
+          "description": "Whether wholesale auto-allocation should prefer the largest UOM first. Example: true",
+          "default": "true"
+        },
+        {
+          "name": "lot_expires_in_days",
+          "type": "Int",
+          "description": "Lot expires in days as a numeric value. Example: 30"
+        }
+      ]
+    },
+    {
+      "name": "WholesaleSortBinByLotsDate",
+      "kind": "enum",
+      "values": [
+        {
+          "name": "RECEIVING_FIFO"
+        },
+        {
+          "name": "RECEIVING_LIFO"
+        },
+        {
+          "name": "EXPIRATION_FEFO"
+        },
+        {
+          "name": "EXPIRATION_LEFO"
+        }
+      ],
+      "description": "An enumeration."
+    },
+    {
+      "name": "WholesaleLocationType",
+      "kind": "enum",
+      "values": [
+        {
+          "name": "PICKABLE"
+        },
+        {
+          "name": "NON_PICKABLE"
+        },
+        {
+          "name": "SELLABLE"
+        }
+      ],
+      "description": "An enumeration."
+    },
+    {
+      "name": "WholesaleSortBinByStock",
+      "kind": "enum",
+      "values": [
+        {
+          "name": "LEAST"
+        },
+        {
+          "name": "MOST"
+        }
+      ],
+      "description": "An enumeration."
+    },
+    {
+      "name": "WholesaleOrderPickingFlow",
+      "kind": "enum",
+      "values": [
+        {
+          "name": "DESKTOP"
+        },
+        {
+          "name": "MOBILE"
+        },
+        {
+          "name": "MOBILE_ONLY_PICKING"
+        }
+      ],
+      "description": "An enumeration."
+    },
+    {
+      "name": "WholesaleOrderAutoAllocateForPickingType",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "line_item_id",
+          "type": "ID",
+          "description": "Public API line item ID that identifies the related record. Example: \"TGluZUl0ZW06MTIzNA==\""
+        },
+        {
+          "name": "quantity",
+          "type": "Int",
+          "description": "Quantity as a whole-unit count. Example: 2"
+        },
+        {
+          "name": "product",
+          "type": "Product",
+          "description": "Product associated with this wholesale order auto allocate for picking. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        },
+        {
+          "name": "allocations",
+          "type": "[AllocationType]",
+          "description": "List of allocations for this wholesale order auto allocate for picking. Example: [{id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}]"
+        }
+      ]
+    },
+    {
+      "name": "AllocationType",
+      "kind": "union",
+      "types": [
+        "AllocatedAllocationType",
+        "HospitalAllocationType",
+        "MissingAllocationType",
+        "AllocationErrorType"
+      ]
+    },
+    {
+      "name": "AllocatedAllocationType",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "quantity",
+          "type": "Int",
+          "description": "Quantity as a whole-unit count. Example: 2"
+        },
+        {
+          "name": "status",
+          "type": "PickingJobStatus",
+          "description": "Current status; use the API status values returned by this field when filtering or updating. Example: {id: \"UGlja2luZ0pvYlN0YXR1c1R5cGU6MTIzNA==\"}"
+        },
+        {
+          "name": "location",
+          "type": "Location",
+          "description": "Location for this allocated allocation. Example: {id: \"TG9jYXRpb246MTIzNA==\", name: \"A01-01-01\"}"
+        }
+      ]
+    },
+    {
+      "name": "HospitalAllocationType",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "quantity",
+          "type": "Int",
+          "description": "Quantity as a whole-unit count. Example: 2"
+        },
+        {
+          "name": "status",
+          "type": "PickingJobStatus",
+          "description": "Current status; use the API status values returned by this field when filtering or updating. Example: {id: \"UGlja2luZ0pvYlN0YXR1c1R5cGU6MTIzNA==\"}"
+        }
+      ]
+    },
+    {
+      "name": "MissingAllocationType",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "message",
+          "type": "String!"
+        },
+        {
+          "name": "quantity",
+          "type": "Int",
+          "description": "Quantity as a whole-unit count. Example: 2"
+        },
+        {
+          "name": "status",
+          "type": "PickingJobStatus",
+          "description": "Current status; use the API status values returned by this field when filtering or updating. Example: {id: \"UGlja2luZ0pvYlN0YXR1c1R5cGU6MTIzNA==\"}"
+        }
+      ]
+    },
+    {
+      "name": "AllocationErrorType",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "message",
+          "type": "String!"
+        },
+        {
+          "name": "quantity",
+          "type": "Int",
+          "description": "Quantity as a whole-unit count. Example: 2"
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

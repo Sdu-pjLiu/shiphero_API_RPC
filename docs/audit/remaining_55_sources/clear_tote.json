@@ -1,0 +1,54 @@
+{
+  "row": 93,
+  "kind": "mutation",
+  "name": "clear_tote",
+  "document": "clear_tote",
+  "url": "https://developer.shiphero.com/schema/mutations/clear-tote.html",
+  "example": "https://developer.shiphero.com/examples/#clear-tote",
+  "official_query": "mutation clear_tote(\n  $data: ClearToteInput!\n) {\n  clear_tote(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation clear_tote(\n  $data: ClearToteInput!\n) {\n  clear_tote(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+    "{\n  \"data\": {\n    \"tote_id\": \"VG90ZToxMjM0\",\n    \"return_inventory\": true\n  }\n}",
+    "{\n  \"data\": {\n    \"clear_tote\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"ok\": true\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "clear_tote",
+    "definitions": [
+      {
+        "name": "clear_tote",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "ClearToteInput!"
+          }
+        ],
+        "return_type": "ClearToteOutput",
+        "description": "Same as tote_clear. Removes all current picks from a tote and puts them back in their original locations."
+      },
+      {
+        "name": "ClearToteOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "ok",
+            "type": "Boolean",
+            "description": "True when the mutation completed successfully. Example: true"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

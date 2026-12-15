@@ -1,0 +1,7 @@
+mutation wholesale_order_generate_bol_document($data: WholesaleOrderGenerateBOLInput!) {
+  wholesale_order_generate_bol_document(data: $data) {
+    request_id
+    complexity
+    pdf_url
+  }
+}

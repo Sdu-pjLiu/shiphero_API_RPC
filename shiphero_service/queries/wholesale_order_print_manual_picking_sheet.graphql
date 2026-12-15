@@ -1,0 +1,3 @@
+mutation wholesale_order_print_manual_picking_sheet($data: WholesaleOrderPrintManualPickingSheetInput!) {
+  wholesale_order_print_manual_picking_sheet(data: $data) { request_id complexity picking_sheet_url }
+}

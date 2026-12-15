@@ -1,0 +1,130 @@
+{
+  "row": 92,
+  "kind": "mutation",
+  "name": "carrier_box_update",
+  "document": "carrier_box_update",
+  "url": "https://developer.shiphero.com/schema/mutations/carrier-box-update.html",
+  "example": "https://developer.shiphero.com/schema/mutations/carrier-box-update.html#mutation",
+  "official_query": "mutation carrier_box_update(\n  $data: UpdateCarrierBoxInput!\n) {\n  carrier_box_update(\n    data: $data\n  ) {\n    request_id\n    complexity\n    carrier_box {\n      ...CarrierBoxFragment+\n    \n      account_id\n      box_code\n      warehouse_identifier\n      warehouse_id\n      on_hand\n      active\n      price\n      carrier\n      carrier_code\n      name\n      area\n      dimensions {\n        ...DimensionsFragment+\n      \n        weight\n        height\n        width\n        length\n      }\n      international\n      barcode\n    }\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation carrier_box_update(\n  $data: UpdateCarrierBoxInput!\n) {\n  carrier_box_update(\n    data: $data\n  ) {\n    request_id\n    complexity\n    carrier_box {\n      ...CarrierBoxFragment+\n    \n      account_id\n      box_code\n      warehouse_identifier\n      warehouse_id\n      on_hand\n      active\n      price\n      carrier\n      carrier_code\n      name\n      area\n      dimensions {\n        ...DimensionsFragment+\n      \n        weight\n        height\n        width\n        length\n      }\n      international\n      barcode\n    }\n  }\n}",
+    "{\n  \"data\": {\n    \"box_code\": \"STANDARD\",\n    \"warehouse_id\": \"V2FyZWhvdXNlOjEyMzQ=\",\n    \"on_hand\": 2,\n    \"price\": 19.99\n  }\n}",
+    "{\n  \"data\": {\n    \"carrier_box_update\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"carrier_box\": {carrier: \"ups\", method: \"ups_ground\"}\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "carrier_box_update",
+    "definitions": [
+      {
+        "name": "carrier_box_update",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "UpdateCarrierBoxInput!"
+          }
+        ],
+        "return_type": "UpdateCarrierBoxOutput",
+        "description": "Updates the price or quantity on hand of a carrier box in a warehouse."
+      },
+      {
+        "name": "UpdateCarrierBoxOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "carrier_box",
+            "type": "CarrierBox",
+            "description": "Carrier box returned by this operation. Example: {carrier: \"ups\", method: \"ups_ground\"}"
+          }
+        ]
+      },
+      {
+        "name": "CarrierBox",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "account_id",
+            "type": "String",
+            "description": "Public API account ID that identifies the related record. Example: \"Q2FycmllckJveDoxMjM0\""
+          },
+          {
+            "name": "box_code",
+            "type": "String",
+            "description": "Carrier box code used to identify this package type. Example: \"STANDARD\""
+          },
+          {
+            "name": "warehouse_identifier",
+            "type": "String",
+            "description": "Warehouse display identifier, usually Primary or Secondary. Use warehouse_id for the public API warehouse ID. Example: \"Primary Warehouse\""
+          },
+          {
+            "name": "warehouse_id",
+            "type": "String",
+            "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"Q2FycmllckJveDoxMjM0\""
+          },
+          {
+            "name": "on_hand",
+            "type": "Int",
+            "description": "On hand as a whole-unit count. Example: 2"
+          },
+          {
+            "name": "active",
+            "type": "Boolean",
+            "description": "Whether this carrier box is active and available for use. Example: true"
+          },
+          {
+            "name": "price",
+            "type": "Decimal",
+            "description": "Customer-facing charge amount as a decimal monetary value in the order currency; distinct from value/customs_value used for declared value. Example: 19.99"
+          },
+          {
+            "name": "carrier",
+            "type": "String",
+            "description": "Carrier name or carrier code used for shipping. Example: \"ups\""
+          },
+          {
+            "name": "carrier_code",
+            "type": "String",
+            "description": "Carrier code for this carrier box. Example: \"ups\""
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "description": "Human-readable name for this carrier box. Example: \"UPS Medium Box\""
+          },
+          {
+            "name": "area",
+            "type": "Decimal",
+            "description": "Monetary amount as a decimal value in the record currency; not cents. Example: 96.0"
+          },
+          {
+            "name": "dimensions",
+            "type": "Dimensions",
+            "description": "Package or item dimensions. Length, width, and height are in inches unless account or carrier configuration specifies another unit. Example: {length: 12.5, width: 8.0, height: 4.0}"
+          },
+          {
+            "name": "international",
+            "type": "Boolean",
+            "description": "Whether this carrier box supports international shipments. Example: true"
+          },
+          {
+            "name": "barcode",
+            "type": "String",
+            "description": "Barcode value for the carrier box. Example: \"012345678905\""
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

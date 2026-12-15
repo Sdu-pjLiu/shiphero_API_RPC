@@ -1,0 +1,794 @@
+{
+  "date": "2026-12-15",
+  "status": "completed",
+  "initial_gray_rows": 43,
+  "completed": 43,
+  "other_55_apis_unchanged": true,
+  "validation": {
+    "tests": 198,
+    "tests_passed": 198,
+    "graphql_files": 158,
+    "django_check": "passed",
+    "proto_check": "passed",
+    "official_expanded_selection_coverage": "158/158",
+    "green_excel_rows": "158/158",
+    "live_account_requests": false,
+    "official_full_sdl_available": false
+  },
+  "operations": [
+    {
+      "row": 28,
+      "name": "inventory_sync_items_status",
+      "kind": "query",
+      "url": "https://developer.shiphero.com/schema/queries/inventory-sync-items-status.html",
+      "example": "https://developer.shiphero.com/schema/queries/inventory-sync-items-status.html#query",
+      "method": "ListInventorySyncItemsStatus",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 22,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 18,
+      "status": "passed",
+      "query_sha256": "a8ba8b6a5b5cb5796b99049d58bb9c49455632d9a106b729d2c5cff5678048b0"
+    },
+    {
+      "row": 29,
+      "name": "inventory_sync_status",
+      "kind": "query",
+      "url": "https://developer.shiphero.com/schema/queries/inventory-sync-status.html",
+      "example": "https://developer.shiphero.com/schema/queries/inventory-sync-status.html#query",
+      "method": "GetInventorySyncStatus",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 17,
+        "input_fields": 2
+      },
+      "examples": 0,
+      "sequence": 19,
+      "status": "passed",
+      "query_sha256": "3c78ad3c08dc2e4ddb56540d2b6536e813b8d0327955c2f1b49b644482db090c"
+    },
+    {
+      "row": 30,
+      "name": "inventory_sync_statuses",
+      "kind": "query",
+      "url": "https://developer.shiphero.com/schema/queries/inventory-sync-statuses.html",
+      "example": "https://developer.shiphero.com/schema/queries/inventory-sync-statuses.html#query",
+      "method": "ListInventorySyncStatuses",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 25,
+        "input_fields": 4
+      },
+      "examples": 0,
+      "sequence": 20,
+      "status": "passed",
+      "query_sha256": "9210cc4c0972faa47ff5f2a32581d731d9d990f7c96b63d1e42eb65e75771f6c"
+    },
+    {
+      "row": 67,
+      "name": "user",
+      "kind": "query",
+      "url": "https://developer.shiphero.com/schema/queries/user.html",
+      "example": "https://developer.shiphero.com/examples/#user",
+      "method": "GetUser",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 1829,
+        "input_fields": 5
+      },
+      "examples": 1,
+      "sequence": 41,
+      "status": "passed",
+      "query_sha256": "1e52661e0ec2c96cdc65ca178c7019b9e8ba152f97f309a5438c4eb62ea7a693"
+    },
+    {
+      "row": 69,
+      "name": "users",
+      "kind": "query",
+      "url": "https://developer.shiphero.com/schema/queries/users.html",
+      "example": "https://developer.shiphero.com/schema/queries/users.html#query",
+      "method": "ListUsers",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 1837,
+        "input_fields": 6
+      },
+      "examples": 0,
+      "sequence": 43,
+      "status": "passed",
+      "query_sha256": "469e90c29fe22a26c5466da5332ada710759f1984894496928b6c5d2ce962dd5"
+    },
+    {
+      "row": 77,
+      "name": "wholesale_staging_location_candidates",
+      "kind": "query",
+      "url": "https://developer.shiphero.com/schema/queries/wholesale-staging-location-candidates.html",
+      "example": "https://developer.shiphero.com/schema/queries/wholesale-staging-location-candidates.html#query",
+      "method": "ListWholesaleStagingLocationCandidates",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 2835,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 50,
+      "status": "passed",
+      "query_sha256": "d207b1d330d26c09641ad69d0b7927d6b42e48c494dd9c1462a7497f9d0c3bd2"
+    },
+    {
+      "row": 80,
+      "name": "assembly_add_components",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/assembly-add-components.html",
+      "example": "https://developer.shiphero.com/schema/mutations/assembly-add-components.html#mutation",
+      "method": "AddAssemblyComponents",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 818,
+        "input_fields": 6
+      },
+      "examples": 0,
+      "sequence": 53,
+      "status": "passed",
+      "query_sha256": "3dbe53a9f2d0a29ec64fe9cdbaf53f464bfe39ce2caa727068d65f65a930ed1e"
+    },
+    {
+      "row": 81,
+      "name": "assembly_clear_components",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/assembly-clear-components.html",
+      "example": "https://developer.shiphero.com/schema/mutations/assembly-clear-components.html#mutation",
+      "method": "ClearAssemblyComponents",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 818,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 54,
+      "status": "passed",
+      "query_sha256": "8dc251549d0a489d1f5103b5e0085c7c2418414fda376a201254750807bc3f1a"
+    },
+    {
+      "row": 82,
+      "name": "assembly_remove_components",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/assembly-remove-components.html",
+      "example": "https://developer.shiphero.com/schema/mutations/assembly-remove-components.html#mutation",
+      "method": "RemoveAssemblyComponents",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 818,
+        "input_fields": 5
+      },
+      "examples": 0,
+      "sequence": 55,
+      "status": "passed",
+      "query_sha256": "751f332734bc4f11b780176b3c4d5b75e9a9733ae921fdd1f144501d1f378420"
+    },
+    {
+      "row": 83,
+      "name": "assembly_update_components",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/assembly-update-components.html",
+      "example": "https://developer.shiphero.com/schema/mutations/assembly-update-components.html#mutation",
+      "method": "UpdateAssemblyComponents",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 818,
+        "input_fields": 6
+      },
+      "examples": 0,
+      "sequence": 56,
+      "status": "passed",
+      "query_sha256": "ce545cde79e096e54e9709c88e82db1626b058d2f53d790fba5defb5794193a9"
+    },
+    {
+      "row": 97,
+      "name": "cycle_count_items_create",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/cycle-count-items-create.html",
+      "example": "https://developer.shiphero.com/examples/#cycle-count-items-create",
+      "method": "CreateItemsCycleCount",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 25,
+        "input_fields": 19
+      },
+      "examples": 1,
+      "sequence": 57,
+      "status": "passed",
+      "query_sha256": "f5f96d970bcc579e749b86e3e97ed9f3f158c485b7fb721dee7eee08eb9095fc"
+    },
+    {
+      "row": 98,
+      "name": "cycle_count_locations_create",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/cycle-count-locations-create.html",
+      "example": "https://developer.shiphero.com/examples/#cycle-count-locations-create",
+      "method": "CreateLocationsCycleCount",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 25,
+        "input_fields": 15
+      },
+      "examples": 1,
+      "sequence": 58,
+      "status": "passed",
+      "query_sha256": "a38db9f245a9645696b6bef6290c634283ed10ac2dc02404df4955c1d8eb5bce"
+    },
+    {
+      "row": 99,
+      "name": "cycle_count_recount_create",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/cycle-count-recount-create.html",
+      "example": "https://developer.shiphero.com/examples/#cycle-count-recount-create",
+      "method": "CreateRecountCycleCount",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 25,
+        "input_fields": 13
+      },
+      "examples": 1,
+      "sequence": 59,
+      "status": "passed",
+      "query_sha256": "fb3225dbd130f5261a9df8fe191859871474f936675064b8061c2c58fdbc50fb"
+    },
+    {
+      "row": 104,
+      "name": "inventory_add",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/inventory-add.html",
+      "example": "https://developer.shiphero.com/examples/#inventory",
+      "method": "AddInventory",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 14594,
+        "input_fields": 8
+      },
+      "examples": 1,
+      "sequence": 64,
+      "status": "passed",
+      "query_sha256": "ece7ec8f0d7d867dd86768fe6a8682b863942e5e7ecb49839672062720d125fb"
+    },
+    {
+      "row": 106,
+      "name": "inventory_remove",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/inventory-remove.html",
+      "example": "https://developer.shiphero.com/examples/#inventory",
+      "method": "RemoveInventory",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 14594,
+        "input_fields": 8
+      },
+      "examples": 1,
+      "sequence": 66,
+      "status": "passed",
+      "query_sha256": "a198b17aa6507668d49be26cadf31d701329a09b3866080deb655f37ca46bc1e"
+    },
+    {
+      "row": 107,
+      "name": "inventory_replace",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/inventory-replace.html",
+      "example": "https://developer.shiphero.com/schema/mutations/inventory-replace.html#mutation",
+      "method": "ReplaceInventory",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 14594,
+        "input_fields": 9
+      },
+      "examples": 0,
+      "sequence": 67,
+      "status": "passed",
+      "query_sha256": "65587cc64486515b51865c5fc2ac5a6fde84729439a64b5a52ada69fb1c31ca4"
+    },
+    {
+      "row": 108,
+      "name": "inventory_subtract",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/inventory-subtract.html",
+      "example": "https://developer.shiphero.com/schema/mutations/inventory-subtract.html#mutation",
+      "method": "SubtractInventory",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 14594,
+        "input_fields": 8
+      },
+      "examples": 0,
+      "sequence": 68,
+      "status": "passed",
+      "query_sha256": "60e26074950f718d72ad0feca760f364c878edac8ef92b8ebfb14c8d587a5885"
+    },
+    {
+      "row": 109,
+      "name": "inventory_sync",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/inventory-sync.html",
+      "example": "https://developer.shiphero.com/schema/mutations/inventory-sync.html#mutation",
+      "method": "SyncInventory",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 3,
+        "input_fields": 4
+      },
+      "examples": 0,
+      "sequence": 69,
+      "status": "passed",
+      "query_sha256": "7bd0dd6dff8d3885ea89eac3baf4e58ffab7085a98ea5fb84c536b1eb369dd30"
+    },
+    {
+      "row": 110,
+      "name": "inventory_sync_abort",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/inventory-sync-abort.html",
+      "example": "https://developer.shiphero.com/schema/mutations/inventory-sync-abort.html#mutation",
+      "method": "AbortInventorySync",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 17,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 70,
+      "status": "passed",
+      "query_sha256": "f9124a7fe22f237f422804a46146ac4f0fdc8df16fdea8eb999f0458a7dd4d6c"
+    },
+    {
+      "row": 111,
+      "name": "inventory_transfer",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/inventory-transfer.html",
+      "example": "https://developer.shiphero.com/schema/mutations/inventory-transfer.html#mutation",
+      "method": "TransferInventory",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 3,
+        "input_fields": 10
+      },
+      "examples": 0,
+      "sequence": 71,
+      "status": "passed",
+      "query_sha256": "4508b8e7a41e43c4eed3894f88642253621b9c5ea49995f9ca7212de2b49b049"
+    },
+    {
+      "row": 112,
+      "name": "item_location_delete",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/item-location-delete.html",
+      "example": "https://developer.shiphero.com/schema/mutations/item-location-delete.html#mutation",
+      "method": "DeleteItemLocations",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 4,
+        "input_fields": 2
+      },
+      "examples": 0,
+      "sequence": 72,
+      "status": "passed",
+      "query_sha256": "3cb961e6d57356bc8ea0453445746249822064158057013ccba264facdd34c37"
+    },
+    {
+      "row": 113,
+      "name": "kit_build",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/kit-build.html",
+      "example": "https://developer.shiphero.com/examples/#kit",
+      "method": "BuildKit",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 818,
+        "input_fields": 8
+      },
+      "examples": 1,
+      "sequence": 73,
+      "status": "passed",
+      "query_sha256": "cfb59d46913888e3c3ea5d4ebb2cba9394d6d5e599d3f59ed6df3947550e355f"
+    },
+    {
+      "row": 114,
+      "name": "kit_clear",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/kit-clear.html",
+      "example": "https://developer.shiphero.com/examples/#kit",
+      "method": "ClearKit",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 2,
+        "input_fields": 3
+      },
+      "examples": 1,
+      "sequence": 74,
+      "status": "passed",
+      "query_sha256": "9e3bda5bc5f89973871200cdda69f8472760c90faed9a3328f38a20bbcbfa1ba"
+    },
+    {
+      "row": 115,
+      "name": "kit_remove_components",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/kit-remove-components.html",
+      "example": "https://developer.shiphero.com/examples/#kit",
+      "method": "RemoveKitComponents",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 818,
+        "input_fields": 6
+      },
+      "examples": 1,
+      "sequence": 75,
+      "status": "passed",
+      "query_sha256": "7b01b7765e4365c4325461079ec8c98dc57cd88eedcc3a74b23642bc99c769d6"
+    },
+    {
+      "row": 119,
+      "name": "location_create",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/location-create.html",
+      "example": "https://developer.shiphero.com/schema/mutations/location-create.html#mutation",
+      "method": "CreateLocation",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 2827,
+        "input_fields": 16
+      },
+      "examples": 0,
+      "sequence": 76,
+      "status": "passed",
+      "query_sha256": "daa45099b30f7e3a7a156ae074f627ebb290642ae47a2a3b7c38c620e4039e22"
+    },
+    {
+      "row": 120,
+      "name": "location_delete",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/location-delete.html",
+      "example": "https://developer.shiphero.com/schema/mutations/location-delete.html#mutation",
+      "method": "DeleteLocation",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 2,
+        "input_fields": 2
+      },
+      "examples": 0,
+      "sequence": 77,
+      "status": "passed",
+      "query_sha256": "e9247b06eb503627e7df3dcd70328bb1053bc62c1dde27e7f6101cc20c070795"
+    },
+    {
+      "row": 121,
+      "name": "location_update",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/location-update.html",
+      "example": "https://developer.shiphero.com/schema/mutations/location-update.html#mutation",
+      "method": "UpdateLocation",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 2827,
+        "input_fields": 14
+      },
+      "examples": 0,
+      "sequence": 78,
+      "status": "passed",
+      "query_sha256": "900cc866fe339170fab7c68a15abbf5e7958c3d0ef15154812ae22079ba39e18"
+    },
+    {
+      "row": 122,
+      "name": "lot_assign_to_location",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/lot-assign-to-location.html",
+      "example": "https://developer.shiphero.com/schema/mutations/lot-assign-to-location.html#mutation",
+      "method": "AssignLotToLocation",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 14594,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 79,
+      "status": "passed",
+      "query_sha256": "a3c28a305f37277dbf66ddd05522bae3e7770a0383bac041dac95ddfa5707256"
+    },
+    {
+      "row": 178,
+      "name": "user_update",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/user-update.html",
+      "example": "https://developer.shiphero.com/schema/mutations/user-update.html#mutation",
+      "method": "UpdateUser",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 1829,
+        "input_fields": 12
+      },
+      "examples": 0,
+      "sequence": 122,
+      "status": "passed",
+      "query_sha256": "bbb3cb1751e01e7c823a7833687b88d400b08575e8067e67961afb1ac47d7222"
+    },
+    {
+      "row": 183,
+      "name": "warehouse_create",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/warehouse-create.html",
+      "example": "https://developer.shiphero.com/schema/mutations/warehouse-create.html#mutation",
+      "method": "CreateWarehouse",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 881,
+        "input_fields": 27
+      },
+      "examples": 0,
+      "sequence": 127,
+      "status": "passed",
+      "query_sha256": "13014fac0132bbe68cc9312f221aed403257e0bb4d1fe26513bcffabb374d4c2"
+    },
+    {
+      "row": 184,
+      "name": "warehouse_product_delete",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/warehouse-product-delete.html",
+      "example": "https://developer.shiphero.com/schema/mutations/warehouse-product-delete.html#mutation",
+      "method": "DeleteWarehouseProduct",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 2,
+        "input_fields": 4
+      },
+      "examples": 0,
+      "sequence": 128,
+      "status": "passed",
+      "query_sha256": "db4baabf03dd904da058b2fb12b315f7df210d6db570be8b44226bdfa359494b"
+    },
+    {
+      "row": 186,
+      "name": "warehouse_profile_create",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/warehouse-profile-create.html",
+      "example": "https://developer.shiphero.com/examples/#warehouse-profile-create",
+      "method": "CreateWarehouseProfile",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 882,
+        "input_fields": 28
+      },
+      "examples": 1,
+      "sequence": 130,
+      "status": "passed",
+      "query_sha256": "6967a6d736ecc9d71adcc97348b83a2cf9fdafa3f819fcf6eaf0035278f95f90"
+    },
+    {
+      "row": 192,
+      "name": "wholesale_order_auto_allocate_for_picking",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-auto-allocate-for-picking.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-auto-allocate-for-picking.html#mutation",
+      "method": "AutoAllocateWholesaleOrderForPicking",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 3653,
+        "input_fields": 8
+      },
+      "examples": 0,
+      "sequence": 136,
+      "status": "passed",
+      "query_sha256": "b657645dcf1717dab38130f8bbabe35572b3ff8c7005088792c914d22f2d333a"
+    },
+    {
+      "row": 195,
+      "name": "wholesale_order_fulfill",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-fulfill.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-fulfill.html#mutation",
+      "method": "FulfillWholesaleOrder",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 10218,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 139,
+      "status": "passed",
+      "query_sha256": "894b6187a6f86c0b8a62ac6b2c5186c9c7c5ac9c121bd30d07a1dc5faea01939"
+    },
+    {
+      "row": 198,
+      "name": "wholesale_order_import_packing_layout",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-import-packing-layout.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-import-packing-layout.html#mutation",
+      "method": "ImportWholesaleOrderPackingLayout",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 10218,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 142,
+      "status": "passed",
+      "query_sha256": "a8e04ad0ae0664800f8cc2f8368d1fe695effed5521fe29dc373f82c51315bd1"
+    },
+    {
+      "row": 199,
+      "name": "wholesale_order_mark_as_packed",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-mark-as-packed.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-mark-as-packed.html#mutation",
+      "method": "MarkWholesaleOrderAsPacked",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 3,
+        "input_fields": 2
+      },
+      "examples": 0,
+      "sequence": 143,
+      "status": "passed",
+      "query_sha256": "b86627c89f5d3ce1f79a04f7b4e042afeb88830773af9f017f8181c79ccb8b82"
+    },
+    {
+      "row": 200,
+      "name": "wholesale_order_print_labels",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-print-labels.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-print-labels.html#mutation",
+      "method": "PrintWholesaleOrderLabels",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 3,
+        "input_fields": 2
+      },
+      "examples": 0,
+      "sequence": 144,
+      "status": "passed",
+      "query_sha256": "059d6ba65fa5c3dd399bcd4a44f3736cc4a7fbf4dc8df09900bcf791cddd8f30"
+    },
+    {
+      "row": 201,
+      "name": "wholesale_order_print_manual_picking_sheet",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-print-manual-picking-sheet.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-print-manual-picking-sheet.html#mutation",
+      "method": "PrintWholesaleOrderManualPickingSheet",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 3,
+        "input_fields": 2
+      },
+      "examples": 0,
+      "sequence": 145,
+      "status": "passed",
+      "query_sha256": "b3dff6bf5699092be93c3d5eec555adc3917a185a141445e800663436cb7747c"
+    },
+    {
+      "row": 204,
+      "name": "wholesale_order_transfer_picks_to_staging",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-transfer-picks-to-staging.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-transfer-picks-to-staging.html#mutation",
+      "method": "TransferWholesaleOrderPicksToStaging",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 10218,
+        "input_fields": 2
+      },
+      "examples": 0,
+      "sequence": 148,
+      "status": "passed",
+      "query_sha256": "710884e56c84a4617529aa045b28caab335460d2aa60ff5f37956bd10563a196"
+    },
+    {
+      "row": 206,
+      "name": "wholesale_order_update_picking_flow",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-update-picking-flow.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-update-picking-flow.html#mutation",
+      "method": "UpdateWholesaleOrderPickingFlow",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 10218,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 150,
+      "status": "passed",
+      "query_sha256": "c0f2eec10da48552c8918d0ca0c50dd53ca14f70b3cbf81332852d0e0e974c51"
+    },
+    {
+      "row": 207,
+      "name": "wholesale_order_update_staging_location",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-update-staging-location.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-update-staging-location.html#mutation",
+      "method": "UpdateWholesaleOrderStagingLocation",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 10218,
+        "input_fields": 3
+      },
+      "examples": 0,
+      "sequence": 151,
+      "status": "passed",
+      "query_sha256": "345cfdf266fc093a54b909c3fd09232889cd853d685d6a335bc4d98ccdb594df"
+    },
+    {
+      "row": 208,
+      "name": "wholesale_set_as_ready_to_pick",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/wholesale-set-as-ready-to-pick.html",
+      "example": "https://developer.shiphero.com/schema/mutations/wholesale-set-as-ready-to-pick.html#mutation",
+      "method": "SetWholesaleOrderReadyToPick",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 3,
+        "input_fields": 2
+      },
+      "examples": 0,
+      "sequence": 152,
+      "status": "passed",
+      "query_sha256": "2cf6d54d391231ed709c271112441125a85668b67bda8380afadd9142dff61db"
+    },
+    {
+      "row": 209,
+      "name": "work_order_add_fees",
+      "kind": "mutation",
+      "url": "https://developer.shiphero.com/schema/mutations/work-order-add-fees.html",
+      "example": "https://developer.shiphero.com/examples/#work-order-add-fees",
+      "method": "AddWorkOrderFees",
+      "missing_types": [],
+      "issues": [],
+      "counts": {
+        "output_fields": 1948,
+        "input_fields": 8
+      },
+      "examples": 1,
+      "sequence": 153,
+      "status": "passed",
+      "query_sha256": "0fc8824db24cdd2809c616e4cc612b4eb9ef7f5c03bdc321bb11cb7ffc5bd041"
+    }
+  ]
+}

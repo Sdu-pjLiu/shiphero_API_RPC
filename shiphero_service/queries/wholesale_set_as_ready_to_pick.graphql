@@ -1,0 +1,3 @@
+mutation wholesale_set_as_ready_to_pick($data: WholesaleOrderSetReadyToPickInput!) {
+  wholesale_set_as_ready_to_pick(data: $data) { request_id complexity ok }
+}

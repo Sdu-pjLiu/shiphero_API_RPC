@@ -1,0 +1,3578 @@
+{
+  "date": "2026-12-16",
+  "scope": "AGENTS.md code conventions and cached official contracts; no RPC execution",
+  "apis": 213,
+  "queries": 78,
+  "mutations": 135,
+  "operations": [
+    {
+      "row": 2,
+      "method": "GetAccount",
+      "root": "account",
+      "document": "shiphero_service/queries/account.graphql",
+      "service": "GetAccount:544",
+      "process": "AccountProcess.get_account",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 3,
+      "method": "ListAdHocCharges",
+      "root": "ad_hoc_charges",
+      "document": "shiphero_service/queries/ad_hoc_charges.graphql",
+      "service": "ListAdHocCharges:559",
+      "process": "BillingProcess.list_ad_hoc_charges",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 4,
+      "method": "GetBill",
+      "root": "bill",
+      "document": "shiphero_service/queries/bill.graphql",
+      "service": "GetBill:574",
+      "process": "BillingProcess.get_bill",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 5,
+      "method": "GetBillCharge",
+      "root": "bill_charge",
+      "document": "shiphero_service/queries/bill_charge.graphql",
+      "service": "GetBillCharge:591",
+      "process": "BillingProcess.get_bill_charge",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 6,
+      "method": "ListBillCharges",
+      "root": "bill_charges",
+      "document": "shiphero_service/queries/bill_charges.graphql",
+      "service": "ListBillCharges:608",
+      "process": "BillingProcess.list_bill_charges",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 7,
+      "method": "GetBillingProfile",
+      "root": "billing_profile",
+      "document": "shiphero_service/queries/billing_profile.graphql",
+      "service": "GetBillingProfile:625",
+      "process": "BillingProcess.get_billing_profile",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 8,
+      "method": "ListBillingProfiles",
+      "root": "billing_profiles",
+      "document": "shiphero_service/queries/billing_profiles.graphql",
+      "service": "ListBillingProfiles:641",
+      "process": "BillingProcess.list_billing_profiles",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 9,
+      "method": "ListBills",
+      "root": "bills",
+      "document": "shiphero_service/queries/bills.graphql",
+      "service": "ListBills:655",
+      "process": "BillingProcess.list_bills",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 10,
+      "method": "GetCarrierBox",
+      "root": "carrier_box",
+      "document": "shiphero_service/queries/carrier_box.graphql",
+      "service": "GetCarrierBox:2710",
+      "process": "PackagingProcess.get_carrier_box",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 11,
+      "method": "ListCarrierBoxes",
+      "root": "carrier_boxes",
+      "document": "shiphero_service/queries/carrier_boxes.graphql",
+      "service": "ListCarrierBoxes:2723",
+      "process": "PackagingProcess.list_carrier_boxes",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 12,
+      "method": "GetCustomBox",
+      "root": "custom_box",
+      "document": "shiphero_service/queries/custom_box.graphql",
+      "service": "GetCustomBox:2736",
+      "process": "PackagingProcess.get_custom_box",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 13,
+      "method": "ListCustomBoxes",
+      "root": "custom_boxes",
+      "document": "shiphero_service/queries/custom_boxes.graphql",
+      "service": "ListCustomBoxes:2749",
+      "process": "PackagingProcess.list_custom_boxes",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 14,
+      "method": "GetCycleCount",
+      "root": "cycle_count",
+      "document": "shiphero_service/queries/cycle_count.graphql",
+      "service": "GetCycleCount:2762",
+      "process": "CycleCountProcess.get_cycle_count",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 15,
+      "method": "ListCycleCounts",
+      "root": "cycle_counts",
+      "document": "shiphero_service/queries/cycle_counts.graphql",
+      "service": "ListCycleCounts:2775",
+      "process": "CycleCountProcess.list_cycle_counts",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 16,
+      "method": "ListDataExports",
+      "root": "data_exports",
+      "document": "shiphero_service/queries/data_exports.graphql",
+      "service": "ListDataExports:2788",
+      "process": "DataExportProcess.list_data_exports",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 17,
+      "method": "ListExpirationLots",
+      "root": "expiration_lots",
+      "document": "shiphero_service/queries/expiration_lots.graphql",
+      "service": "ListExpirationLots:669",
+      "process": "InventoryProcess.list_expiration_lots",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 18,
+      "method": "GetFulfillmentInvoice",
+      "root": "fulfillment_invoice",
+      "document": "shiphero_service/queries/fulfillment_invoice.graphql",
+      "service": "GetFulfillmentInvoice:2801",
+      "process": "BillingProcess.get_fulfillment_invoice",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 19,
+      "method": "ListFulfillmentInvoices",
+      "root": "fulfillment_invoices",
+      "document": "shiphero_service/queries/fulfillment_invoices.graphql",
+      "service": "ListFulfillmentInvoices:2814",
+      "process": "BillingProcess.list_fulfillment_invoices",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 20,
+      "method": "GetInboundShipment",
+      "root": "inbound_shipment",
+      "document": "shiphero_service/queries/inbound_shipment.graphql",
+      "service": "GetInboundShipment:683",
+      "process": "InboundProcess.get_inbound_shipment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 21,
+      "method": "ListInboundShipmentImages",
+      "root": "inbound_shipment_images",
+      "document": "shiphero_service/queries/inbound_shipment_images.graphql",
+      "service": "ListInboundShipmentImages:699",
+      "process": "InboundProcess.list_inbound_shipment_images",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 22,
+      "method": "GetInboundShipmentLocationSummary",
+      "root": "inbound_shipment_location_summary",
+      "document": "shiphero_service/queries/inbound_shipment_location_summary.graphql",
+      "service": "GetInboundShipmentLocationSummary:715",
+      "process": "InboundProcess.get_inbound_shipment_location_summary",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 23,
+      "method": "GetInboundShipmentSummary",
+      "root": "inbound_shipment_summary",
+      "document": "shiphero_service/queries/inbound_shipment_summary.graphql",
+      "service": "GetInboundShipmentSummary:731",
+      "process": "InboundProcess.get_inbound_shipment_summary",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 24,
+      "method": "ListInboundShipments",
+      "root": "inbound_shipments",
+      "document": "shiphero_service/queries/inbound_shipments.graphql",
+      "service": "ListInboundShipments:747",
+      "process": "InboundProcess.list_inbound_shipments",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 25,
+      "method": "ListInventoryChanges",
+      "root": "inventory_changes",
+      "document": "shiphero_service/queries/inventory_changes.graphql",
+      "service": "ListInventoryChanges:761",
+      "process": "InventoryProcess.list_inventory_changes",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 26,
+      "method": "GetInventorySnapshot",
+      "root": "inventory_snapshot",
+      "document": "shiphero_service/queries/inventory_snapshot.graphql",
+      "service": "GetInventorySnapshot:775",
+      "process": "InventoryProcess.get_inventory_snapshot",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 27,
+      "method": "ListInventorySnapshots",
+      "root": "inventory_snapshots",
+      "document": "shiphero_service/queries/inventory_snapshots.graphql",
+      "service": "ListInventorySnapshots:791",
+      "process": "InventoryProcess.list_inventory_snapshots",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 28,
+      "method": "ListInventorySyncItemsStatus",
+      "root": "inventory_sync_items_status",
+      "document": "shiphero_service/queries/inventory_sync_items_status.graphql",
+      "service": "ListInventorySyncItemsStatus:2151",
+      "process": "InventoryProcess.list_inventory_sync_items_status",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 29,
+      "method": "GetInventorySyncStatus",
+      "root": "inventory_sync_status",
+      "document": "shiphero_service/queries/inventory_sync_status.graphql",
+      "service": "GetInventorySyncStatus:2164",
+      "process": "InventoryProcess.get_inventory_sync_status",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 30,
+      "method": "ListInventorySyncStatuses",
+      "root": "inventory_sync_statuses",
+      "document": "shiphero_service/queries/inventory_sync_statuses.graphql",
+      "service": "ListInventorySyncStatuses:2177",
+      "process": "InventoryProcess.list_inventory_sync_statuses",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 31,
+      "method": "ListItemLocations",
+      "root": "item_locations",
+      "document": "shiphero_service/queries/item_locations.graphql",
+      "service": "ListItemLocations:805",
+      "process": "InventoryProcess.list_item_locations",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 32,
+      "method": "ListLaborJobs",
+      "root": "labor_jobs",
+      "document": "shiphero_service/queries/labor_jobs.graphql",
+      "service": "ListLaborJobs:2827",
+      "process": "LaborProcess.list_labor_jobs",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 33,
+      "method": "ListLaborUnits",
+      "root": "labor_units",
+      "document": "shiphero_service/queries/labor_units.graphql",
+      "service": "ListLaborUnits:2840",
+      "process": "LaborProcess.list_labor_units",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 34,
+      "method": "ListLaborWorkers",
+      "root": "labor_workers",
+      "document": "shiphero_service/queries/labor_workers.graphql",
+      "service": "ListLaborWorkers:2853",
+      "process": "LaborProcess.list_labor_workers",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 35,
+      "method": "GetLakeheroDataExport",
+      "root": "lakehero_data_export",
+      "document": "shiphero_service/queries/lakehero_data_export.graphql",
+      "service": "GetLakeheroDataExport:2866",
+      "process": "DataExportProcess.get_lakehero_data_export",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 36,
+      "method": "ListLicensePlateNumbers",
+      "root": "license_plate_numbers",
+      "document": "shiphero_service/queries/license_plate_numbers.graphql",
+      "service": "ListLicensePlateNumbers:2880",
+      "process": "LpnProcess.list_license_plate_numbers",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 37,
+      "method": "GetLocation",
+      "root": "location",
+      "document": "shiphero_service/queries/location.graphql",
+      "service": "GetLocation:819",
+      "process": "InventoryProcess.get_location",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 38,
+      "method": "ListLocations",
+      "root": "locations",
+      "document": "shiphero_service/queries/locations.graphql",
+      "service": "ListLocations:833",
+      "process": "InventoryProcess.list_locations",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 39,
+      "method": "GetMe",
+      "root": "me",
+      "document": "shiphero_service/queries/me.graphql",
+      "service": "GetMe:847",
+      "process": "AccountProcess.get_me",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 40,
+      "method": "ListMergeableOrders",
+      "root": "mergeable_orders",
+      "document": "shiphero_service/queries/mergeable_orders.graphql",
+      "service": "ListMergeableOrders:861",
+      "process": "OrderProcess.list_mergeable_orders",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 41,
+      "method": "GetNode",
+      "root": "node",
+      "document": "shiphero_service/queries/query_node.graphql",
+      "service": "GetNode:2893",
+      "process": "UtilityProcess.get_node",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 42,
+      "method": "GetOrder",
+      "root": "order",
+      "document": "shiphero_service/queries/order.graphql",
+      "service": "GetOrder:508",
+      "process": "OrderProcess.get_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 43,
+      "method": "ListOrderHistory",
+      "root": "order_history",
+      "document": "shiphero_service/queries/order_history.graphql",
+      "service": "ListOrderHistory:875",
+      "process": "OrderProcess.list_order_history",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 44,
+      "method": "ListOrders",
+      "root": "orders",
+      "document": "shiphero_service/queries/orders.graphql",
+      "service": "ListOrders:529",
+      "process": "OrderProcess.list_orders",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 45,
+      "method": "GetPackersPerformanceDashboard",
+      "root": "packers_performance_dashboard",
+      "document": "shiphero_service/queries/packers_performance_dashboard.graphql",
+      "service": "GetPackersPerformanceDashboard:2906",
+      "process": "LaborProcess.get_packers_performance_dashboard",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 46,
+      "method": "ListPacksPerDay",
+      "root": "packs_per_day",
+      "document": "shiphero_service/queries/packs_per_day.graphql",
+      "service": "ListPacksPerDay:2919",
+      "process": "LaborProcess.list_packs_per_day",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 47,
+      "method": "GetPickersPerformanceDashboard",
+      "root": "pickers_performance_dashboard",
+      "document": "shiphero_service/queries/pickers_performance_dashboard.graphql",
+      "service": "GetPickersPerformanceDashboard:2932",
+      "process": "LaborProcess.get_pickers_performance_dashboard",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 48,
+      "method": "ListPicksPerDay",
+      "root": "picks_per_day",
+      "document": "shiphero_service/queries/picks_per_day.graphql",
+      "service": "ListPicksPerDay:2945",
+      "process": "LaborProcess.list_picks_per_day",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 49,
+      "method": "GetProduct",
+      "root": "product",
+      "document": "shiphero_service/queries/product.graphql",
+      "service": "GetProduct:889",
+      "process": "ProductProcess.get_product",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 50,
+      "method": "ListProductProfiles",
+      "root": "product_profiles",
+      "document": "shiphero_service/queries/product_profiles.graphql",
+      "service": "ListProductProfiles:903",
+      "process": "ProductProcess.list_product_profiles",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 51,
+      "method": "ListProductStores",
+      "root": "product_stores",
+      "document": "shiphero_service/queries/product_stores.graphql",
+      "service": "ListProductStores:917",
+      "process": "ProductProcess.list_product_stores",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 52,
+      "method": "ListProducts",
+      "root": "products",
+      "document": "shiphero_service/queries/products.graphql",
+      "service": "ListProducts:933",
+      "process": "ProductProcess.list_products",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 53,
+      "method": "GetPurchaseOrder",
+      "root": "purchase_order",
+      "document": "shiphero_service/queries/purchase_order.graphql",
+      "service": "GetPurchaseOrder:947",
+      "process": "PurchaseProcess.get_purchase_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 54,
+      "method": "ListPurchaseOrders",
+      "root": "purchase_orders",
+      "document": "shiphero_service/queries/purchase_orders.graphql",
+      "service": "ListPurchaseOrders:961",
+      "process": "PurchaseProcess.list_purchase_orders",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 55,
+      "method": "GetRecurringDataExport",
+      "root": "recurring_data_export",
+      "document": "shiphero_service/queries/recurring_data_export.graphql",
+      "service": "GetRecurringDataExport:2958",
+      "process": "DataExportProcess.get_recurring_data_export",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 56,
+      "method": "GetReturn",
+      "root": "return",
+      "document": "shiphero_service/queries/return.graphql",
+      "service": "GetReturn:975",
+      "process": "ReturnProcess.get_return",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 57,
+      "method": "GetReturnExchange",
+      "root": "return_exchange",
+      "document": "shiphero_service/queries/return_exchange.graphql",
+      "service": "GetReturnExchange:991",
+      "process": "ReturnProcess.get_return_exchange",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 58,
+      "method": "ListReturns",
+      "root": "returns",
+      "document": "shiphero_service/queries/returns.graphql",
+      "service": "ListReturns:1007",
+      "process": "ReturnProcess.list_returns",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 59,
+      "method": "GetShipment",
+      "root": "shipment",
+      "document": "shiphero_service/queries/shipment.graphql",
+      "service": "GetShipment:1021",
+      "process": "ShipmentProcess.get_shipment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 60,
+      "method": "ListShipments",
+      "root": "shipments",
+      "document": "shiphero_service/queries/shipments.graphql",
+      "service": "ListShipments:1035",
+      "process": "ShipmentProcess.list_shipments",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 61,
+      "method": "GetShippingContainer",
+      "root": "shipping_container",
+      "document": "shiphero_service/queries/shipping_container.graphql",
+      "service": "GetShippingContainer:2971",
+      "process": "ContainerProcess.get_shipping_container",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 62,
+      "method": "ListShippingContainers",
+      "root": "shipping_containers",
+      "document": "shiphero_service/queries/shipping_containers.graphql",
+      "service": "ListShippingContainers:2984",
+      "process": "ContainerProcess.list_shipping_containers",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 63,
+      "method": "GetShippingPlan",
+      "root": "shipping_plan",
+      "document": "shiphero_service/queries/shipping_plan.graphql",
+      "service": "GetShippingPlan:1049",
+      "process": "ShippingProcess.get_shipping_plan",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 64,
+      "method": "GetTote",
+      "root": "tote",
+      "document": "shiphero_service/queries/tote.graphql",
+      "service": "GetTote:2997",
+      "process": "ToteProcess.get_tote",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 65,
+      "method": "ListToteHistory",
+      "root": "tote_history",
+      "document": "shiphero_service/queries/tote_history.graphql",
+      "service": "ListToteHistory:3010",
+      "process": "ToteProcess.list_tote_history",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 66,
+      "method": "ListTotes",
+      "root": "totes",
+      "document": "shiphero_service/queries/totes.graphql",
+      "service": "ListTotes:3023",
+      "process": "ToteProcess.list_totes",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 67,
+      "method": "GetUser",
+      "root": "user",
+      "document": "shiphero_service/queries/user.graphql",
+      "service": "GetUser:2190",
+      "process": "AccountProcess.get_user",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 68,
+      "method": "GetUserQuota",
+      "root": "user_quota",
+      "document": "shiphero_service/queries/user_quota.graphql",
+      "service": "GetUserQuota:1058",
+      "process": "AccountProcess.get_user_quota",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 69,
+      "method": "ListUsers",
+      "root": "users",
+      "document": "shiphero_service/queries/users.graphql",
+      "service": "ListUsers:2203",
+      "process": "AccountProcess.list_users",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 70,
+      "method": "GetUuid",
+      "root": "uuid",
+      "document": "shiphero_service/queries/uuid.graphql",
+      "service": "GetUuid:3036",
+      "process": "UtilityProcess.get_uuid",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 71,
+      "method": "ListVendors",
+      "root": "vendors",
+      "document": "shiphero_service/queries/vendors.graphql",
+      "service": "ListVendors:1069",
+      "process": "InventoryProcess.list_vendors",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 72,
+      "method": "ListWarehouseProducts",
+      "root": "warehouse_products",
+      "document": "shiphero_service/queries/warehouse_products.graphql",
+      "service": "ListWarehouseProducts:1083",
+      "process": "InventoryProcess.list_warehouse_products",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 73,
+      "method": "ListWebhooks",
+      "root": "webhooks",
+      "document": "shiphero_service/queries/webhooks.graphql",
+      "service": "ListWebhooks:1097",
+      "process": "WebhookProcess.list_webhooks",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 74,
+      "method": "ListWebhooksCallLogs",
+      "root": "webhooks_call_logs",
+      "document": "shiphero_service/queries/webhooks_call_logs.graphql",
+      "service": "ListWebhooksCallLogs:1111",
+      "process": "WebhookProcess.list_webhooks_call_logs",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 75,
+      "method": "GetWholesaleOrder",
+      "root": "wholesale_order",
+      "document": "shiphero_service/queries/wholesale_order.graphql",
+      "service": "GetWholesaleOrder:1127",
+      "process": "WholesaleProcess.get_wholesale_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 76,
+      "method": "ListWholesaleOrders",
+      "root": "wholesale_orders",
+      "document": "shiphero_service/queries/wholesale_orders.graphql",
+      "service": "ListWholesaleOrders:1141",
+      "process": "WholesaleProcess.list_wholesale_orders",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 77,
+      "method": "ListWholesaleStagingLocationCandidates",
+      "root": "wholesale_staging_location_candidates",
+      "document": "shiphero_service/queries/wholesale_staging_location_candidates.graphql",
+      "service": "ListWholesaleStagingLocationCandidates:2216",
+      "process": "WholesaleProcess.list_wholesale_staging_location_candidates",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 78,
+      "method": "GetWorkOrder",
+      "root": "work_order",
+      "document": "shiphero_service/queries/work_order.graphql",
+      "service": "GetWorkOrder:1155",
+      "process": "WorkOrderProcess.get_work_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 79,
+      "method": "ListWorkOrders",
+      "root": "work_orders",
+      "document": "shiphero_service/queries/work_orders.graphql",
+      "service": "ListWorkOrders:1171",
+      "process": "WorkOrderProcess.list_work_orders",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 80,
+      "method": "AddAssemblyComponents",
+      "root": "assembly_add_components",
+      "document": "shiphero_service/queries/assembly_add_components.graphql",
+      "service": "AddAssemblyComponents:2229",
+      "process": "ProductProcess.add_assembly_components",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 81,
+      "method": "ClearAssemblyComponents",
+      "root": "assembly_clear_components",
+      "document": "shiphero_service/queries/assembly_clear_components.graphql",
+      "service": "ClearAssemblyComponents:2242",
+      "process": "ProductProcess.clear_assembly_components",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 82,
+      "method": "RemoveAssemblyComponents",
+      "root": "assembly_remove_components",
+      "document": "shiphero_service/queries/assembly_remove_components.graphql",
+      "service": "RemoveAssemblyComponents:2255",
+      "process": "ProductProcess.remove_assembly_components",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 83,
+      "method": "UpdateAssemblyComponents",
+      "root": "assembly_update_components",
+      "document": "shiphero_service/queries/assembly_update_components.graphql",
+      "service": "UpdateAssemblyComponents:2268",
+      "process": "ProductProcess.update_assembly_components",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 84,
+      "method": "AddBillAdHocCharge",
+      "root": "bill_add_ad_hoc_charge",
+      "document": "shiphero_service/queries/bill_add_ad_hoc_charge.graphql",
+      "service": "AddBillAdHocCharge:3049",
+      "process": "BillingProcess.add_bill_ad_hoc_charge",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 85,
+      "method": "CreateBill",
+      "root": "bill_create",
+      "document": "shiphero_service/queries/bill_create.graphql",
+      "service": "CreateBill:3062",
+      "process": "BillingProcess.create_bill",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 86,
+      "method": "DeleteBill",
+      "root": "bill_delete",
+      "document": "shiphero_service/queries/bill_delete.graphql",
+      "service": "DeleteBill:3075",
+      "process": "BillingProcess.delete_bill",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 87,
+      "method": "CreateBillExport",
+      "root": "bill_export_create",
+      "document": "shiphero_service/queries/bill_export_create.graphql",
+      "service": "CreateBillExport:3088",
+      "process": "BillingProcess.create_bill_export",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 88,
+      "method": "RecalculateBill",
+      "root": "bill_recalculate",
+      "document": "shiphero_service/queries/bill_recalculate.graphql",
+      "service": "RecalculateBill:3101",
+      "process": "BillingProcess.recalculate_bill",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 89,
+      "method": "SubmitBill",
+      "root": "bill_submit",
+      "document": "shiphero_service/queries/bill_submit.graphql",
+      "service": "SubmitBill:3114",
+      "process": "BillingProcess.submit_bill",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 90,
+      "method": "UpdateBill",
+      "root": "bill_update",
+      "document": "shiphero_service/queries/bill_update.graphql",
+      "service": "UpdateBill:3127",
+      "process": "BillingProcess.update_bill",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 91,
+      "method": "UpdateBillAdHocCharge",
+      "root": "bill_update_ad_hoc_charge",
+      "document": "shiphero_service/queries/bill_update_ad_hoc_charge.graphql",
+      "service": "UpdateBillAdHocCharge:3140",
+      "process": "BillingProcess.update_bill_ad_hoc_charge",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 92,
+      "method": "UpdateCarrierBox",
+      "root": "carrier_box_update",
+      "document": "shiphero_service/queries/carrier_box_update.graphql",
+      "service": "UpdateCarrierBox:3153",
+      "process": "PackagingProcess.update_carrier_box",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 93,
+      "method": "ClearTote",
+      "root": "clear_tote",
+      "document": "shiphero_service/queries/clear_tote.graphql",
+      "service": "ClearTote:3166",
+      "process": "ToteProcess.clear_tote",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 94,
+      "method": "CreateCustomBox",
+      "root": "custom_box_create",
+      "document": "shiphero_service/queries/custom_box_create.graphql",
+      "service": "CreateCustomBox:3179",
+      "process": "PackagingProcess.create_custom_box",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 95,
+      "method": "DeleteCustomBox",
+      "root": "custom_box_delete",
+      "document": "shiphero_service/queries/custom_box_delete.graphql",
+      "service": "DeleteCustomBox:3192",
+      "process": "PackagingProcess.delete_custom_box",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 96,
+      "method": "UpdateCustomBox",
+      "root": "custom_box_update",
+      "document": "shiphero_service/queries/custom_box_update.graphql",
+      "service": "UpdateCustomBox:3205",
+      "process": "PackagingProcess.update_custom_box",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 97,
+      "method": "CreateItemsCycleCount",
+      "root": "cycle_count_items_create",
+      "document": "shiphero_service/queries/cycle_count_items_create.graphql",
+      "service": "CreateItemsCycleCount:2281",
+      "process": "CycleCountProcess.create_items_cycle_count",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 98,
+      "method": "CreateLocationsCycleCount",
+      "root": "cycle_count_locations_create",
+      "document": "shiphero_service/queries/cycle_count_locations_create.graphql",
+      "service": "CreateLocationsCycleCount:2294",
+      "process": "CycleCountProcess.create_locations_cycle_count",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 99,
+      "method": "CreateRecountCycleCount",
+      "root": "cycle_count_recount_create",
+      "document": "shiphero_service/queries/cycle_count_recount_create.graphql",
+      "service": "CreateRecountCycleCount:2307",
+      "process": "CycleCountProcess.create_recount_cycle_count",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 100,
+      "method": "CreateInboundShipment",
+      "root": "inbound_shipment_create",
+      "document": "shiphero_service/queries/inbound_shipment_create.graphql",
+      "service": "CreateInboundShipment:1185",
+      "process": "InboundProcess.create_inbound_shipment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 101,
+      "method": "DeleteInboundShipment",
+      "root": "inbound_shipment_delete",
+      "document": "shiphero_service/queries/inbound_shipment_delete.graphql",
+      "service": "DeleteInboundShipment:1199",
+      "process": "InboundProcess.delete_inbound_shipment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 102,
+      "method": "UpdateInboundShipment",
+      "root": "inbound_shipment_update",
+      "document": "shiphero_service/queries/inbound_shipment_update.graphql",
+      "service": "UpdateInboundShipment:1213",
+      "process": "InboundProcess.update_inbound_shipment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 103,
+      "method": "AbortInventorySnapshot",
+      "root": "inventory_abort_snapshot",
+      "document": "shiphero_service/queries/inventory_abort_snapshot.graphql",
+      "service": "AbortInventorySnapshot:1227",
+      "process": "InventoryProcess.abort_inventory_snapshot",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 104,
+      "method": "AddInventory",
+      "root": "inventory_add",
+      "document": "shiphero_service/queries/inventory_add.graphql",
+      "service": "AddInventory:2320",
+      "process": "InventoryProcess.add_inventory",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 105,
+      "method": "GenerateInventorySnapshot",
+      "root": "inventory_generate_snapshot",
+      "document": "shiphero_service/queries/inventory_generate_snapshot.graphql",
+      "service": "GenerateInventorySnapshot:1241",
+      "process": "InventoryProcess.generate_inventory_snapshot",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 106,
+      "method": "RemoveInventory",
+      "root": "inventory_remove",
+      "document": "shiphero_service/queries/inventory_remove.graphql",
+      "service": "RemoveInventory:2333",
+      "process": "InventoryProcess.remove_inventory",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 107,
+      "method": "ReplaceInventory",
+      "root": "inventory_replace",
+      "document": "shiphero_service/queries/inventory_replace.graphql",
+      "service": "ReplaceInventory:2346",
+      "process": "InventoryProcess.replace_inventory",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 108,
+      "method": "SubtractInventory",
+      "root": "inventory_subtract",
+      "document": "shiphero_service/queries/inventory_subtract.graphql",
+      "service": "SubtractInventory:2359",
+      "process": "InventoryProcess.subtract_inventory",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 109,
+      "method": "SyncInventory",
+      "root": "inventory_sync",
+      "document": "shiphero_service/queries/inventory_sync.graphql",
+      "service": "SyncInventory:2372",
+      "process": "InventoryProcess.sync_inventory",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 110,
+      "method": "AbortInventorySync",
+      "root": "inventory_sync_abort",
+      "document": "shiphero_service/queries/inventory_sync_abort.graphql",
+      "service": "AbortInventorySync:2385",
+      "process": "InventoryProcess.abort_inventory_sync",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 111,
+      "method": "TransferInventory",
+      "root": "inventory_transfer",
+      "document": "shiphero_service/queries/inventory_transfer.graphql",
+      "service": "TransferInventory:2398",
+      "process": "InventoryProcess.transfer_inventory",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 112,
+      "method": "DeleteItemLocations",
+      "root": "item_location_delete",
+      "document": "shiphero_service/queries/item_location_delete.graphql",
+      "service": "DeleteItemLocations:2411",
+      "process": "InventoryProcess.delete_item_locations",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 113,
+      "method": "BuildKit",
+      "root": "kit_build",
+      "document": "shiphero_service/queries/kit_build.graphql",
+      "service": "BuildKit:2424",
+      "process": "ProductProcess.build_kit",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 114,
+      "method": "ClearKit",
+      "root": "kit_clear",
+      "document": "shiphero_service/queries/kit_clear.graphql",
+      "service": "ClearKit:2437",
+      "process": "ProductProcess.clear_kit",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 115,
+      "method": "RemoveKitComponents",
+      "root": "kit_remove_components",
+      "document": "shiphero_service/queries/kit_remove_components.graphql",
+      "service": "RemoveKitComponents:2450",
+      "process": "ProductProcess.remove_kit_components",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 116,
+      "method": "CreateLicensePlateNumbers",
+      "root": "license_plate_numbers_create",
+      "document": "shiphero_service/queries/license_plate_numbers_create.graphql",
+      "service": "CreateLicensePlateNumbers:3218",
+      "process": "LpnProcess.create_license_plate_numbers",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 117,
+      "method": "MoveLicensePlateNumbers",
+      "root": "license_plate_numbers_move",
+      "document": "shiphero_service/queries/license_plate_numbers_move.graphql",
+      "service": "MoveLicensePlateNumbers:3231",
+      "process": "LpnProcess.move_license_plate_numbers",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 118,
+      "method": "BulkCreateLocations",
+      "root": "location_bulk_create",
+      "document": "shiphero_service/queries/location_bulk_create.graphql",
+      "service": "BulkCreateLocations:3244",
+      "process": "InventoryProcess.bulk_create_locations",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 119,
+      "method": "CreateLocation",
+      "root": "location_create",
+      "document": "shiphero_service/queries/location_create.graphql",
+      "service": "CreateLocation:2463",
+      "process": "InventoryProcess.create_location",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 120,
+      "method": "DeleteLocation",
+      "root": "location_delete",
+      "document": "shiphero_service/queries/location_delete.graphql",
+      "service": "DeleteLocation:2476",
+      "process": "InventoryProcess.delete_location",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 121,
+      "method": "UpdateLocation",
+      "root": "location_update",
+      "document": "shiphero_service/queries/location_update.graphql",
+      "service": "UpdateLocation:2489",
+      "process": "InventoryProcess.update_location",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 122,
+      "method": "AssignLotToLocation",
+      "root": "lot_assign_to_location",
+      "document": "shiphero_service/queries/lot_assign_to_location.graphql",
+      "service": "AssignLotToLocation:2502",
+      "process": "InventoryProcess.assign_lot_to_location",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 123,
+      "method": "CreateLot",
+      "root": "lot_create",
+      "document": "shiphero_service/queries/lot_create.graphql",
+      "service": "CreateLot:1255",
+      "process": "InventoryProcess.create_lot",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 124,
+      "method": "DeleteLot",
+      "root": "lot_delete",
+      "document": "shiphero_service/queries/lot_delete.graphql",
+      "service": "DeleteLot:1269",
+      "process": "InventoryProcess.delete_lot",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 125,
+      "method": "UpdateLot",
+      "root": "lot_update",
+      "document": "shiphero_service/queries/lot_update.graphql",
+      "service": "UpdateLot:1283",
+      "process": "InventoryProcess.update_lot",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 126,
+      "method": "UpdateLots",
+      "root": "lots_update",
+      "document": "shiphero_service/queries/lots_update.graphql",
+      "service": "UpdateLots:1297",
+      "process": "InventoryProcess.update_lots",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 127,
+      "method": "GetMutationNode",
+      "root": "node",
+      "document": "shiphero_service/queries/mutation_node.graphql",
+      "service": "GetMutationNode:3257",
+      "process": "UtilityProcess.get_mutation_node",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 128,
+      "method": "AddOrderAttachment",
+      "root": "order_add_attachment",
+      "document": "shiphero_service/queries/order_add_attachment.graphql",
+      "service": "AddOrderAttachment:1311",
+      "process": "OrderProcess.add_order_attachment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 129,
+      "method": "AddOrderHistoryEntry",
+      "root": "order_add_history_entry",
+      "document": "shiphero_service/queries/order_add_history_entry.graphql",
+      "service": "AddOrderHistoryEntry:1325",
+      "process": "OrderProcess.add_order_history_entry",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 130,
+      "method": "AddOrderLineItems",
+      "root": "order_add_line_items",
+      "document": "shiphero_service/queries/order_add_line_items.graphql",
+      "service": "AddOrderLineItems:1339",
+      "process": "OrderProcess.add_order_line_items",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 131,
+      "method": "AddOrderTags",
+      "root": "order_add_tags",
+      "document": "shiphero_service/queries/order_add_tags.graphql",
+      "service": "AddOrderTags:1353",
+      "process": "OrderProcess.add_order_tags",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 132,
+      "method": "BulkAddOrderTags",
+      "root": "order_bulk_add_tags",
+      "document": "shiphero_service/queries/order_bulk_add_tags.graphql",
+      "service": "BulkAddOrderTags:1367",
+      "process": "OrderProcess.bulk_add_order_tags",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 133,
+      "method": "BulkRemoveOrderTags",
+      "root": "order_bulk_remove_tags",
+      "document": "shiphero_service/queries/order_bulk_remove_tags.graphql",
+      "service": "BulkRemoveOrderTags:1381",
+      "process": "OrderProcess.bulk_remove_order_tags",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 134,
+      "method": "CancelOrder",
+      "root": "order_cancel",
+      "document": "shiphero_service/queries/order_cancel.graphql",
+      "service": "CancelOrder:1395",
+      "process": "OrderProcess.cancel_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 135,
+      "method": "ChangeOrderWarehouse",
+      "root": "order_change_warehouse",
+      "document": "shiphero_service/queries/order_change_warehouse.graphql",
+      "service": "ChangeOrderWarehouse:1409",
+      "process": "OrderProcess.change_order_warehouse",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 136,
+      "method": "ClearOrderTags",
+      "root": "order_clear_tags",
+      "document": "shiphero_service/queries/order_clear_tags.graphql",
+      "service": "ClearOrderTags:1423",
+      "process": "OrderProcess.clear_order_tags",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 137,
+      "method": "CreateOrder",
+      "root": "order_create",
+      "document": "shiphero_service/queries/order_create.graphql",
+      "service": "CreateOrder:1437",
+      "process": "OrderProcess.create_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 138,
+      "method": "FulfillOrder",
+      "root": "order_fulfill",
+      "document": "shiphero_service/queries/order_fulfill.graphql",
+      "service": "FulfillOrder:3270",
+      "process": "OrderProcess.fulfill_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 139,
+      "method": "CreateOrderFulfillmentStatus",
+      "root": "order_fulfillment_status_create",
+      "document": "shiphero_service/queries/order_fulfillment_status_create.graphql",
+      "service": "CreateOrderFulfillmentStatus:1451",
+      "process": "OrderProcess.create_order_fulfillment_status",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 140,
+      "method": "MergeOrders",
+      "root": "order_merge",
+      "document": "shiphero_service/queries/order_merge.graphql",
+      "service": "MergeOrders:1465",
+      "process": "OrderProcess.merge_orders",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 141,
+      "method": "RemoveOrderLineItems",
+      "root": "order_remove_line_items",
+      "document": "shiphero_service/queries/order_remove_line_items.graphql",
+      "service": "RemoveOrderLineItems:1479",
+      "process": "OrderProcess.remove_order_line_items",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 142,
+      "method": "SetOrderLineItemSku",
+      "root": "order_set_line_item_sku",
+      "document": "shiphero_service/queries/order_set_line_item_sku.graphql",
+      "service": "SetOrderLineItemSku:1493",
+      "process": "OrderProcess.set_order_line_item_sku",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 143,
+      "method": "UnmergeOrders",
+      "root": "order_unmerge",
+      "document": "shiphero_service/queries/order_unmerge.graphql",
+      "service": "UnmergeOrders:1507",
+      "process": "OrderProcess.unmerge_orders",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 144,
+      "method": "UpdateOrder",
+      "root": "order_update",
+      "document": "shiphero_service/queries/order_update.graphql",
+      "service": "UpdateOrder:1521",
+      "process": "OrderProcess.update_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 145,
+      "method": "UpdateOrderFulfillmentStatus",
+      "root": "order_update_fulfillment_status",
+      "document": "shiphero_service/queries/order_update_fulfillment_status.graphql",
+      "service": "UpdateOrderFulfillmentStatus:1535",
+      "process": "OrderProcess.update_order_fulfillment_status",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 146,
+      "method": "UpdateOrderHolds",
+      "root": "order_update_holds",
+      "document": "shiphero_service/queries/order_update_holds.graphql",
+      "service": "UpdateOrderHolds:1549",
+      "process": "OrderProcess.update_order_holds",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 147,
+      "method": "UpdateOrderLineItems",
+      "root": "order_update_line_items",
+      "document": "shiphero_service/queries/order_update_line_items.graphql",
+      "service": "UpdateOrderLineItems:1563",
+      "process": "OrderProcess.update_order_line_items",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 148,
+      "method": "UpdateOrderTags",
+      "root": "order_update_tags",
+      "document": "shiphero_service/queries/order_update_tags.graphql",
+      "service": "UpdateOrderTags:1577",
+      "process": "OrderProcess.update_order_tags",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 149,
+      "method": "AddProductToWarehouse",
+      "root": "product_add_to_warehouse",
+      "document": "shiphero_service/queries/product_add_to_warehouse.graphql",
+      "service": "AddProductToWarehouse:1591",
+      "process": "ProductProcess.add_product_to_warehouse",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 150,
+      "method": "CreateProduct",
+      "root": "product_create",
+      "document": "shiphero_service/queries/product_create.graphql",
+      "service": "CreateProduct:1605",
+      "process": "ProductProcess.create_product",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 151,
+      "method": "DeleteProduct",
+      "root": "product_delete",
+      "document": "shiphero_service/queries/product_delete.graphql",
+      "service": "DeleteProduct:1619",
+      "process": "ProductProcess.delete_product",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 152,
+      "method": "DeleteProductImage",
+      "root": "product_delete_image",
+      "document": "shiphero_service/queries/product_delete_image.graphql",
+      "service": "DeleteProductImage:1633",
+      "process": "ProductProcess.delete_product_image",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 153,
+      "method": "UpdateProduct",
+      "root": "product_update",
+      "document": "shiphero_service/queries/product_update.graphql",
+      "service": "UpdateProduct:1647",
+      "process": "ProductProcess.update_product",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 154,
+      "method": "AddPurchaseOrderAttachment",
+      "root": "purchase_order_add_attachment",
+      "document": "shiphero_service/queries/purchase_order_add_attachment.graphql",
+      "service": "AddPurchaseOrderAttachment:1661",
+      "process": "PurchaseProcess.add_purchase_order_attachment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 155,
+      "method": "CancelPurchaseOrder",
+      "root": "purchase_order_cancel",
+      "document": "shiphero_service/queries/purchase_order_cancel.graphql",
+      "service": "CancelPurchaseOrder:1675",
+      "process": "PurchaseProcess.cancel_purchase_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 156,
+      "method": "ClosePurchaseOrder",
+      "root": "purchase_order_close",
+      "document": "shiphero_service/queries/purchase_order_close.graphql",
+      "service": "ClosePurchaseOrder:1689",
+      "process": "PurchaseProcess.close_purchase_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 157,
+      "method": "CreatePurchaseOrder",
+      "root": "purchase_order_create",
+      "document": "shiphero_service/queries/purchase_order_create.graphql",
+      "service": "CreatePurchaseOrder:1703",
+      "process": "PurchaseProcess.create_purchase_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 158,
+      "method": "SetPurchaseOrderFulfillmentStatus",
+      "root": "purchase_order_set_fulfillment_status",
+      "document": "shiphero_service/queries/purchase_order_set_fulfillment_status.graphql",
+      "service": "SetPurchaseOrderFulfillmentStatus:1717",
+      "process": "PurchaseProcess.set_purchase_order_fulfillment_status",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 159,
+      "method": "UpdatePurchaseOrder",
+      "root": "purchase_order_update",
+      "document": "shiphero_service/queries/purchase_order_update.graphql",
+      "service": "UpdatePurchaseOrder:1731",
+      "process": "PurchaseProcess.update_purchase_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 160,
+      "method": "AddReturnAttachment",
+      "root": "return_add_attachment",
+      "document": "shiphero_service/queries/return_add_attachment.graphql",
+      "service": "AddReturnAttachment:1745",
+      "process": "ReturnProcess.add_return_attachment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 161,
+      "method": "CreateReturn",
+      "root": "return_create",
+      "document": "shiphero_service/queries/return_create.graphql",
+      "service": "CreateReturn:1759",
+      "process": "ReturnProcess.create_return",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 162,
+      "method": "CreateReturnExchange",
+      "root": "return_create_exchange",
+      "document": "shiphero_service/queries/return_create_exchange.graphql",
+      "service": "CreateReturnExchange:1773",
+      "process": "ReturnProcess.create_return_exchange",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 163,
+      "method": "ReceiveReturnLineItem",
+      "root": "return_receive_line_item",
+      "document": "shiphero_service/queries/return_receive_line_item.graphql",
+      "service": "ReceiveReturnLineItem:1787",
+      "process": "ReturnProcess.receive_return_line_item",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 164,
+      "method": "UpdateReturnStatus",
+      "root": "return_update_status",
+      "document": "shiphero_service/queries/return_update_status.graphql",
+      "service": "UpdateReturnStatus:1801",
+      "process": "ReturnProcess.update_return_status",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 165,
+      "method": "CreateShipment",
+      "root": "shipment_create",
+      "document": "shiphero_service/queries/shipment_create.graphql",
+      "service": "CreateShipment:1815",
+      "process": "ShipmentProcess.create_shipment",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 166,
+      "method": "CreateShipmentShippingLabel",
+      "root": "shipment_create_shipping_label",
+      "document": "shiphero_service/queries/shipment_create_shipping_label.graphql",
+      "service": "CreateShipmentShippingLabel:1829",
+      "process": "ShipmentProcess.create_shipment_shipping_label",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 167,
+      "method": "AddShippingLabelToContainer",
+      "root": "shipping_container_add_shipping_label",
+      "document": "shiphero_service/queries/shipping_container_add_shipping_label.graphql",
+      "service": "AddShippingLabelToContainer:3283",
+      "process": "ContainerProcess.add_shipping_label_to_container",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 168,
+      "method": "CreateShippingContainers",
+      "root": "shipping_container_create",
+      "document": "shiphero_service/queries/shipping_container_create.graphql",
+      "service": "CreateShippingContainers:3296",
+      "process": "ContainerProcess.create_shipping_containers",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 169,
+      "method": "DeleteShippingContainers",
+      "root": "shipping_container_delete",
+      "document": "shiphero_service/queries/shipping_container_delete.graphql",
+      "service": "DeleteShippingContainers:3309",
+      "process": "ContainerProcess.delete_shipping_containers",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 170,
+      "method": "PrintShippingContainerBarcodeLabels",
+      "root": "shipping_container_print_barcode_labels",
+      "document": "shiphero_service/queries/shipping_container_print_barcode_labels.graphql",
+      "service": "PrintShippingContainerBarcodeLabels:3322",
+      "process": "ContainerProcess.print_shipping_container_barcode_labels",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 171,
+      "method": "RemoveShippingLabelFromContainer",
+      "root": "shipping_container_remove_shipping_label",
+      "document": "shiphero_service/queries/shipping_container_remove_shipping_label.graphql",
+      "service": "RemoveShippingLabelFromContainer:3335",
+      "process": "ContainerProcess.remove_shipping_label_from_container",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 172,
+      "method": "CreateShippingPlan",
+      "root": "shipping_plan_create",
+      "document": "shiphero_service/queries/shipping_plan_create.graphql",
+      "service": "CreateShippingPlan:3348",
+      "process": "ShippingProcess.create_shipping_plan",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 173,
+      "method": "ClearToteContents",
+      "root": "tote_clear",
+      "document": "shiphero_service/queries/tote_clear.graphql",
+      "service": "ClearToteContents:3361",
+      "process": "ToteProcess.clear_tote_contents",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 174,
+      "method": "CreateTote",
+      "root": "tote_create",
+      "document": "shiphero_service/queries/tote_create.graphql",
+      "service": "CreateTote:3374",
+      "process": "ToteProcess.create_tote",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 175,
+      "method": "DeleteTote",
+      "root": "tote_delete",
+      "document": "shiphero_service/queries/tote_delete.graphql",
+      "service": "DeleteTote:3387",
+      "process": "ToteProcess.delete_tote",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 176,
+      "method": "TransferToteToLocation",
+      "root": "tote_transfer_to_location",
+      "document": "shiphero_service/queries/tote_transfer_to_location.graphql",
+      "service": "TransferToteToLocation:3400",
+      "process": "ToteProcess.transfer_tote_to_location",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 177,
+      "method": "UpdateTote",
+      "root": "tote_update",
+      "document": "shiphero_service/queries/tote_update.graphql",
+      "service": "UpdateTote:3413",
+      "process": "ToteProcess.update_tote",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 178,
+      "method": "UpdateUser",
+      "root": "user_update",
+      "document": "shiphero_service/queries/user_update.graphql",
+      "service": "UpdateUser:2515",
+      "process": "AccountProcess.update_user",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 179,
+      "method": "AddVendorProduct",
+      "root": "vendor_add_product",
+      "document": "shiphero_service/queries/vendor_add_product.graphql",
+      "service": "AddVendorProduct:1843",
+      "process": "InventoryProcess.add_vendor_product",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 180,
+      "method": "CreateVendor",
+      "root": "vendor_create",
+      "document": "shiphero_service/queries/vendor_create.graphql",
+      "service": "CreateVendor:1857",
+      "process": "InventoryProcess.create_vendor",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 181,
+      "method": "DeleteVendor",
+      "root": "vendor_delete",
+      "document": "shiphero_service/queries/vendor_delete.graphql",
+      "service": "DeleteVendor:1871",
+      "process": "InventoryProcess.delete_vendor",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 182,
+      "method": "RemoveVendorProduct",
+      "root": "vendor_remove_product",
+      "document": "shiphero_service/queries/vendor_remove_product.graphql",
+      "service": "RemoveVendorProduct:1885",
+      "process": "InventoryProcess.remove_vendor_product",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 183,
+      "method": "CreateWarehouse",
+      "root": "warehouse_create",
+      "document": "shiphero_service/queries/warehouse_create.graphql",
+      "service": "CreateWarehouse:2528",
+      "process": "WarehouseProcess.create_warehouse",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 184,
+      "method": "DeleteWarehouseProduct",
+      "root": "warehouse_product_delete",
+      "document": "shiphero_service/queries/warehouse_product_delete.graphql",
+      "service": "DeleteWarehouseProduct:2541",
+      "process": "WarehouseProcess.delete_warehouse_product",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 185,
+      "method": "UpdateWarehouseProduct",
+      "root": "warehouse_product_update",
+      "document": "shiphero_service/queries/warehouse_product_update.graphql",
+      "service": "UpdateWarehouseProduct:1899",
+      "process": "ProductProcess.update_warehouse_product",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 186,
+      "method": "CreateWarehouseProfile",
+      "root": "warehouse_profile_create",
+      "document": "shiphero_service/queries/warehouse_profile_create.graphql",
+      "service": "CreateWarehouseProfile:2554",
+      "process": "WarehouseProcess.create_warehouse_profile",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 187,
+      "method": "CreateWebhook",
+      "root": "webhook_create",
+      "document": "shiphero_service/queries/webhook_create.graphql",
+      "service": "CreateWebhook:1913",
+      "process": "WebhookProcess.create_webhook",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 188,
+      "method": "DeleteWebhook",
+      "root": "webhook_delete",
+      "document": "shiphero_service/queries/webhook_delete.graphql",
+      "service": "DeleteWebhook:1927",
+      "process": "WebhookProcess.delete_webhook",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 189,
+      "method": "DisableWebhook",
+      "root": "webhook_disable",
+      "document": "shiphero_service/queries/webhook_disable.graphql",
+      "service": "DisableWebhook:1941",
+      "process": "WebhookProcess.disable_webhook",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 190,
+      "method": "EnableWebhook",
+      "root": "webhook_enable",
+      "document": "shiphero_service/queries/webhook_enable.graphql",
+      "service": "EnableWebhook:1955",
+      "process": "WebhookProcess.enable_webhook",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 191,
+      "method": "UpdateWebhookUrl",
+      "root": "webhook_update_url",
+      "document": "shiphero_service/queries/webhook_update_url.graphql",
+      "service": "UpdateWebhookUrl:1969",
+      "process": "WebhookProcess.update_webhook_url",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 192,
+      "method": "AutoAllocateWholesaleOrderForPicking",
+      "root": "wholesale_order_auto_allocate_for_picking",
+      "document": "shiphero_service/queries/wholesale_order_auto_allocate_for_picking.graphql",
+      "service": "AutoAllocateWholesaleOrderForPicking:2567",
+      "process": "WholesaleProcess.auto_allocate_wholesale_order_for_picking",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 193,
+      "method": "CreateWholesaleOrder",
+      "root": "wholesale_order_create",
+      "document": "shiphero_service/queries/wholesale_order_create.graphql",
+      "service": "CreateWholesaleOrder:1983",
+      "process": "WholesaleProcess.create_wholesale_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 194,
+      "method": "EditWholesaleOrderOutboundSchedule",
+      "root": "wholesale_order_edit_outbound_schedule",
+      "document": "shiphero_service/queries/wholesale_order_edit_outbound_schedule.graphql",
+      "service": "EditWholesaleOrderOutboundSchedule:1997",
+      "process": "WholesaleProcess.edit_wholesale_order_outbound_schedule",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 195,
+      "method": "FulfillWholesaleOrder",
+      "root": "wholesale_order_fulfill",
+      "document": "shiphero_service/queries/wholesale_order_fulfill.graphql",
+      "service": "FulfillWholesaleOrder:2580",
+      "process": "WholesaleProcess.fulfill_wholesale_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 196,
+      "method": "GenerateWholesaleOrderBolDocument",
+      "root": "wholesale_order_generate_bol_document",
+      "document": "shiphero_service/queries/wholesale_order_generate_bol_document.graphql",
+      "service": "GenerateWholesaleOrderBolDocument:2011",
+      "process": "WholesaleProcess.generate_wholesale_order_bol_document",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 197,
+      "method": "GenerateWholesaleOrderLabels",
+      "root": "wholesale_order_generate_labels",
+      "document": "shiphero_service/queries/wholesale_order_generate_labels.graphql",
+      "service": "GenerateWholesaleOrderLabels:2025",
+      "process": "WholesaleProcess.generate_wholesale_order_labels",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 198,
+      "method": "ImportWholesaleOrderPackingLayout",
+      "root": "wholesale_order_import_packing_layout",
+      "document": "shiphero_service/queries/wholesale_order_import_packing_layout.graphql",
+      "service": "ImportWholesaleOrderPackingLayout:2593",
+      "process": "WholesaleProcess.import_wholesale_order_packing_layout",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 199,
+      "method": "MarkWholesaleOrderAsPacked",
+      "root": "wholesale_order_mark_as_packed",
+      "document": "shiphero_service/queries/wholesale_order_mark_as_packed.graphql",
+      "service": "MarkWholesaleOrderAsPacked:2606",
+      "process": "WholesaleProcess.mark_wholesale_order_as_packed",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 200,
+      "method": "PrintWholesaleOrderLabels",
+      "root": "wholesale_order_print_labels",
+      "document": "shiphero_service/queries/wholesale_order_print_labels.graphql",
+      "service": "PrintWholesaleOrderLabels:2619",
+      "process": "WholesaleProcess.print_wholesale_order_labels",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 201,
+      "method": "PrintWholesaleOrderManualPickingSheet",
+      "root": "wholesale_order_print_manual_picking_sheet",
+      "document": "shiphero_service/queries/wholesale_order_print_manual_picking_sheet.graphql",
+      "service": "PrintWholesaleOrderManualPickingSheet:2632",
+      "process": "WholesaleProcess.print_wholesale_order_manual_picking_sheet",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 202,
+      "method": "PrintWholesaleOrderPackingList",
+      "root": "wholesale_order_print_packing_list",
+      "document": "shiphero_service/queries/wholesale_order_print_packing_list.graphql",
+      "service": "PrintWholesaleOrderPackingList:2039",
+      "process": "WholesaleProcess.print_wholesale_order_packing_list",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 203,
+      "method": "PrintWholesaleOrderPackingSlip",
+      "root": "wholesale_order_print_packing_slip",
+      "document": "shiphero_service/queries/wholesale_order_print_packing_slip.graphql",
+      "service": "PrintWholesaleOrderPackingSlip:2053",
+      "process": "WholesaleProcess.print_wholesale_order_packing_slip",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 204,
+      "method": "TransferWholesaleOrderPicksToStaging",
+      "root": "wholesale_order_transfer_picks_to_staging",
+      "document": "shiphero_service/queries/wholesale_order_transfer_picks_to_staging.graphql",
+      "service": "TransferWholesaleOrderPicksToStaging:2645",
+      "process": "WholesaleProcess.transfer_wholesale_order_picks_to_staging",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 205,
+      "method": "UpdateWholesaleOrder",
+      "root": "wholesale_order_update",
+      "document": "shiphero_service/queries/wholesale_order_update.graphql",
+      "service": "UpdateWholesaleOrder:2067",
+      "process": "WholesaleProcess.update_wholesale_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 206,
+      "method": "UpdateWholesaleOrderPickingFlow",
+      "root": "wholesale_order_update_picking_flow",
+      "document": "shiphero_service/queries/wholesale_order_update_picking_flow.graphql",
+      "service": "UpdateWholesaleOrderPickingFlow:2658",
+      "process": "WholesaleProcess.update_wholesale_order_picking_flow",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 207,
+      "method": "UpdateWholesaleOrderStagingLocation",
+      "root": "wholesale_order_update_staging_location",
+      "document": "shiphero_service/queries/wholesale_order_update_staging_location.graphql",
+      "service": "UpdateWholesaleOrderStagingLocation:2671",
+      "process": "WholesaleProcess.update_wholesale_order_staging_location",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 208,
+      "method": "SetWholesaleOrderReadyToPick",
+      "root": "wholesale_set_as_ready_to_pick",
+      "document": "shiphero_service/queries/wholesale_set_as_ready_to_pick.graphql",
+      "service": "SetWholesaleOrderReadyToPick:2684",
+      "process": "WholesaleProcess.set_wholesale_order_ready_to_pick",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 209,
+      "method": "AddWorkOrderFees",
+      "root": "work_order_add_fees",
+      "document": "shiphero_service/queries/work_order_add_fees.graphql",
+      "service": "AddWorkOrderFees:2697",
+      "process": "WorkOrderProcess.add_work_order_fees",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 210,
+      "method": "AutoAssignWorkOrderPickLocations",
+      "root": "work_order_auto_assign_pick_locations",
+      "document": "shiphero_service/queries/work_order_auto_assign_pick_locations.graphql",
+      "service": "AutoAssignWorkOrderPickLocations:2081",
+      "process": "WorkOrderProcess.auto_assign_work_order_pick_locations",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 211,
+      "method": "CompleteWorkOrder",
+      "root": "work_order_complete",
+      "document": "shiphero_service/queries/work_order_complete.graphql",
+      "service": "CompleteWorkOrder:2095",
+      "process": "WorkOrderProcess.complete_work_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 212,
+      "method": "CreateWorkOrder",
+      "root": "work_order_create",
+      "document": "shiphero_service/queries/work_order_create.graphql",
+      "service": "CreateWorkOrder:2109",
+      "process": "WorkOrderProcess.create_work_order",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 213,
+      "method": "RemoveWorkOrderFees",
+      "root": "work_order_remove_fees",
+      "document": "shiphero_service/queries/work_order_remove_fees.graphql",
+      "service": "RemoveWorkOrderFees:2123",
+      "process": "WorkOrderProcess.remove_work_order_fees",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    },
+    {
+      "row": 214,
+      "method": "UpdateWorkOrderFees",
+      "root": "work_order_update_fees",
+      "document": "shiphero_service/queries/work_order_update_fees.graphql",
+      "service": "UpdateWorkOrderFees:2137",
+      "process": "WorkOrderProcess.update_work_order_fees",
+      "static_contract": "passed",
+      "call_chain": "passed"
+    }
+  ],
+  "static_contracts": "213/213 passed",
+  "tests_run": false,
+  "live_account_requests": false,
+  "fresh_official_pages": [
+    "cycle_counts",
+    "lakehero_data_export",
+    "recurring_data_export"
+  ],
+  "remaining_contracts_source": "docs/audit/schema_contract_20261215.json (updated 2026-12-16)",
+  "fixes": [
+    "Validate lakehero_data_export.date format and calendar date",
+    "Validate recurring_data_export.date format and calendar date",
+    "Validate cycle_counts.status and date range",
+    "Reuse 164 typed response classes, sharing 965 identical field declarations",
+    "Remove 27 unused imports and consolidate duplicate import blocks",
+    "Correct contextual and placeholder field comments"
+  ],
+  "declarations": {
+    "serializer_module_files": 24,
+    "class_definitions": 1957,
+    "field_declarations_before": 11899,
+    "field_declarations_after": 10934,
+    "outer_fields_required_false_allow_null_true": true,
+    "chinese_field_comments": true,
+    "empty_meta_or_fields_all": 0,
+    "unused_imports_remaining": 0,
+    "duplicate_imports_remaining": 0
+  },
+  "reuse": {
+    "classes": 164,
+    "shared_field_declarations": 965,
+    "protocol_message_names_preserved": true,
+    "classes_and_bases": [
+      {
+        "graphql_type": "PageInfo",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderPageInfoSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "PageInfoSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "PageInfo",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryPageInfoSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "PageInfoSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "PageInfo",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryPageInfoSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "PageInfoSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "PageInfo",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersPageInfoSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "PageInfoSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "PageInfo",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryPageInfoSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "PageInfoSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "PageInfo",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryPageInfoSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "PageInfoSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "PageInfo",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryPageInfoSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "PageInfoSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "PageInfo",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryPageInfoSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "PageInfoSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Address",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AddressSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Address",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AddressSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Address",
+        "module": "shiphero_service.serializers.serializer_account",
+        "class": "WarehouseAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AddressSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Address",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "ListLicensePlateNumbersAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AddressSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Address",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AddressSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Address",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AddressSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Address",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AddressSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Dimensions",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderDimensionsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DimensionsSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Dimensions",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryDimensionsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DimensionsSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Dimensions",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryDimensionsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DimensionsSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Dimensions",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersDimensionsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DimensionsSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Dimensions",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryDimensionsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DimensionsSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Dimensions",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryDimensionsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DimensionsSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Dimensions",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryDimensionsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DimensionsSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "DangerousGoodsCode",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderDangerousGoodsCodeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DangerousGoodsCodeSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "DangerousGoodsCode",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryDangerousGoodsCodeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DangerousGoodsCodeSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "DangerousGoodsCode",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersDangerousGoodsCodeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DangerousGoodsCodeSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "DangerousGoodsCode",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryDangerousGoodsCodeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DangerousGoodsCodeSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "DangerousGoodsCode",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryDangerousGoodsCodeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "DangerousGoodsCodeSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "LocationType",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderLocationTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LocationTypeSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "LocationType",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryLocationTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LocationTypeSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "LocationType",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersLocationTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LocationTypeSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "LocationType",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryLocationTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LocationTypeSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "LocationType",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryLocationTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LocationTypeSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "FbaInventory",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderFbaInventorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FbaInventorySerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "FbaInventory",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryFbaInventorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FbaInventorySerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "FbaInventory",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersFbaInventorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FbaInventorySerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "FbaInventory",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryFbaInventorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FbaInventorySerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "FbaInventory",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryFbaInventorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FbaInventorySerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "ProductImage",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderProductImageSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductImageSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "ProductImage",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryProductImageSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductImageSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "ProductImage",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersProductImageSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductImageSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "ProductImage",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryProductImageSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductImageSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "ProductImage",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryProductImageSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductImageSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "ProductVendor",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderProductVendorSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductVendorSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "ProductVendor",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryProductVendorSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductVendorSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "ProductVendor",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersProductVendorSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductVendorSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "ProductVendor",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryProductVendorSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductVendorSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "ProductVendor",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryProductVendorSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ProductVendorSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "AssemblyComponent",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderAssemblyComponentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AssemblyComponentSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "AssemblyComponent",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryAssemblyComponentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AssemblyComponentSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "AssemblyComponent",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersAssemblyComponentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AssemblyComponentSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "AssemblyComponent",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryAssemblyComponentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AssemblyComponentSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "AssemblyComponent",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryAssemblyComponentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AssemblyComponentSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "Case",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderCaseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "CaseSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Case",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryCaseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "CaseSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Case",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersCaseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "CaseSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Case",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryCaseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "CaseSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Case",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryCaseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "CaseSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "CycleCountProgressType",
+        "module": "shiphero_service.serializers.serializer_cycle_count",
+        "class": "CycleCountProgressTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_cycle_count",
+        "base_class": "CycleCountProgressSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "PurchaseOrderTrackingNumber",
+        "module": "shiphero_service.serializers.serializer_inventory",
+        "class": "PurchaseOrderTrackingNumberSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfillOrderPurchaseOrderTrackingNumberSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "ShippingLines",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderShippingLinesSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ShippingLinesSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "ShippingLines",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersShippingLinesSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ShippingLinesSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "ShippingLines",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryShippingLinesSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ShippingLinesSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "OrderAddress",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderOrderAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderAddressSerializer",
+        "fields": 13
+      },
+      {
+        "graphql_type": "OrderAddress",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersOrderAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderAddressSerializer",
+        "fields": 13
+      },
+      {
+        "graphql_type": "OrderAddress",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryOrderAddressSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderAddressSerializer",
+        "fields": 13
+      },
+      {
+        "graphql_type": "ShippedLineItemLot",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderShippedLineItemLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ShippedLineItemLotSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "ShippedLineItemLot",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryShippedLineItemLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ShippedLineItemLotSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "ShippedLineItemLot",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersShippedLineItemLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ShippedLineItemLotSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "ShippedLineItemLot",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryShippedLineItemLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ShippedLineItemLotSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "ShippedLineItemLot",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryShippedLineItemLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ShippedLineItemLotSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "LineItemSerialNumber",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderLineItemSerialNumberSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LineItemSerialNumberSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "LineItemSerialNumber",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfilledOrderBoundaryLineItemSerialNumberSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LineItemSerialNumberSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "LineItemSerialNumber",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryLineItemSerialNumberSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LineItemSerialNumberSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "LineItemSerialNumber",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersLineItemSerialNumberSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LineItemSerialNumberSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "LineItemSerialNumber",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryLineItemSerialNumberSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LineItemSerialNumberSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Authorization",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderAuthorizationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AuthorizationSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "Authorization",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersAuthorizationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AuthorizationSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "Authorization",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryAuthorizationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "AuthorizationSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "OrderHolds",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderOrderHoldsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderHoldsSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "OrderHolds",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersOrderHoldsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderHoldsSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "OrderHolds",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryOrderHoldsSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderHoldsSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "LabelResource",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderLabelResourceSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LabelResourceSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "LabelResource",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryLabelResourceSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LabelResourceSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "LastMileLabel",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderLastMileLabelSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LastMileLabelSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "LastMileLabel",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryLastMileLabelSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "LastMileLabelSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "ReturnExchangeItem",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderReturnExchangeItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ReturnExchangeItemSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "ReturnExchangeItem",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryReturnExchangeItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ReturnExchangeItemSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "ReturnHistory",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderReturnHistorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ReturnHistorySerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "ReturnHistory",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersReturnHistorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ReturnHistorySerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "ReturnHistory",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryReturnHistorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ReturnHistorySerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "ReturnAttachment",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderReturnAttachmentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ReturnAttachmentSerializer",
+        "fields": 11
+      },
+      {
+        "graphql_type": "ReturnAttachment",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersReturnAttachmentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ReturnAttachmentSerializer",
+        "fields": 11
+      },
+      {
+        "graphql_type": "ReturnAttachment",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryReturnAttachmentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "ReturnAttachmentSerializer",
+        "fields": 11
+      },
+      {
+        "graphql_type": "OrderLineItemAllocation",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderOrderLineItemAllocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderLineItemAllocationSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "OrderLineItemAllocation",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersOrderLineItemAllocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderLineItemAllocationSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "OrderLineItemAllocation",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryOrderLineItemAllocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderLineItemAllocationSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "OrderThirdPartyShipper",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderOrderThirdPartyShipperSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderThirdPartyShipperSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "OrderThirdPartyShipper",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersOrderThirdPartyShipperSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderThirdPartyShipperSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "OrderThirdPartyShipper",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryOrderThirdPartyShipperSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderThirdPartyShipperSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "MergedOrder",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderMergedOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "MergedOrderSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "MergedOrder",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersMergedOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "MergedOrderSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "MergedOrder",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryMergedOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "MergedOrderSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "StagedInventoryItemType",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "FulfillOrderStagedInventoryItemTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "StagedInventoryItemTypeSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "StagedInventoryItemType",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryStagedInventoryItemTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "StagedInventoryItemTypeSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "StagedInventoryItemType",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryStagedInventoryItemTypeSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "StagedInventoryItemTypeSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "Warehouse",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryWarehouseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "Warehouse",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryWarehouseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "Warehouse",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryWarehouseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "Warehouse",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryWarehouseSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "Product",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryProductSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "Product",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryProductSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "Product",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryProductSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "Product",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PicksBoundaryProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryProductSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "Product",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryProductSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "Product",
+        "module": "shiphero_service.serializers.serializer_shipping",
+        "class": "CreatedPlanBoundaryProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryProductSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "WarehouseProductInbound",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "ListLicensePlateNumbersWarehouseProductInboundSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfillOrderWarehouseProductInboundSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "ItemLocation",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "ListLicensePlateNumbersItemLocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfillOrderItemLocationSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "LineItem",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryLineItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLineItemSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "LineItem",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryLineItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLineItemSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "LineItem",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryLineItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLineItemSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "LineItem",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PicksBoundaryLineItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLineItemSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "LineItem",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryLineItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLineItemSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "ShipmentLineItemConnection",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryShipmentLineItemConnectionSerializer",
+        "base_module": "shiphero_service.serializers.serializer_lpn",
+        "base_class": "ListLicensePlateNumbersShipmentLineItemConnectionSerializer",
+        "fields": 2
+      },
+      {
+        "graphql_type": "Order",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryOrderSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "Order",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryOrderSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "Order",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryOrderSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "Order",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainerBoundaryOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryOrderSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "Order",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryOrderSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "Order",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryOrderSerializer",
+        "fields": 3
+      },
+      {
+        "graphql_type": "Product",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "ListLicensePlateNumbersProducta42d3204Serializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfillOrderProducta42d3204Serializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "Return",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "LpnBoundaryReturnSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryReturnSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "Return",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryReturnSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryReturnSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "LicensePlateNumberV2",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryLicensePlateNumberV2Serializer",
+        "base_module": "shiphero_service.serializers.serializer_lpn",
+        "base_class": "LpnBoundaryLicensePlateNumberV2Serializer",
+        "fields": 11
+      },
+      {
+        "graphql_type": "Lot",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "ListLicensePlateNumbersLot02400422Serializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfillOrderLotSerializer",
+        "fields": 4
+      },
+      {
+        "graphql_type": "OrderHistory",
+        "module": "shiphero_service.serializers.serializer_order",
+        "class": "DetailedOrderHistorySerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderLinkedHistorySerializer",
+        "fields": 1
+      },
+      {
+        "graphql_type": "WholesaleOrder",
+        "module": "shiphero_service.serializers.serializer_wholesale",
+        "class": "WholesaleDetailSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "OrderLinkedWholesaleSerializer",
+        "fields": 1
+      },
+      {
+        "graphql_type": "TotePick",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryTotePickSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryTotePickSerializer",
+        "fields": 11
+      },
+      {
+        "graphql_type": "TotePick",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryTotePickSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryTotePickSerializer",
+        "fields": 11
+      },
+      {
+        "graphql_type": "TotePick",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "TotesBoundaryTotePickSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryTotePickSerializer",
+        "fields": 11
+      },
+      {
+        "graphql_type": "Location",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryLocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLocationSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Location",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryLocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLocationSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Location",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryLocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLocationSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "Shipment",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryShipmentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryShipmentSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "Shipment",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryShipmentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryShipmentSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "Lot",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLotSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "Lot",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLotSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "Lot",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PicksBoundaryLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLotSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "Lot",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryLotSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryLotSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "WarehouseProduct",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryWarehouseProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseProductSerializer",
+        "fields": 10
+      },
+      {
+        "graphql_type": "WarehouseProduct",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryWarehouseProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseProductSerializer",
+        "fields": 10
+      },
+      {
+        "graphql_type": "WarehouseProduct",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryWarehouseProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseProductSerializer",
+        "fields": 10
+      },
+      {
+        "graphql_type": "WarehouseProduct",
+        "module": "shiphero_service.serializers.serializer_shipping",
+        "class": "CreatedPlanBoundaryWarehouseProductSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseProductSerializer",
+        "fields": 10
+      },
+      {
+        "graphql_type": "KitComponent",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryKitComponentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryKitComponentSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "KitComponent",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryKitComponentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryKitComponentSerializer",
+        "fields": 5
+      },
+      {
+        "graphql_type": "ShipmentLineItem",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PacksBoundaryShipmentLineItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_lpn",
+        "base_class": "CreatedLpnBoundaryShipmentLineItemSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "WarehouseProductInbound",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryWarehouseProductInboundSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseProductInboundSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "WarehouseProductInbound",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PicksBoundaryWarehouseProductInboundSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryWarehouseProductInboundSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "ItemLocation",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryItemLocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryItemLocationSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "ItemLocation",
+        "module": "shiphero_service.serializers.serializer_labor",
+        "class": "PicksBoundaryItemLocationSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryItemLocationSerializer",
+        "fields": 9
+      },
+      {
+        "graphql_type": "ShippingLabel",
+        "module": "shiphero_service.serializers.serializer_container",
+        "class": "ContainersBoundaryShippingLabelSerializer",
+        "base_module": "shiphero_service.serializers.serializer_container",
+        "base_class": "ContainerBoundaryShippingLabelSerializer",
+        "fields": 12
+      },
+      {
+        "graphql_type": "PurchaseOrder",
+        "module": "shiphero_service.serializers.serializer_tote",
+        "class": "ToteBoundaryPurchaseOrderSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryPurchaseOrderSerializer",
+        "fields": 8
+      },
+      {
+        "graphql_type": "PurchaseOrderLineItem",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersPurchaseOrderLineItemSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfillOrderPurchaseOrderLineItemSerializer",
+        "fields": 7
+      },
+      {
+        "graphql_type": "PurchaseOrderAttachment",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreateLicensePlateNumbersPurchaseOrderAttachmentSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfillOrderPurchaseOrderAttachmentSerializer",
+        "fields": 6
+      },
+      {
+        "graphql_type": "Vendor",
+        "module": "shiphero_service.serializers.serializer_lpn",
+        "class": "CreatedLpnBoundaryVendorSerializer",
+        "base_module": "shiphero_service.serializers.serializer_order",
+        "base_class": "FulfilledOrderBoundaryVendorSerializer",
+        "fields": 7
+      }
+    ]
+  },
+  "validation": {
+    "static_contracts": "213/213 passed",
+    "actual_rpc_call_chains": "213/213 passed",
+    "python_ast_files": 76,
+    "graphql_files": "213 passed; syntax, variables and fragments; full server SDL unavailable",
+    "django_check": "passed",
+    "generateproto_check": "passed; files identical",
+    "git_diff_check": "passed",
+    "excel_and_document_integrity": "passed",
+    "tests_run": false,
+    "live_account_requests": false,
+    "outstanding_findings": []
+  },
+  "source_sha256": {
+    "proj_utils/__init__.py": "7ca99823ddf84cb55aef659567bcb98c56a125cbbad8a1885f614fd1eda12079",
+    "proj_utils/shiphero_client.py": "fd4f7f3920c8b9b6e799dae6a13cc02c86ad607b5041d02c60e4afa6de31b2d8",
+    "proj_utils/shiphero_errors.py": "0b8d6358d32ece7e094aa75975f013d43d13048c6223d81b79384574bce871ff",
+    "proj_utils/shiphero_transport.py": "e5ce9586d09296f849d38bbc11df53dccc9f983bd433411881af10dbabcaf51e",
+    "shiphero_service/__init__.py": "5069864d754f8b377c1cb4f02789a05f0e7781aa916612eae2258b0f0c7a4f7a",
+    "shiphero_service/apps.py": "6b09164a9c73db8fc28a0640868d00abffd122c332f66d65bdea9c748b8f12f6",
+    "shiphero_service/grpc/__init__.py": "bde4ffaa88bbd670d25d18198b1991933fb431a54864d73b2d0ffef22c3f060f",
+    "shiphero_service/grpc/shiphero_service_pb2.py": "5b648e7df6127e3267708fc45455077ccc267674a2496bd7fabc24b88f360eba",
+    "shiphero_service/grpc/shiphero_service_pb2.pyi": "104a204f85b939ac2830f24e485d7d088098fa0e143b9adad83fedd8f7df6bbf",
+    "shiphero_service/grpc/shiphero_service_pb2_grpc.py": "36d68f813ceea07341b7d3b1679fbf81125354bb60e19cf35ae250874e3b1be2",
+    "shiphero_service/management/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shiphero_service/management/commands/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shiphero_service/management/commands/checkgraphql.py": "bf3ee6206cc5463d5c4970f53c718dd56fb59577e29909b93538e276616d88a9",
+    "shiphero_service/processes/__init__.py": "d5f5695dc0ff8beabf41f7081250978498b783745ae7200febfea6998314c2d2",
+    "shiphero_service/processes/process_account.py": "b2359a913997262b526ddf78ea1d8e60b0cc369138638ea6fc9c3378d4faa6fa",
+    "shiphero_service/processes/process_billing.py": "e1e67be90c423ffc7918eb9eca28624d49bf0165fe6dc84c67d26e8485b70e13",
+    "shiphero_service/processes/process_container.py": "fd8a961a3e93195f3f69576b0b0165322eab8e28eaaa1060941b3e54e15a97b9",
+    "shiphero_service/processes/process_cycle_count.py": "193d2046b2d85ce37d4b22a9e7e804d32afc12e2ac1b9db40c21b78bc776da2a",
+    "shiphero_service/processes/process_data_export.py": "290c4f23a73142207e92b3cee90107bd0d1651f343d18e05de1e0c0beddc0f1c",
+    "shiphero_service/processes/process_inbound.py": "d3cea8700b47f356700ac5f287aaacef3d5e06ea9d2e58a95e902fe0933bfbd6",
+    "shiphero_service/processes/process_inventory.py": "a49d78dfdf84e62b56f3eebd01619b359ef37a75c770d03089b83547de625389",
+    "shiphero_service/processes/process_labor.py": "abe27baf310e5c3531e50b078dd83e7a6f063f3869c90f3e86766295dc279200",
+    "shiphero_service/processes/process_lpn.py": "0a860a829969a7501d02929cf67c3fe04e92eacf3db75dc5f43871f4355c2eac",
+    "shiphero_service/processes/process_order.py": "f77a16b1243d86d0df6cb63f5064278921cf3005b3bb92707679f15437c5b056",
+    "shiphero_service/processes/process_packaging.py": "8ac3bd0e7ec48e9f57a232657b1b93c8259c846e8f2067bdb03fe64644f60365",
+    "shiphero_service/processes/process_product.py": "670fbaf218010213fd118c343f83c3ebfc08cfe31b5474c0350756095dcb7f7a",
+    "shiphero_service/processes/process_purchase.py": "753b54e8a71281eaf5dd0fadf64b254eab69e740f34a6e71621d813ab3af4426",
+    "shiphero_service/processes/process_query.py": "f5d8db6357af4da83c4f5c1899866feeee2118be3714ad12b0b8aa2b74fe8c8b",
+    "shiphero_service/processes/process_return.py": "7f0f879af185d043eb9d9b38da9b0cc918c81e9c5d159c37e356fa674e35b10e",
+    "shiphero_service/processes/process_shipment.py": "a7dbe65f89e28e146787af5ed52ce2199db40aa74ed5cb19f337472d47d9cd95",
+    "shiphero_service/processes/process_shipping.py": "b2f24fac3854394bb08cffdff96b30c0c02088a2434ed485befba22711eec891",
+    "shiphero_service/processes/process_tote.py": "5d09f3c0d966d3fc44edcf9d06e8147eedf2433acc81d54d5816803abdae895b",
+    "shiphero_service/processes/process_utility.py": "f42c12e3f5828f509a644f30444525cea82007867fc9b56ac805706051f06ba6",
+    "shiphero_service/processes/process_warehouse.py": "9aa6e4d5027cd65cc1ffad3098ca534428d50cea070f5ebbae5ca10c2cbeb80e",
+    "shiphero_service/processes/process_webhook.py": "a1f57e117b2ac28bef54ae46087c3096b61b05335101ff0f609beb258120619b",
+    "shiphero_service/processes/process_wholesale.py": "02a84ddf247dd75594e982660fd5402bb150208852c5b9c50e53b31a898bdb06",
+    "shiphero_service/processes/process_work_order.py": "d6e11a31786f2c3d535594a15c015c29feafe58518a8db3eb16cff7461df74bd",
+    "shiphero_service/queries/__init__.py": "7e51938a7a53edd2725b9d9df190f9f9dbcd73f4892d5427b303c79e2badc967",
+    "shiphero_service/serializers/__init__.py": "9fe036f6c60e7368faaf2e2808edf7fa244d72f4207df7c66e1276aca1a07eaa",
+    "shiphero_service/serializers/mutation_input.py": "7f90066e5bfad7a4d47c8ea6c1e5a091575b7fd7b058ac916cb41f3e4279a53e",
+    "shiphero_service/serializers/serializer_account.py": "1949f823f3cba815e20e845c63cf2978bb94e5413028668422d82a93d7d82d9f",
+    "shiphero_service/serializers/serializer_billing.py": "c7f33ca8ebdd3516a681804cbc493839c37b46e5e0fa74e56a6d7f1b15d6f8d7",
+    "shiphero_service/serializers/serializer_container.py": "5afec9cf891db7c0e931ef708df84b663b602b13da2e106c0fc1e1efb8026495",
+    "shiphero_service/serializers/serializer_cycle_count.py": "4847d34742407fa388b214e58039df384d6408f191c4a870daf49b35e2d8e689",
+    "shiphero_service/serializers/serializer_data_export.py": "818fdb8eb4401121552dc2b15242574777b50abaaf2eccbd52457c065c049039",
+    "shiphero_service/serializers/serializer_inbound.py": "e88b8b60a37f90a02370c81a134ce2ccf11c52e2094d18a1b765df55705e4f8b",
+    "shiphero_service/serializers/serializer_inventory.py": "40044ce079b715f66634477bf656712d251fd46a266ff888eb9e6bcfcb912f49",
+    "shiphero_service/serializers/serializer_labor.py": "f46e5153fef5c2e6526bc3d41e3adc34301bff223e7335b911f4814d9e325b1f",
+    "shiphero_service/serializers/serializer_lpn.py": "e07fef3313ce8280560463aa0477f92f75a9ad5c7d4596aa747501daef7efe51",
+    "shiphero_service/serializers/serializer_order.py": "aa3e6a4133c2198628c164a41965b2b9aedb6e0068728ba31052dd76f3d979e2",
+    "shiphero_service/serializers/serializer_packaging.py": "dae0197fc79e974271ee9fc0459935a536c35c53ac1834fa00812a971c7b4c06",
+    "shiphero_service/serializers/serializer_product.py": "0d508c03985a9bd137380eaa7d8f76373ce083067d9d8e8994c2ea98fa156081",
+    "shiphero_service/serializers/serializer_purchase.py": "5fa07b7dafe51b2012056c89d76e4254a374d7b587a26225710504f04b1b9373",
+    "shiphero_service/serializers/serializer_return.py": "14006c1da07af520e461832722e0822db2eae7abf6c8b3ae7ed40b48a32c0f95",
+    "shiphero_service/serializers/serializer_shipment.py": "ae0d508dea4efb8d3cd151522ba5fb070ac2f9808f9f018f01408dffed167bef",
+    "shiphero_service/serializers/serializer_shipping.py": "94d12e2e7ee47dcfdd34fd78452da321ead301f913253b338a1191355a2616f1",
+    "shiphero_service/serializers/serializer_tote.py": "4f64c9705ac51f6883d5d59e28175259a7279071d461ac12f29f0fd2cc468746",
+    "shiphero_service/serializers/serializer_utility.py": "35dbcb166ecc6ce045009b09bd69aca385830d12da7ecb45d78041ba820e85e9",
+    "shiphero_service/serializers/serializer_warehouse.py": "26fe247db888116bb798614e7b15c2b9eee55123a638e794471a60303bf79c12",
+    "shiphero_service/serializers/serializer_webhook.py": "c3e059982768a0d0e633307fad9efc5671dc687399d02502b97ade3c2eb77d82",
+    "shiphero_service/serializers/serializer_wholesale.py": "76bccaa2348a602fb97a669df5679934a7bb90fc88883bf3a89f4a5f49338aa5",
+    "shiphero_service/serializers/serializer_work_order.py": "a0f2da3fbed9d48cfbdcc549da16a7ba2d46d21a67a698d02c69ff4f80e0fa72",
+    "shiphero_service/services/__init__.py": "1e241e617b8995135b24454e397a30a469510f7ae00a204ad46684bd2995ef3d",
+    "shiphero_service/services/service_shiphero.py": "c706e6f68e17561a1682b6f2ef5b647a7229684927e48520bb73ef231a414dfd",
+    "shiphero_service/test_contracts.py": "8f0dc646b8fb845f5cea1d5cde5503bf51ae0e643fe929b268d57988ece38015",
+    "shiphero_service/test_gray_api_inputs.py": "8e8194617f86ef560ccccd93209d53b00cb94dcfe0a5d9e51a4bbb2cf8505e25",
+    "shiphero_service/test_official_contracts.py": "6628d8784df8c7d468e8cea328408ab0bdd73f78928940b24489af361cf41ccc",
+    "shiphero_service/test_phase_one.py": "3c03d5a326d152f0d250d34fd4e2bff76a62eb59712621e1e4415d3f97617b5b",
+    "shiphero_service/test_related_fields.py": "dd0de4a20e0998e4d96d5ea2a2108a455b9bbafad062181128a5e7d4523d0371",
+    "shiphero_service/tests.py": "9f50d59546afc6adcc120b828f47fc50dc1732053c316de6ec4239ba51d5cce6",
+    "shiphero_service_api/__init__.py": "6f7c05b1190defc0f5ef3020e0c22caf7b2258b6a843de282efd812c1c886c83",
+    "shiphero_service_api/asgi.py": "29812fe4a7e3cf7ac618fc4d131122cd1e2674f7c070e493656c009052033fb9",
+    "shiphero_service_api/handlers.py": "42efaabc232322da62eb272bb99262a3c3998214c1925673ccd13790a41620f5",
+    "shiphero_service_api/settings.py": "fd52e1b41fef3f17f838554db6446c4fa2ac06df83692f8848d32382e498221d",
+    "shiphero_service_api/urls.py": "47167e3ad918ef1523adbdbe51ca00247d9f86955738729c0d69688ca621f9b9",
+    "shiphero_service_api/wsgi.py": "4771466b4b921cafeb08ee282daf1c2c08123f8f12e607f816f7ab873debd9ee"
+  },
+  "scope_note": "Three changed API constraints were re-read on current official pages. Other 210 contracts were rechecked against saved official definitions, not freshly re-opened webpages. No validator cases, serialization samples or RPCs were executed."
+}

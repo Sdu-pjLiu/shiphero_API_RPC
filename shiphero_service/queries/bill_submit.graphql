@@ -1,0 +1,10 @@
+mutation bill_submit(
+  $data: SubmitBillInput!
+) {
+  bill_submit(
+    data: $data
+  ) {
+    request_id
+    complexity
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "row": 90,
+  "kind": "mutation",
+  "name": "bill_update",
+  "document": "bill_update",
+  "url": "https://developer.shiphero.com/schema/mutations/bill-update.html",
+  "example": "https://developer.shiphero.com/schema/mutations/bill-update.html#mutation",
+  "official_query": "mutation bill_update(\n  $data: UpdateBillInput!\n) {\n  bill_update(\n    data: $data\n  ) {\n    request_id\n    complexity\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation bill_update(\n  $data: UpdateBillInput!\n) {\n  bill_update(\n    data: $data\n  ) {\n    request_id\n    complexity\n  }\n}",
+    "{\n  \"data\": {\n    \"customer_account_id\": \"QWNjb3VudDoxMjM0\",\n    \"id\": \"QmlsbDoxMjM0\",\n    \"status\": \"pending\"\n  }\n}",
+    "{\n  \"data\": {\n    \"bill_update\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "bill_update",
+    "definitions": [
+      {
+        "name": "bill_update",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "UpdateBillInput!"
+          }
+        ],
+        "return_type": "MutationOutput",
+        "description": "Changes a bill's status to draft, finalized, or paid. Paid bills cannot be updated."
+      },
+      {
+        "name": "MutationOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

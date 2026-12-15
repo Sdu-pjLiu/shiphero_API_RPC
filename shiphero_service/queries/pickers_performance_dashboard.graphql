@@ -1,0 +1,51 @@
+query pickers_performance_dashboard(
+  $warehouse_id: ID!,
+  $date_from: ISODateTime,
+  $date_to: ISODateTime,
+  $first: Int,
+  $cursor: String,
+  $analyze: Boolean
+) {
+  pickers_performance_dashboard(
+    warehouse_id: $warehouse_id,
+    date_from: $date_from,
+    date_to: $date_to,
+    first: $first,
+    cursor: $cursor,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      edges {
+        
+      
+        node {
+          
+        
+          user_id
+          worker_name
+          batches
+          orders
+          units
+          total_picking_seconds
+          transition_time
+          time_in_job
+          alerted_time
+          score
+          productivity
+        }
+      }
+      page_info {
+        
+      
+        has_next_page
+        has_previous_page
+        start_cursor
+        end_cursor
+      }
+    }
+  }
+}

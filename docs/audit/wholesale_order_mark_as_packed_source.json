@@ -1,0 +1,50 @@
+{
+  "name": "wholesale_order_mark_as_packed",
+  "definitions": [
+    {
+      "name": "wholesale_order_mark_as_packed",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "WholesaleOrderMarkAsPackedInput!"
+        }
+      ],
+      "return_type": "WholesaleOrderMarkAsPackedOutput",
+      "description": "Marks a wholesale order as packed. The order must be in `packing` status, and it stays there if any allocated\nitems are still unpacked."
+    },
+    {
+      "name": "WholesaleOrderMarkAsPackedOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "ok",
+          "type": "Boolean!",
+          "description": "True if the order is completely packed; False if there are unpacked items. Example: true"
+        }
+      ]
+    },
+    {
+      "name": "WholesaleOrderMarkAsPackedInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "order_id",
+          "type": "String!",
+          "description": "Public API order ID for the wholesale order to update. Example: \"T3JkZXI6MTIzNA==\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

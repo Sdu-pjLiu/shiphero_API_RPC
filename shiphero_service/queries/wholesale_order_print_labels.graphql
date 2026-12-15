@@ -1,0 +1,3 @@
+mutation wholesale_order_print_labels($data: WholesaleOrderPrintLabelsInput!) {
+  wholesale_order_print_labels(data: $data) { request_id complexity labels_url }
+}

@@ -1,0 +1,34 @@
+mutation vendor_create($data: CreateVendorInput!) {
+  vendor_create(data: $data) {
+    request_id
+    complexity
+    vendor { ...VendorFields }
+  }
+}
+
+fragment AddressFields on Address {
+  name
+  address1
+  address2
+  city
+  state
+  country
+  zip
+  phone
+}
+
+fragment VendorFields on Vendor {
+  id
+  legacy_id
+  name
+  email
+  account_number
+  account_id
+  address { ...AddressFields }
+  currency
+  internal_note
+  default_po_note
+  logo
+  partner_vendor_id
+  created_at
+}

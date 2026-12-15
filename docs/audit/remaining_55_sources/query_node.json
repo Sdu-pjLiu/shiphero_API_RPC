@@ -1,0 +1,46 @@
+{
+  "row": 41,
+  "kind": "query",
+  "name": "node",
+  "document": "query_node",
+  "url": "https://developer.shiphero.com/schema/queries/node.html",
+  "example": "https://developer.shiphero.com/schema/queries/node.html#query",
+  "official_query": "query node(\n  $id: ID!\n) {\n  node(\n    id: $id\n  ) {\n    id\n  }\n}",
+  "blocks": [
+    "id",
+    "ID",
+    "query node(\n  $id: ID!\n) {\n  node(\n    id: $id\n  ) {\n    id\n  }\n}",
+    "{\n  \"id\": \"abc123\"\n}",
+    "{\n  \"data\": {\n    \"node\": {\n      \"id\": \"abc123\"\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "node",
+    "definitions": [
+      {
+        "name": "node",
+        "kind": "query",
+        "args": [
+          {
+            "name": "id",
+            "type": "ID!",
+            "description": "The ID of the object"
+          }
+        ],
+        "return_type": "Node"
+      },
+      {
+        "name": "Node",
+        "kind": "interface",
+        "fields": [
+          {
+            "name": "id",
+            "type": "ID!",
+            "description": "The ID of the object"
+          }
+        ],
+        "description": "An object with an ID"
+      }
+    ],
+    "examples": []
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "row": 169,
+  "kind": "mutation",
+  "name": "shipping_container_delete",
+  "document": "shipping_container_delete",
+  "url": "https://developer.shiphero.com/schema/mutations/shipping-container-delete.html",
+  "example": "https://developer.shiphero.com/schema/mutations/shipping-container-delete.html#mutation",
+  "official_query": "mutation shipping_container_delete(\n  $data: DeleteShippingContainerInput!\n) {\n  shipping_container_delete(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation shipping_container_delete(\n  $data: DeleteShippingContainerInput!\n) {\n  shipping_container_delete(\n    data: $data\n  ) {\n    request_id\n    complexity\n    ok\n  }\n}",
+    "{\n  \"data\": {\n    \"shipping_container_ids\": [\"U2hpcHBpbmdDb250YWluZXI6MTIzNA==\"]\n  }\n}",
+    "{\n  \"data\": {\n    \"shipping_container_delete\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"ok\": true\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "shipping_container_delete",
+    "definitions": [
+      {
+        "name": "shipping_container_delete",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "DeleteShippingContainerInput!"
+          }
+        ],
+        "return_type": "DeleteShippingContainerOutput",
+        "description": "Deletes up to 100 shipping containers that have not shipped yet."
+      },
+      {
+        "name": "DeleteShippingContainerOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "ok",
+            "type": "Boolean",
+            "description": "True when the shipping container was deleted. Example: true"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

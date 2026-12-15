@@ -1,0 +1,216 @@
+{
+  "name": "user_update",
+  "definitions": [
+    {
+      "name": "user_update",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "UpdateUserInput!"
+        }
+      ],
+      "return_type": "UpdateUserOutput",
+      "description": "Updates a user's profile, pay details, and picking defaults such as default warehouse and order status."
+    },
+    {
+      "name": "UpdateUserOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "user",
+          "type": "User",
+          "description": "User for this user. Example: {id: \"VXNlcjoxMjM0\"}"
+        }
+      ]
+    },
+    {
+      "name": "User",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "email",
+          "type": "String",
+          "description": "Email address for the contact. Example: \"customer@example.com\""
+        },
+        {
+          "name": "first_name",
+          "type": "String",
+          "description": "First name for the address or contact. Example: \"Ada\""
+        },
+        {
+          "name": "last_name",
+          "type": "String",
+          "description": "Last name for the address or contact. Example: \"Lovelace\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "last_login",
+          "type": "ISODateTime",
+          "description": "Stored last login timestamp as an ISO-8601 datetime, or null when none is stored. Users can set this value; it may be missing or stale. Example: \"2026-07-09T15:30:00\""
+        },
+        {
+          "name": "is_admin",
+          "type": "Boolean",
+          "description": "Whether this user is admin. Example: true"
+        },
+        {
+          "name": "profile_image",
+          "type": "String",
+          "description": "Profile image for this user. Example: \"default\""
+        },
+        {
+          "name": "default_picking_option",
+          "type": "String",
+          "description": "Default picking option for this user. Example: \"batch\""
+        },
+        {
+          "name": "position",
+          "type": "String",
+          "description": "Position for this user. Example: \"picker\""
+        },
+        {
+          "name": "hourly_rate",
+          "type": "Decimal",
+          "description": "Monetary amount as a decimal value in the record currency; not cents. Example: 19.99"
+        },
+        {
+          "name": "payroll_id",
+          "type": "String",
+          "description": "Public API payroll ID that identifies the related record. Example: \"UGF5cm9sbDoxMjM0\""
+        },
+        {
+          "name": "default_order_status",
+          "type": "String",
+          "description": "Current default order status; use the API status values returned by this field when filtering or updating. Example: \"pending\""
+        },
+        {
+          "name": "default_warehouse_id",
+          "type": "String",
+          "description": "Public API default warehouse ID that identifies the related record. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "is_active",
+          "type": "Boolean",
+          "description": "Whether this user is active. Example: true"
+        },
+        {
+          "name": "is_developer",
+          "type": "Boolean",
+          "description": "Whether this user is developer. Example: true"
+        },
+        {
+          "name": "default_pick_order_tag",
+          "type": "String",
+          "description": "Default pick order tag for this user. Example: \"priority\""
+        },
+        {
+          "name": "account",
+          "type": "Account",
+          "description": "Account for this user. Example: {id: \"QWNjb3VudDoxMjM0\"}"
+        },
+        {
+          "name": "allowed_warehouses",
+          "type": "[Warehouse]",
+          "description": "List of allowed warehouses for this user. Example: [{id: \"V2FyZWhvdXNlOjEyMzQ=\", identifier: \"Primary Warehouse\"}]"
+        },
+        {
+          "name": "stores",
+          "type": "[Store]",
+          "description": "List of stores for this user. Example: [{id: \"U3RvcmU6MTIzNA==\"}]"
+        }
+      ]
+    },
+    {
+      "name": "UpdateUserInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Use this when you are a 3PL acting on behalf of one of your customers. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "user_id",
+          "type": "String!",
+          "description": "Public API user ID that identifies the related record. Example: \"VXNlcjoxMjM0\""
+        },
+        {
+          "name": "email",
+          "type": "String",
+          "description": "Email address for the contact. Example: \"customer@example.com\""
+        },
+        {
+          "name": "first_name",
+          "type": "String",
+          "description": "First name for the address or contact. Example: \"Ada\""
+        },
+        {
+          "name": "last_name",
+          "type": "String",
+          "description": "Last name for the address or contact. Example: \"Lovelace\""
+        },
+        {
+          "name": "payroll_id",
+          "type": "String",
+          "description": "Public API payroll ID that identifies the related record. Example: \"UGF5cm9sbDoxMjM0\""
+        },
+        {
+          "name": "hourly_rate",
+          "type": "Decimal",
+          "description": "Monetary amount as a decimal value in the record currency; not cents. Example: 19.99"
+        },
+        {
+          "name": "default_warehouse_id",
+          "type": "String",
+          "description": "Public API default warehouse ID that identifies the related record. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "default_picking_option",
+          "type": "String",
+          "description": "Possible values: mib, sib. Example: \"batch\""
+        },
+        {
+          "name": "default_order_status",
+          "type": "String",
+          "description": "Possible values: pending or any custom order status name for the account. Example: \"pending\""
+        },
+        {
+          "name": "default_pick_order_tag",
+          "type": "String",
+          "description": "Default pick order tag for this user. Example: \"priority\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

@@ -1,0 +1,12 @@
+mutation cycle_count_locations_create($data: CreateLocationsCycleCountInput!) {
+  cycle_count_locations_create(data: $data) {
+    request_id
+    complexity
+    cycle_count {
+      id legacy_id name warehouse_id account_id count_type queue_status status
+      progress counted uncounted due_date started_at ended_at created_at updated_at
+      locations { total counted }
+      skus { total counted }
+    }
+  }
+}

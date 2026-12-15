@@ -1,0 +1,12 @@
+query {
+  user_quota { ...UserQuotaFields }
+}
+
+fragment UserQuotaFields on UserQuota {
+  is_expired
+  expiration_date
+  time_remaining
+  credits_remaining
+  max_available
+  increment_rate
+}

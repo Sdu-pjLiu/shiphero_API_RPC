@@ -1,0 +1,29 @@
+query recurring_data_export(
+  $date: String,
+  $run_hour_utc: Int,
+  $analyze: Boolean
+) {
+  recurring_data_export(
+    date: $date,
+    run_hour_utc: $run_hour_utc,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      files {
+        
+      
+        table_name
+        signed_url
+        created_at
+        size
+        export_type
+        run_timestamp
+      }
+      expires_at
+    }
+  }
+}

@@ -1,0 +1,37 @@
+query labor_units(
+  $warehouse_id: String,
+  $analyze: Boolean
+) {
+  labor_units(
+    warehouse_id: $warehouse_id,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      pageInfo {
+        
+      
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
+      }
+      edges {
+        
+      
+        node {
+          
+        
+          id
+          legacy_id
+          name
+          warehouse_id
+        }
+        cursor
+      }
+    }
+  }
+}

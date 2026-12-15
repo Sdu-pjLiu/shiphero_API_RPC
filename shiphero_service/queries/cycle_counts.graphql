@@ -1,0 +1,17 @@
+query cycle_counts($warehouse_id: String!, $customer_account_id: String, $sku: String, $status: [String], $count_type: [DSCycleCountBatchCountTypes], $date_from: ISODateTime, $date_to: ISODateTime, $analyze: Boolean) {
+  cycle_counts(warehouse_id: $warehouse_id, customer_account_id: $customer_account_id, sku: $sku, status: $status, count_type: $count_type, date_from: $date_from, date_to: $date_to, analyze: $analyze) {
+    request_id complexity
+    data {
+      pageInfo { hasNextPage hasPreviousPage startCursor endCursor }
+      edges {
+        node {
+          id legacy_id name warehouse_id account_id count_type queue_status status progress counted uncounted
+          due_date started_at ended_at created_at updated_at
+          locations { total counted }
+          skus { total counted }
+        }
+        cursor
+      }
+    }
+  }
+}

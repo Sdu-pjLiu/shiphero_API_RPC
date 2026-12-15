@@ -1,0 +1,346 @@
+[
+  {
+    "row": 28,
+    "name": "inventory_sync_items_status",
+    "kind": "query",
+    "url": "https://developer.shiphero.com/schema/queries/inventory-sync-items-status.html",
+    "example": "https://developer.shiphero.com/schema/queries/inventory-sync-items-status.html#query",
+    "description": "查询库存同步商品明细状态"
+  },
+  {
+    "row": 29,
+    "name": "inventory_sync_status",
+    "kind": "query",
+    "url": "https://developer.shiphero.com/schema/queries/inventory-sync-status.html",
+    "example": "https://developer.shiphero.com/schema/queries/inventory-sync-status.html#query",
+    "description": "查询指定库存同步任务状态"
+  },
+  {
+    "row": 30,
+    "name": "inventory_sync_statuses",
+    "kind": "query",
+    "url": "https://developer.shiphero.com/schema/queries/inventory-sync-statuses.html",
+    "example": "https://developer.shiphero.com/schema/queries/inventory-sync-statuses.html#query",
+    "description": "查询库存同步任务状态列表"
+  },
+  {
+    "row": 67,
+    "name": "user",
+    "kind": "query",
+    "url": "https://developer.shiphero.com/schema/queries/user.html",
+    "example": "https://developer.shiphero.com/examples/#user",
+    "description": "查询指定用户"
+  },
+  {
+    "row": 69,
+    "name": "users",
+    "kind": "query",
+    "url": "https://developer.shiphero.com/schema/queries/users.html",
+    "example": "https://developer.shiphero.com/schema/queries/users.html#query",
+    "description": "查询用户列表"
+  },
+  {
+    "row": 77,
+    "name": "wholesale_staging_location_candidates",
+    "kind": "query",
+    "url": "https://developer.shiphero.com/schema/queries/wholesale-staging-location-candidates.html",
+    "example": "https://developer.shiphero.com/schema/queries/wholesale-staging-location-candidates.html#query",
+    "description": "查询可用暂存库位候选"
+  },
+  {
+    "row": 80,
+    "name": "assembly_add_components",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/assembly-add-components.html",
+    "example": "https://developer.shiphero.com/schema/mutations/assembly-add-components.html#mutation",
+    "description": "添加组装商品组件"
+  },
+  {
+    "row": 81,
+    "name": "assembly_clear_components",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/assembly-clear-components.html",
+    "example": "https://developer.shiphero.com/schema/mutations/assembly-clear-components.html#mutation",
+    "description": "清空组装商品组件"
+  },
+  {
+    "row": 82,
+    "name": "assembly_remove_components",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/assembly-remove-components.html",
+    "example": "https://developer.shiphero.com/schema/mutations/assembly-remove-components.html#mutation",
+    "description": "移除指定组装组件"
+  },
+  {
+    "row": 83,
+    "name": "assembly_update_components",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/assembly-update-components.html",
+    "example": "https://developer.shiphero.com/schema/mutations/assembly-update-components.html#mutation",
+    "description": "更新组装组件配置"
+  },
+  {
+    "row": 97,
+    "name": "cycle_count_items_create",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/cycle-count-items-create.html",
+    "example": "https://developer.shiphero.com/examples/#cycle-count-items-create",
+    "description": "按商品创建循环盘点任务"
+  },
+  {
+    "row": 98,
+    "name": "cycle_count_locations_create",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/cycle-count-locations-create.html",
+    "example": "https://developer.shiphero.com/examples/#cycle-count-locations-create",
+    "description": "按库位创建循环盘点任务"
+  },
+  {
+    "row": 99,
+    "name": "cycle_count_recount_create",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/cycle-count-recount-create.html",
+    "example": "https://developer.shiphero.com/examples/#cycle-count-recount-create",
+    "description": "创建复盘任务"
+  },
+  {
+    "row": 104,
+    "name": "inventory_add",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/inventory-add.html",
+    "example": "https://developer.shiphero.com/examples/#inventory",
+    "description": "增加商品库存"
+  },
+  {
+    "row": 106,
+    "name": "inventory_remove",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/inventory-remove.html",
+    "example": "https://developer.shiphero.com/examples/#inventory",
+    "description": "从指定存储位置移除库存"
+  },
+  {
+    "row": 107,
+    "name": "inventory_replace",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/inventory-replace.html",
+    "example": "https://developer.shiphero.com/schema/mutations/inventory-replace.html#mutation",
+    "description": "将库存设置为目标数量"
+  },
+  {
+    "row": 108,
+    "name": "inventory_subtract",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/inventory-subtract.html",
+    "example": "https://developer.shiphero.com/schema/mutations/inventory-subtract.html#mutation",
+    "description": "扣减商品库存"
+  },
+  {
+    "row": 109,
+    "name": "inventory_sync",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/inventory-sync.html",
+    "example": "https://developer.shiphero.com/schema/mutations/inventory-sync.html#mutation",
+    "description": "提交库存同步任务"
+  },
+  {
+    "row": 110,
+    "name": "inventory_sync_abort",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/inventory-sync-abort.html",
+    "example": "https://developer.shiphero.com/schema/mutations/inventory-sync-abort.html#mutation",
+    "description": "中止库存同步任务"
+  },
+  {
+    "row": 111,
+    "name": "inventory_transfer",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/inventory-transfer.html",
+    "example": "https://developer.shiphero.com/schema/mutations/inventory-transfer.html#mutation",
+    "description": "在存储位置之间转移库存"
+  },
+  {
+    "row": 112,
+    "name": "item_location_delete",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/item-location-delete.html",
+    "example": "https://developer.shiphero.com/schema/mutations/item-location-delete.html#mutation",
+    "description": "删除商品库位关联"
+  },
+  {
+    "row": 113,
+    "name": "kit_build",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/kit-build.html",
+    "example": "https://developer.shiphero.com/examples/#kit",
+    "description": "构建组合商品组件配置"
+  },
+  {
+    "row": 114,
+    "name": "kit_clear",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/kit-clear.html",
+    "example": "https://developer.shiphero.com/examples/#kit",
+    "description": "清空组合商品组件"
+  },
+  {
+    "row": 115,
+    "name": "kit_remove_components",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/kit-remove-components.html",
+    "example": "https://developer.shiphero.com/examples/#kit",
+    "description": "移除指定组合组件"
+  },
+  {
+    "row": 119,
+    "name": "location_create",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/location-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/location-create.html#mutation",
+    "description": "创建库位"
+  },
+  {
+    "row": 120,
+    "name": "location_delete",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/location-delete.html",
+    "example": "https://developer.shiphero.com/schema/mutations/location-delete.html#mutation",
+    "description": "删除库位"
+  },
+  {
+    "row": 121,
+    "name": "location_update",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/location-update.html",
+    "example": "https://developer.shiphero.com/schema/mutations/location-update.html#mutation",
+    "description": "更新库位"
+  },
+  {
+    "row": 122,
+    "name": "lot_assign_to_location",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/lot-assign-to-location.html",
+    "example": "https://developer.shiphero.com/schema/mutations/lot-assign-to-location.html#mutation",
+    "description": "将批次分配至库位"
+  },
+  {
+    "row": 178,
+    "name": "user_update",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/user-update.html",
+    "example": "https://developer.shiphero.com/schema/mutations/user-update.html#mutation",
+    "description": "更新用户信息"
+  },
+  {
+    "row": 183,
+    "name": "warehouse_create",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/warehouse-create.html",
+    "example": "https://developer.shiphero.com/schema/mutations/warehouse-create.html#mutation",
+    "description": "创建仓库"
+  },
+  {
+    "row": 184,
+    "name": "warehouse_product_delete",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/warehouse-product-delete.html",
+    "example": "https://developer.shiphero.com/schema/mutations/warehouse-product-delete.html#mutation",
+    "description": "删除仓库商品关联"
+  },
+  {
+    "row": 186,
+    "name": "warehouse_profile_create",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/warehouse-profile-create.html",
+    "example": "https://developer.shiphero.com/examples/#warehouse-profile-create",
+    "description": "创建仓库配置档案"
+  },
+  {
+    "row": 192,
+    "name": "wholesale_order_auto_allocate_for_picking",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-auto-allocate-for-picking.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-auto-allocate-for-picking.html#mutation",
+    "description": "自动分配拣货库存"
+  },
+  {
+    "row": 195,
+    "name": "wholesale_order_fulfill",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-fulfill.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-fulfill.html#mutation",
+    "description": "执行批发订单履约"
+  },
+  {
+    "row": 198,
+    "name": "wholesale_order_import_packing_layout",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-import-packing-layout.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-import-packing-layout.html#mutation",
+    "description": "导入装箱布局"
+  },
+  {
+    "row": 199,
+    "name": "wholesale_order_mark_as_packed",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-mark-as-packed.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-mark-as-packed.html#mutation",
+    "description": "标记订单已打包"
+  },
+  {
+    "row": 200,
+    "name": "wholesale_order_print_labels",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-print-labels.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-print-labels.html#mutation",
+    "description": "打印批发订单标签"
+  },
+  {
+    "row": 201,
+    "name": "wholesale_order_print_manual_picking_sheet",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-print-manual-picking-sheet.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-print-manual-picking-sheet.html#mutation",
+    "description": "打印人工拣货单"
+  },
+  {
+    "row": 204,
+    "name": "wholesale_order_transfer_picks_to_staging",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-transfer-picks-to-staging.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-transfer-picks-to-staging.html#mutation",
+    "description": "将已拣货物转入暂存区"
+  },
+  {
+    "row": 206,
+    "name": "wholesale_order_update_picking_flow",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-update-picking-flow.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-update-picking-flow.html#mutation",
+    "description": "更新拣货流程"
+  },
+  {
+    "row": 207,
+    "name": "wholesale_order_update_staging_location",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-order-update-staging-location.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-order-update-staging-location.html#mutation",
+    "description": "更新暂存库位"
+  },
+  {
+    "row": 208,
+    "name": "wholesale_set_as_ready_to_pick",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/wholesale-set-as-ready-to-pick.html",
+    "example": "https://developer.shiphero.com/schema/mutations/wholesale-set-as-ready-to-pick.html#mutation",
+    "description": "设置为待拣货状态"
+  },
+  {
+    "row": 209,
+    "name": "work_order_add_fees",
+    "kind": "mutation",
+    "url": "https://developer.shiphero.com/schema/mutations/work-order-add-fees.html",
+    "example": "https://developer.shiphero.com/examples/#work-order-add-fees",
+    "description": "添加工单费用"
+  }
+]

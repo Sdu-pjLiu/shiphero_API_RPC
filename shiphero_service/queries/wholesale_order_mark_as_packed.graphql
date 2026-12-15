@@ -1,0 +1,3 @@
+mutation wholesale_order_mark_as_packed($data: WholesaleOrderMarkAsPackedInput!) {
+  wholesale_order_mark_as_packed(data: $data) { request_id complexity ok }
+}

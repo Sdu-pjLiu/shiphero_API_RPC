@@ -1,0 +1,198 @@
+{
+  "row": 65,
+  "kind": "query",
+  "name": "tote_history",
+  "document": "tote_history",
+  "url": "https://developer.shiphero.com/schema/queries/tote-history.html",
+  "example": "https://developer.shiphero.com/schema/queries/tote-history.html#query",
+  "official_query": "query tote_history(\n  $tote_name: String,\n  $tote_id: String,\n  $date_from: ISODateTime,\n  $date_to: ISODateTime,\n  $analyze: Boolean\n) {\n  tote_history(\n    tote_name: $tote_name,\n    tote_id: $tote_id,\n    date_from: $date_from,\n    date_to: $date_to,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...ToteHistoryConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...ToteHistoryEdgeFragment+\n      \n        node {\n          ...ToteHistoryFragment+\n        \n          tote_name\n          tote_id\n          action\n          created_at\n        }\n        cursor\n      }\n    }\n  }\n}",
+  "blocks": [
+    "tote_name",
+    "String",
+    "tote_id",
+    "String",
+    "date_from",
+    "date_to",
+    "analyze",
+    "Boolean",
+    "query tote_history(\n  $tote_name: String,\n  $tote_id: String,\n  $date_from: ISODateTime,\n  $date_to: ISODateTime,\n  $analyze: Boolean\n) {\n  tote_history(\n    tote_name: $tote_name,\n    tote_id: $tote_id,\n    date_from: $date_from,\n    date_to: $date_to,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...ToteHistoryConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...ToteHistoryEdgeFragment+\n      \n        node {\n          ...ToteHistoryFragment+\n        \n          tote_name\n          tote_id\n          action\n          created_at\n        }\n        cursor\n      }\n    }\n  }\n}",
+    "{\n  \"tote_name\": \"TOTE-001\",\n  \"tote_id\": \"VG90ZToxMjM0\",\n  \"date_from\": \"2026-07-09T15:30:00Z\",\n  \"date_to\": \"2026-07-09T15:30:00Z\",\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"tote_history\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": [{id: \"VG90ZUhpc3Rvcnk6MTIzNA==\"}]\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "tote_history",
+    "definitions": [
+      {
+        "name": "tote_history",
+        "kind": "query",
+        "args": [
+          {
+            "name": "tote_name",
+            "type": "String",
+            "description": "Filter by tote name. Example: \"TOTE-001\""
+          },
+          {
+            "name": "tote_id",
+            "type": "String",
+            "description": "Filter by tote ID; pass the public API ID unless the field name says legacy ID. Example: \"VG90ZToxMjM0\""
+          },
+          {
+            "name": "date_from",
+            "type": "ISODateTime",
+            "description": "Inclusive start of the date range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "date_to",
+            "type": "ISODateTime",
+            "description": "Inclusive end of the date range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "ToteHistoryQueryResult",
+        "description": "Fetch tote history records matching the supplied arguments. Example: {id: \"VG90ZUhpc3RvcnlRdWVyeVJlc3VsdDoxMjM0\"}"
+      },
+      {
+        "name": "ToteHistoryQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "ToteHistoryConnection",
+            "description": "Paginated tote histories returned by this query. Example: [{id: \"VG90ZUhpc3Rvcnk6MTIzNA==\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ToteHistoryConnection",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "pageInfo",
+            "type": "PageInfo!",
+            "description": "Pagination data for this connection."
+          },
+          {
+            "name": "edges",
+            "type": "[ToteHistoryEdge]!",
+            "description": "Contains the nodes in this connection."
+          }
+        ]
+      },
+      {
+        "name": "ToteHistoryEdge",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "node",
+            "type": "ToteHistory",
+            "description": "The item at the end of the edge"
+          },
+          {
+            "name": "cursor",
+            "type": "String!",
+            "description": "A cursor for use in pagination"
+          }
+        ],
+        "description": "A Relay edge containing a `ToteHistory` and its cursor."
+      },
+      {
+        "name": "ToteHistory",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "tote_name",
+            "type": "String",
+            "description": "Tote name for this tote history. Example: \"TOTE-001\""
+          },
+          {
+            "name": "tote_id",
+            "type": "String",
+            "description": "Public API tote ID that identifies the related record. Example: \"VG90ZToxMjM0\""
+          },
+          {
+            "name": "action",
+            "type": "String",
+            "description": "Action for this tote history. Example: \"TRANSFERRED\""
+          },
+          {
+            "name": "created_at",
+            "type": "ISODateTime",
+            "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          }
+        ]
+      },
+      {
+        "name": "PageInfo",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "hasNextPage",
+            "type": "Boolean!",
+            "description": "When paginating forwards, are there more items?"
+          },
+          {
+            "name": "hasPreviousPage",
+            "type": "Boolean!",
+            "description": "When paginating backwards, are there more items?"
+          },
+          {
+            "name": "startCursor",
+            "type": "String",
+            "description": "When paginating backwards, the cursor to continue."
+          },
+          {
+            "name": "endCursor",
+            "type": "String",
+            "description": "When paginating forwards, the cursor to continue."
+          }
+        ],
+        "description": "The Relay compliant `PageInfo` type, containing data necessary to paginate this connection."
+      }
+    ],
+    "examples": [
+      {
+        "name": "minimal",
+        "document": "query ToteHistory($first: Int) { tote_history { request_id complexity data(first: $first) { pageInfo { hasNextPage endCursor } edges { node { tote_name tote_id action created_at } } } } }",
+        "variables": {
+          "first": 10
+        }
+      }
+    ]
+  }
+}

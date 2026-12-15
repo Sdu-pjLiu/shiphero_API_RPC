@@ -1,0 +1,11 @@
+mutation tote_clear(
+  $data: ClearToteInput!
+) {
+  tote_clear(
+    data: $data
+  ) {
+    request_id
+    complexity
+    ok
+  }
+}

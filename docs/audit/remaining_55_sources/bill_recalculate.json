@@ -1,0 +1,169 @@
+{
+  "row": 88,
+  "kind": "mutation",
+  "name": "bill_recalculate",
+  "document": "bill_recalculate",
+  "url": "https://developer.shiphero.com/schema/mutations/bill-recalculate.html",
+  "example": "https://developer.shiphero.com/schema/mutations/bill-recalculate.html#mutation",
+  "official_query": "mutation bill_recalculate(\n  $data: RecalculateBillInput!\n) {\n  bill_recalculate(\n    data: $data\n  ) {\n    request_id\n    complexity\n    bill {\n      ...BillFragment+\n    \n      id\n      legacy_id\n      status\n      customer_name\n      profile_name\n      created_at\n      due_date\n      amount\n      totals {\n        ...FeeCategoryTotalConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FeeCategoryTotalEdgeFragment+\n        \n          node {\n            ...FeeCategoryTotalFragment+\n          \n            id\n            legacy_id\n            amount\n            label\n            category\n            quantity\n          }\n          cursor\n        }\n      }\n      bill_exports {\n        ...BillExportsConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...BillExportsEdgeFragment+\n        \n          node {\n            ...BillExportsFragment+\n          \n            id\n            legacy_id\n            status\n            file_type\n            created_at\n            file_url\n          }\n          cursor\n        }\n      }\n      billing_period {\n        ...BillingPeriodFragment+\n      \n        start\n        end\n      }\n      billing_frequency\n      out_of_date\n    }\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation bill_recalculate(\n  $data: RecalculateBillInput!\n) {\n  bill_recalculate(\n    data: $data\n  ) {\n    request_id\n    complexity\n    bill {\n      ...BillFragment+\n    \n      id\n      legacy_id\n      status\n      customer_name\n      profile_name\n      created_at\n      due_date\n      amount\n      totals {\n        ...FeeCategoryTotalConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...FeeCategoryTotalEdgeFragment+\n        \n          node {\n            ...FeeCategoryTotalFragment+\n          \n            id\n            legacy_id\n            amount\n            label\n            category\n            quantity\n          }\n          cursor\n        }\n      }\n      bill_exports {\n        ...BillExportsConnectionFragment+\n      \n        pageInfo {\n          ...PageInfoFragment+\n        \n          hasNextPage\n          hasPreviousPage\n          startCursor\n          endCursor\n        }\n        edges {\n          ...BillExportsEdgeFragment+\n        \n          node {\n            ...BillExportsFragment+\n          \n            id\n            legacy_id\n            status\n            file_type\n            created_at\n            file_url\n          }\n          cursor\n        }\n      }\n      billing_period {\n        ...BillingPeriodFragment+\n      \n        start\n        end\n      }\n      billing_frequency\n      out_of_date\n    }\n  }\n}",
+    "{\n  \"data\": {\n    \"customer_account_id\": \"QWNjb3VudDoxMjM0\",\n    \"id\": \"QmlsbDoxMjM0\"\n  }\n}",
+    "{\n  \"data\": {\n    \"bill_recalculate\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"bill\": {id: \"QmlsbDoxMjM0\"}\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "bill_recalculate",
+    "definitions": [
+      {
+        "name": "bill_recalculate",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "RecalculateBillInput!"
+          }
+        ],
+        "return_type": "RecalculateBillOutput",
+        "description": "Recalculates a bill's charges as a new bill. Fails if the bill is finalized, deleted, or already\nrecalculating."
+      },
+      {
+        "name": "RecalculateBillOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "bill",
+            "type": "Bill",
+            "description": "Bill returned by the mutation. Example: {id: \"QmlsbDoxMjM0\"}"
+          }
+        ]
+      },
+      {
+        "name": "Bill",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this bill. Example: \"QmlsbDoxMjM0\""
+          },
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "description": "Current status; use the API status values returned by this field when filtering or updating. Example: \"pending\""
+          },
+          {
+            "name": "customer_name",
+            "type": "String",
+            "description": "Customer name for this bill. Example: \"July Fulfillment Fees\""
+          },
+          {
+            "name": "profile_name",
+            "type": "String",
+            "description": "Profile name for this bill. Example: \"default\""
+          },
+          {
+            "name": "created_at",
+            "type": "ISODateTime",
+            "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "due_date",
+            "type": "ISODateTime",
+            "description": "Due date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "amount",
+            "type": "Money",
+            "description": "Monetary amount as a decimal value in the record currency; not cents. Example: \"19.99\""
+          },
+          {
+            "name": "totals",
+            "type": "FeeCategoryTotalConnection",
+            "description": "Totals for this bill. Example: [{labor_unit: \"HOURS\", unit_rate: 19.99, quantity: 2}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          },
+          {
+            "name": "bill_exports",
+            "type": "BillExportsConnection",
+            "description": "Bill exports for this bill. Example: [{id: \"QmlsbEV4cG9ydHM6MTIzNA==\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          },
+          {
+            "name": "billing_period",
+            "type": "BillingPeriod",
+            "description": "Billing period for this bill. Example: {id: \"QmlsbGluZ1BlcmlvZDoxMjM0\"}"
+          },
+          {
+            "name": "billing_frequency",
+            "type": "String",
+            "description": "Billing frequency for this bill. Example: \"monthly\""
+          },
+          {
+            "name": "out_of_date",
+            "type": "Boolean",
+            "description": "Whether this draft bill needs to be recalculated; null unless your account issued the bill. Example: true"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "warehouse_product_delete",
+  "definitions": [
+    {
+      "name": "warehouse_product_delete",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "DeleteWarehouseProductInput!"
+        }
+      ],
+      "return_type": "MutationOutput",
+      "description": "Removes a product from a single warehouse."
+    },
+    {
+      "name": "MutationOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        }
+      ]
+    },
+    {
+      "name": "DeleteWarehouseProductInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Use this when you are a 3PL acting on behalf of one of your customers. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "sku",
+          "type": "String!",
+          "description": "SKU. SKU matching is case-insensitive and ignores surrounding whitespace. Example: \"BLUE-TEE-M\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String!",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

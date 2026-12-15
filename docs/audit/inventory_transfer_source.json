@@ -1,0 +1,90 @@
+{
+  "name": "inventory_transfer",
+  "definitions": [
+    {
+      "name": "inventory_transfer",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "TransferInventoryInput!"
+        }
+      ],
+      "return_type": "TransferInventoryOutput",
+      "description": "Moves a quantity of a SKU from one location or license plate (LPN) to another within the same warehouse."
+    },
+    {
+      "name": "TransferInventoryOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "ok",
+          "type": "Boolean",
+          "description": "True when the mutation completed successfully. Example: true"
+        }
+      ]
+    },
+    {
+      "name": "TransferInventoryInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "3PL child/customer account ID this record belongs to; omit on inputs to use the authenticated account. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "sku",
+          "type": "String!",
+          "description": "SKU. SKU matching is case-insensitive and ignores surrounding whitespace. Example: \"BLUE-TEE-M\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String!",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "quantity",
+          "type": "Int!",
+          "description": "Quantity as a whole-unit count. Example: 2"
+        },
+        {
+          "name": "location_from_id",
+          "type": "String",
+          "description": "Public API location from ID that identifies the related record. Example: \"TG9jYXRpb246MTIzNA==\""
+        },
+        {
+          "name": "location_to_id",
+          "type": "String",
+          "description": "Public API location to ID that identifies the related record. Example: \"TG9jYXRpb246MTIzNA==\""
+        },
+        {
+          "name": "reason",
+          "type": "String",
+          "description": "Human-readable reason for this inventory. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "lpn_from_id",
+          "type": "String",
+          "description": "Public API LPN from ID that identifies the related record. Example: \"TGljZW5zZVBsYXRlTnVtYmVyOjEyMzQ=\""
+        },
+        {
+          "name": "lpn_to_id",
+          "type": "String",
+          "description": "Public API LPN to ID that identifies the related record. Example: \"TGljZW5zZVBsYXRlTnVtYmVyOjEyMzQ=\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

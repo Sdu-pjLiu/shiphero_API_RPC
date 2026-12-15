@@ -1,0 +1,11 @@
+query cycle_count($id: String!, $analyze: Boolean) {
+  cycle_count(id: $id, analyze: $analyze) {
+    request_id complexity
+    data {
+      id legacy_id name warehouse_id account_id count_type queue_status status progress counted uncounted
+      due_date started_at ended_at created_at updated_at
+      locations { total counted }
+      skus { total counted }
+    }
+  }
+}

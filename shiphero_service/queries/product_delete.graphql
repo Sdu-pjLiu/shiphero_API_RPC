@@ -1,0 +1,6 @@
+mutation product_delete($data: DeleteProductInput!) {
+  product_delete(data: $data) {
+    request_id
+    complexity
+  }
+}

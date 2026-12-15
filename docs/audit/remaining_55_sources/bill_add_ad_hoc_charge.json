@@ -1,0 +1,116 @@
+{
+  "row": 84,
+  "kind": "mutation",
+  "name": "bill_add_ad_hoc_charge",
+  "document": "bill_add_ad_hoc_charge",
+  "url": "https://developer.shiphero.com/schema/mutations/bill-add-ad-hoc-charge.html",
+  "example": "https://developer.shiphero.com/schema/mutations/bill-add-ad-hoc-charge.html#mutation",
+  "official_query": "mutation bill_add_ad_hoc_charge(\n  $data: AddBillAdHocChargeInput!\n) {\n  bill_add_ad_hoc_charge(\n    data: $data\n  ) {\n    request_id\n    complexity\n    charge {\n      ...AdHocChargeFragment+\n    \n      id\n      legacy_id\n      name\n      description\n      occurred_at\n      labor_unit_id\n      unit_amount\n      rate\n      amount\n      customer_account_id\n      bill_id\n    }\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation bill_add_ad_hoc_charge(\n  $data: AddBillAdHocChargeInput!\n) {\n  bill_add_ad_hoc_charge(\n    data: $data\n  ) {\n    request_id\n    complexity\n    charge {\n      ...AdHocChargeFragment+\n    \n      id\n      legacy_id\n      name\n      description\n      occurred_at\n      labor_unit_id\n      unit_amount\n      rate\n      amount\n      customer_account_id\n      bill_id\n    }\n  }\n}",
+    "{\n  \"data\": {\n    \"customer_account_id\": \"QWNjb3VudDoxMjM0\",\n    \"warehouse_id\": \"V2FyZWhvdXNlOjEyMzQ=\",\n    \"name\": \"July Fulfillment Fees\",\n    \"description\": \"Customer requested expedited handling.\",\n    \"occurred_at\": \"2026-07-09T15:30:00Z\",\n    \"labor_unit_id\": \"Q2hhcmdlOjEyMzQ=\",\n    \"unit_amount\": 2,\n    \"rate\": 19.99,\n    \"bill_id\": \"Q2hhcmdlOjEyMzQ=\"\n  }\n}",
+    "{\n  \"data\": {\n    \"bill_add_ad_hoc_charge\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"charge\": {id: \"QWRIb2NDaGFyZ2U6MTIzNA==\"}\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "bill_add_ad_hoc_charge",
+    "definitions": [
+      {
+        "name": "bill_add_ad_hoc_charge",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "AddBillAdHocChargeInput!"
+          }
+        ],
+        "return_type": "AddBillAdHocChargeOutput",
+        "description": "Creates an ad hoc charge for a customer. When a bill is given, adds the charge to it. That bill must be a\ndraft."
+      },
+      {
+        "name": "AddBillAdHocChargeOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "charge",
+            "type": "AdHocCharge",
+            "description": "Bill ad hoc charge returned by the mutation. Example: {id: \"QWRIb2NDaGFyZ2U6MTIzNA==\"}"
+          }
+        ]
+      },
+      {
+        "name": "AdHocCharge",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "name",
+            "type": "String",
+            "description": "Name of the charge. A charge created from a rate card takes the name of its ad hoc rate. Example: \"Relabeling\""
+          },
+          {
+            "name": "description",
+            "type": "String",
+            "description": "Human-readable description for this ad hoc charge. Example: \"Customer requested expedited handling.\""
+          },
+          {
+            "name": "occurred_at",
+            "type": "ISODateTime",
+            "description": "Occurred at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "labor_unit_id",
+            "type": "String",
+            "description": "Public API labor unit ID. A charge created from a rate card takes the unit of its ad hoc rate. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "unit_amount",
+            "type": "Decimal",
+            "description": "Quantity of labor units charged. Example: 2.5"
+          },
+          {
+            "name": "rate",
+            "type": "Decimal",
+            "description": "Rate per labor unit the charge was calculated with, as a decimal value in the record currency; not cents. A later edit of the rate card does not change it. Example: 19.99"
+          },
+          {
+            "name": "amount",
+            "type": "Decimal",
+            "description": "Total amount of the charge (unit_amount times rate, rounded to four decimals), as a decimal value in the record currency; not cents; null when the charge has no rate. Example: 49.975"
+          },
+          {
+            "name": "customer_account_id",
+            "type": "String",
+            "description": "Public API account ID of the customer the charge is for. Example: \"QWNjb3VudDoxMjM0\""
+          },
+          {
+            "name": "bill_id",
+            "type": "String",
+            "description": "Public API ID of the bill the charge is on; null while the charge is not on a bill. Example: \"QmlsbDoxMjM0\""
+          }
+        ],
+        "description": "A custom ad hoc charge, or one created from an ad hoc rate on the rate card."
+      }
+    ],
+    "examples": []
+  }
+}

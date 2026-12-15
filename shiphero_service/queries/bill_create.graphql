@@ -1,0 +1,84 @@
+mutation bill_create(
+  $data: CreateBillInput!
+) {
+  bill_create(
+    data: $data
+  ) {
+    request_id
+    complexity
+    bill {
+      
+    
+      id
+      legacy_id
+      status
+      customer_name
+      profile_name
+      created_at
+      due_date
+      amount
+      totals {
+        
+      
+        pageInfo {
+          
+        
+          hasNextPage
+          hasPreviousPage
+          startCursor
+          endCursor
+        }
+        edges {
+          
+        
+          node {
+            
+          
+            id
+            legacy_id
+            amount
+            label
+            category
+            quantity
+          }
+          cursor
+        }
+      }
+      bill_exports {
+        
+      
+        pageInfo {
+          
+        
+          hasNextPage
+          hasPreviousPage
+          startCursor
+          endCursor
+        }
+        edges {
+          
+        
+          node {
+            
+          
+            id
+            legacy_id
+            status
+            file_type
+            created_at
+            file_url
+          }
+          cursor
+        }
+      }
+      billing_period {
+        
+      
+        start
+        end
+      }
+      billing_frequency
+      out_of_date
+    }
+  }
+}

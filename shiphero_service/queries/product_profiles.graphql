@@ -1,0 +1,33 @@
+query product_profiles($analyze: Boolean) {
+  product_profiles(analyze: $analyze) {
+    request_id
+    complexity
+    data { ...ProductProfileConnectionFields }
+  }
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment ProductProfileFields on ProductProfile {
+  id
+  legacy_id
+  name
+  archived
+  created_at
+  updated_at
+}
+
+fragment ProductProfileEdgeFields on ProductProfileEdge {
+  node { ...ProductProfileFields }
+  cursor
+}
+
+fragment ProductProfileConnectionFields on ProductProfileConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...ProductProfileEdgeFields }
+}

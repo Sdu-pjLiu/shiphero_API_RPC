@@ -1,0 +1,3 @@
+mutation inventory_transfer($data: TransferInventoryInput!) {
+  inventory_transfer(data: $data) { request_id complexity ok }
+}

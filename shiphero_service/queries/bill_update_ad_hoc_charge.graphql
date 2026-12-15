@@ -1,0 +1,25 @@
+mutation bill_update_ad_hoc_charge(
+  $data: UpdateBillAdHocChargeInput!
+) {
+  bill_update_ad_hoc_charge(
+    data: $data
+  ) {
+    request_id
+    complexity
+    charge {
+      
+    
+      id
+      legacy_id
+      name
+      description
+      occurred_at
+      labor_unit_id
+      unit_amount
+      rate
+      amount
+      customer_account_id
+      bill_id
+    }
+  }
+}

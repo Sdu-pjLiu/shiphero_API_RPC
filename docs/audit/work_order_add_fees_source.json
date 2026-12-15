@@ -1,0 +1,224 @@
+{
+  "name": "work_order_add_fees",
+  "definitions": [
+    {
+      "name": "work_order_add_fees",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "AddWorkOrderFeeInput!"
+        }
+      ],
+      "return_type": "WorkOrderMutationOutput",
+      "description": "Adds ad hoc fees to a work order."
+    },
+    {
+      "name": "WorkOrderMutationOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "work_order",
+          "type": "WorkOrderIdentifiableType",
+          "description": "Work order returned by this operation. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        }
+      ]
+    },
+    {
+      "name": "WorkOrderIdentifiableType",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "account_id",
+          "type": "ID",
+          "description": "Public API account ID that identifies the related record. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "ID",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "name",
+          "type": "String",
+          "description": "Human-readable name for this work order identifiable. Example: \"Build Blue Tee Bundle\""
+        },
+        {
+          "name": "configuration",
+          "type": "String",
+          "description": "Configuration for this work order identifiable. Example: \"default\""
+        },
+        {
+          "name": "type",
+          "type": "WorkOrderType",
+          "description": "Type for this work order identifiable. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        },
+        {
+          "name": "scheduled_date",
+          "type": "DateTime",
+          "description": "Scheduled date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "requested_date",
+          "type": "DateTime",
+          "description": "Requested date in ISO-8601 date or datetime format, returned in UTC when time is included. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "started_at",
+          "type": "DateTime",
+          "description": "Started at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "ended_at",
+          "type": "DateTime",
+          "description": "Ended at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "ready_to_pick_at",
+          "type": "DateTime",
+          "description": "Ready to pick at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "assembly_in_progress_at",
+          "type": "DateTime",
+          "description": "Assembly in progress at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "completed_at",
+          "type": "DateTime",
+          "description": "Completed at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "created_at",
+          "type": "DateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "DateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "status",
+          "type": "WorkOrderStatus",
+          "description": "Current status; use the API status values returned by this field when filtering or updating. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        },
+        {
+          "name": "has_special_project",
+          "type": "Boolean",
+          "description": "True when this work order identifiable has special project; false otherwise. Example: true"
+        },
+        {
+          "name": "priority",
+          "type": "WorkOrderPriority",
+          "description": "Priority for this work order identifiable. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        },
+        {
+          "name": "notes",
+          "type": "[WorkOrderNotesType]",
+          "description": "Human-readable notes for this work order identifiable. Example: [\"V29ya09yZGVyTm90ZXNUeXBlOjEyMzQ=\", \"V29ya09yZGVyTm90ZXNUeXBlOjU2Nzg=\"]"
+        },
+        {
+          "name": "assembly_sku",
+          "type": "WorkOrderAssemblySkuType",
+          "description": "Assembly sku. SKU matching is case-insensitive and ignores surrounding whitespace. Example: {id: \"T3JkZXI6MTIzNA==\", order_number: \"SO-100045\"}"
+        },
+        {
+          "name": "fees",
+          "type": "[WorkOrderFeeType]",
+          "description": "List of fees for this work order identifiable. Example: [\"V29ya09yZGVyRmVlVHlwZToxMjM0\", \"V29ya09yZGVyRmVlVHlwZTo1Njc4\"]"
+        }
+      ]
+    },
+    {
+      "name": "AddWorkOrderFeeInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Use this when you are a 3PL acting on behalf of one of your customers. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "work_order_id",
+          "type": "String!",
+          "description": "Public API work order ID that identifies the related record. Example: \"V29ya09yZGVyOjEyMzQ=\""
+        },
+        {
+          "name": "fees",
+          "type": "[AddFeeInputType]!",
+          "description": "List of fees for this work order fee. Example: [{labor_unit: \"HOURS\", unit_rate: 19.99, quantity: 2}]"
+        }
+      ]
+    },
+    {
+      "name": "LaborUnit",
+      "kind": "enum",
+      "values": [
+        {
+          "name": "HOURS"
+        },
+        {
+          "name": "UNITS"
+        },
+        {
+          "name": "ORDERS"
+        },
+        {
+          "name": "TRACKED_HOURS"
+        },
+        {
+          "name": "TRACKED_MINUTES"
+        }
+      ],
+      "description": "An enumeration."
+    },
+    {
+      "name": "AddFeeInputType",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "labor_unit",
+          "type": "LaborUnit!",
+          "description": "Labor unit for this fee input. Example: \"HOURS\""
+        },
+        {
+          "name": "unit_rate",
+          "type": "Decimal!",
+          "description": "Monetary amount as a decimal value in the record currency; not cents. Example: 19.99"
+        },
+        {
+          "name": "quantity",
+          "type": "Decimal!",
+          "description": "Monetary amount as a decimal value in the record currency; not cents. Example: 2"
+        },
+        {
+          "name": "description",
+          "type": "String",
+          "description": "Human-readable description for this fee input. Example: \"Customer requested expedited handling.\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

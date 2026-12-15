@@ -1,0 +1,11 @@
+mutation shipping_container_remove_shipping_label(
+  $data: RemoveShippingLabelFromShippingContainerInput!
+) {
+  shipping_container_remove_shipping_label(
+    data: $data
+  ) {
+    request_id
+    complexity
+    ok
+  }
+}

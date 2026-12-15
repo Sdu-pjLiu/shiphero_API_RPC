@@ -1,0 +1,6 @@
+mutation webhook_delete($data: DeleteWebhookInput!) {
+  webhook_delete(data: $data) {
+    request_id
+    complexity
+  }
+}

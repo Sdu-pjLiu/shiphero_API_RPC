@@ -1,0 +1,864 @@
+query shipping_containers(
+  $warehouse_id: String,
+  $carrier: String,
+  $shipping_method: String,
+  $created_from: ISODateTime,
+  $created_to: ISODateTime,
+  $updated_from: ISODateTime,
+  $updated_to: ISODateTime,
+  $shipped_date_from: ISODateTime,
+  $shipped_date_to: ISODateTime,
+  $analyze: Boolean
+) {
+  shipping_containers(
+    warehouse_id: $warehouse_id,
+    carrier: $carrier,
+    shipping_method: $shipping_method,
+    created_from: $created_from,
+    created_to: $created_to,
+    updated_from: $updated_from,
+    updated_to: $updated_to,
+    shipped_date_from: $shipped_date_from,
+    shipped_date_to: $shipped_date_to,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      pageInfo {
+        
+      
+        hasNextPage
+        hasPreviousPage
+        startCursor
+        endCursor
+      }
+      edges {
+        
+      
+        node {
+          
+        
+          id
+          legacy_id
+          account_id
+          warehouse_id
+          container_id
+          carrier
+          shipping_methods
+          shipping_labels {
+            
+          
+            pageInfo {
+              
+            
+              hasNextPage
+              hasPreviousPage
+              startCursor
+              endCursor
+            }
+            edges {
+              
+            
+              node {
+                
+              
+                id
+                legacy_id
+                account_id
+                shipment_id
+                order_id
+                box_id
+                box_name
+                status
+                tracking_number
+                alternate_tracking_id
+                order_number
+                order_account_id
+                carrier
+                shipping_name
+                shipping_method
+                cost
+                box_code
+                device_id
+                delivered
+                picked_up
+                refunded
+                needs_refund
+                profile
+                partner_fulfillment_id
+                full_size_to_print
+                packing_slip
+                warehouse
+                warehouse_id
+                insurance_amount
+                carrier_account_id
+                source
+                created_date
+                tracking_url
+                dimensions {
+                  
+                
+                  weight
+                  height
+                  width
+                  length
+                }
+                label {
+                  
+                
+                  pdf_location
+                  paper_pdf_location
+                  thermal_pdf_location
+                  image_location
+                }
+                address {
+                  
+                
+                  name
+                  address1
+                  address2
+                  city
+                  state
+                  country
+                  zip
+                  phone
+                }
+                order {
+                  
+                
+                  id
+                  legacy_id
+                  order_number
+                  partner_order_id
+                  shop_name
+                  fulfillment_status
+                  order_date
+                  total_tax
+                  subtotal
+                  total_discounts
+                  total_price
+                  box_name
+                  ready_to_ship
+                  auto_print_return_label
+                  custom_invoice_url
+                  account_id
+                  updated_at
+                  created_at
+                  email
+                  profile
+                  gift_note
+                  packing_note
+                  required_ship_date
+                  shipping_lines {
+                    
+                  
+                    title
+                    carrier
+                    method
+                    price
+                  }
+                  shipping_address {
+                    
+                  
+                    first_name
+                    last_name
+                    company
+                    address1
+                    address2
+                    city
+                    state
+                    state_code
+                    zip
+                    country
+                    country_code
+                    email
+                    phone
+                  }
+                  billing_address {
+                    
+                  
+                    first_name
+                    last_name
+                    company
+                    address1
+                    address2
+                    city
+                    state
+                    state_code
+                    zip
+                    country
+                    country_code
+                    email
+                    phone
+                  }
+                  tags
+                  line_items {
+                    
+                  
+                    pageInfo {
+                      ...ContainersBoundaryPageInfoFields
+                    }
+                    edges {
+                      ...ContainersBoundaryLineItemQuerySpecEdgeFields
+                    }
+                    total_count
+                  }
+                  authorizations {
+                    
+                  
+                    transaction_id
+                    authorized_amount
+                    postauthed_amount
+                    refunded_amount
+                    card_type
+                    date
+                  }
+                  holds {
+                    
+                  
+                    fraud_hold
+                    address_hold
+                    shipping_method_hold
+                    operator_hold
+                    payment_hold
+                    client_hold
+                  }
+                  shipments {
+                    
+                  
+                    id
+                    legacy_id
+                    order_id
+                    user_id
+                    warehouse_id
+                    pending_shipment_id
+                    address {
+                      ...ContainersBoundaryAddressFields
+                    }
+                    profile
+                    picked_up
+                    needs_refund
+                    refunded
+                    delivered
+                    shipped_off_shiphero
+                    dropshipment
+                    completed
+                    created_date
+                    line_items {
+                      ...ContainersBoundaryShipmentLineItemConnectionFields
+                    }
+                    shipping_labels {
+                      ...ContainersBoundaryShippingLabelFields
+                    }
+                    warehouse {
+                      ...ContainersBoundaryWarehouseFields
+                    }
+                    order {
+                      ...ContainersBoundaryOrderFields
+                    }
+                    total_packages
+                    ready_to_ship
+                    station_name
+                    customer_name
+                    has_pack_vision_video
+                  }
+                  returns {
+                    
+                  
+                    id
+                    legacy_id
+                    account_id
+                    order_id
+                    partner_id
+                    reason
+                    status
+                    label_type
+                    label_cost
+                    labels {
+                      ...ContainersBoundaryRMALabelTypeFields
+                    }
+                    cost_to_customer
+                    shipping_carrier
+                    shipping_method
+                    dimensions {
+                      ...ContainersBoundaryDimensionsFields
+                    }
+                    address {
+                      ...ContainersBoundaryAddressFields
+                    }
+                    line_items {
+                      ...ContainersBoundaryReturnLineItemFields
+                    }
+                    total_items_expected
+                    total_items_received
+                    total_items_restocked
+                    created_at
+                    display_issue_refund
+                    order {
+                      ...ContainersBoundaryOrderFields
+                    }
+                    exchanges {
+                      ...ContainersBoundaryReturnExchangeFields
+                    }
+                    return_history {
+                      ...ContainersBoundaryReturnHistoryFields
+                    }
+                    attachments {
+                      ...ContainersBoundaryReturnAttachmentFields
+                    }
+                  }
+                  rma_labels {
+                    
+                  
+                    id
+                    legacy_id
+                    account_id
+                    order_id
+                    rma_id
+                    shipment_id
+                    shipping_name
+                    tracking_number
+                    status
+                    carrier
+                    shipping_method
+                    cost
+                    box_code
+                    dimensions {
+                      ...ContainersBoundaryDimensionsFields
+                    }
+                    address {
+                      ...ContainersBoundaryAddressFields
+                    }
+                    paper_pdf_location
+                    thermal_pdf_location
+                    pdf_location
+                    image_location
+                    delivered
+                    picked_up
+                    refunded
+                    needs_refund
+                    profile
+                    full_size_to_print
+                    partner_fulfillment_id
+                    created_at
+                    updated_at
+                  }
+                  flagged
+                  saturday_delivery
+                  ignore_address_validation_errors
+                  skip_address_validation
+                  priority_flag
+                  allocation_priority
+                  allocations {
+                    
+                  
+                    order_id
+                    warehouse_id
+                    allocated_at
+                    allocation_reference
+                    ready_to_ship
+                    line_items {
+                      ...ContainersBoundaryOrderLineItemAllocationFields
+                    }
+                    is_locked
+                  }
+                  source
+                  third_party_shipper {
+                    
+                  
+                    account_number
+                    zip
+                    country
+                  }
+                  gift_invoice
+                  allow_partial
+                  require_signature
+                  adult_signature_required
+                  alcohol
+                  expected_weight_in_oz
+                  insurance
+                  insurance_amount
+                  currency
+                  has_dry_ice
+                  allow_split
+                  hold_until_date
+                  incoterms
+                  tax_id
+                  tax_type
+                  dry_ice_weight_in_lbs
+                  ftr_exemption
+                  ftr_exemption_value
+                  address_is_business
+                  tote_qa
+                  do_not_print_invoice
+                  ignore_payment_capture_errors
+                  service_point_id
+                  partner_source_name
+                  order_history {
+                    
+                  
+                    id
+                    legacy_id
+                    order_id
+                    user_id
+                    account_id
+                    username
+                    order_number
+                    information
+                    created_at
+                    order {
+                      ...ContainersBoundaryOrderFields
+                    }
+                  }
+                  merged_orders {
+                    
+                  
+                    order_id
+                    is_master
+                  }
+                  attachments {
+                    
+                  
+                    pageInfo {
+                      ...ContainersBoundaryPageInfoFields
+                    }
+                    edges {
+                      ...ContainersBoundaryOrderAttachmentQuerySpecEdgeFields
+                    }
+                    total_count
+                  }
+                  wholesale_order {
+                    
+                  
+                    id
+                    legacy_id
+                    version
+                    fulfillment_flow
+                    shipping_option
+                    staging_location_id
+                    picking_flow
+                    outbound_progress
+                    pickup_date
+                    status
+                    status_message
+                    updated_at
+                    preparation_date
+                    is_packed_externally
+                    packing_layout
+                    order_type
+                    gs1_labels_required
+                    trading_partner_id
+                    trading_partner_name
+                    store_location_number
+                    store_address1
+                    store_city
+                    store_country
+                    store_state
+                    store_zip
+                    distribution_center
+                    distribution_center_number
+                    purchase_order_type
+                    vendor
+                    vendor_id
+                    requested_delivery_date
+                    ship_not_before_date
+                    ship_no_later_than_date
+                    depositor_order_number
+                    department
+                    department_number
+                    customer_po_number
+                    division
+                    service_level
+                    internal_supplier_number
+                    terms_of_sale
+                    retailer_notes
+                    quote_number
+                    sales_requirement_code
+                    reference_fields
+                    order_id
+                    order {
+                      ...ContainersBoundaryOrderFields
+                    }
+                    wholesale_shipping_details {
+                      ...ContainersBoundaryWholesaleShippingDetailsFields
+                    }
+                    wholesale_line_items {
+                      ...ContainersBoundaryWholesaleLineItemsQuerySpecConnectionFields
+                    }
+                  }
+                }
+                shipment_line_items {
+                  
+                
+                  pageInfo {
+                    
+                  
+                    hasNextPage
+                    hasPreviousPage
+                    startCursor
+                    endCursor
+                  }
+                  edges {
+                    
+                  
+                    node {
+                      ...ContainersBoundaryShipmentLineItemFields
+                    }
+                    cursor
+                  }
+                }
+                package_number
+                parcelview_url
+                packing_photo_url
+                packer_name
+                packing_method
+                tracking_status
+                in_shipping_container
+                shipping_container_id
+                last_mile_labels {
+                  
+                
+                  id
+                  legacy_id
+                  shipping_carrier
+                  shipping_method
+                  tracking_number
+                  tracking_url
+                }
+                serial_numbers {
+                  
+                
+                  id
+                  legacy_id
+                  sku
+                  line_item_id
+                  serial_number
+                  scanned
+                  created_at
+                  updated_at
+                }
+              }
+              cursor
+            }
+          }
+          shipping_container_labels {
+            
+          
+            pageInfo {
+              
+            
+              hasNextPage
+              hasPreviousPage
+              startCursor
+              endCursor
+            }
+            edges {
+              
+            
+              node {
+                
+              
+                id
+                legacy_id
+                user_id
+                created_at
+                shipping_label {
+                  
+                
+                  id
+                  legacy_id
+                  account_id
+                  shipment_id
+                  order_id
+                  box_id
+                  box_name
+                  status
+                  tracking_number
+                  alternate_tracking_id
+                  order_number
+                  order_account_id
+                  carrier
+                  shipping_name
+                  shipping_method
+                  cost
+                  box_code
+                  device_id
+                  delivered
+                  picked_up
+                  refunded
+                  needs_refund
+                  profile
+                  partner_fulfillment_id
+                  full_size_to_print
+                  packing_slip
+                  warehouse
+                  warehouse_id
+                  insurance_amount
+                  carrier_account_id
+                  source
+                  created_date
+                  tracking_url
+                  dimensions {
+                    
+                  
+                    weight
+                    height
+                    width
+                    length
+                  }
+                  label {
+                    
+                  
+                    pdf_location
+                    paper_pdf_location
+                    thermal_pdf_location
+                    image_location
+                  }
+                  address {
+                    
+                  
+                    name
+                    address1
+                    address2
+                    city
+                    state
+                    country
+                    zip
+                    phone
+                  }
+                  order {
+                    
+                  
+                    id
+                    legacy_id
+                    order_number
+                    partner_order_id
+                    shop_name
+                    fulfillment_status
+                    order_date
+                    total_tax
+                    subtotal
+                    total_discounts
+                    total_price
+                    box_name
+                    ready_to_ship
+                    auto_print_return_label
+                    custom_invoice_url
+                    account_id
+                    updated_at
+                    created_at
+                    email
+                    profile
+                    gift_note
+                    packing_note
+                    required_ship_date
+                    shipping_lines {
+                      ...ContainersBoundaryShippingLinesFields
+                    }
+                    shipping_address {
+                      ...ContainersBoundaryOrderAddressFields
+                    }
+                    billing_address {
+                      ...ContainersBoundaryOrderAddressFields
+                    }
+                    tags
+                    line_items {
+                      ...ContainersBoundaryLineItemQuerySpecConnectionFields
+                    }
+                    authorizations {
+                      ...ContainersBoundaryAuthorizationFields
+                    }
+                    holds {
+                      ...ContainersBoundaryOrderHoldsFields
+                    }
+                    shipments {
+                      ...ContainersBoundaryShipmentFields
+                    }
+                    returns {
+                      ...ContainersBoundaryReturnFields
+                    }
+                    rma_labels {
+                      ...ContainersBoundaryRMALabelFields
+                    }
+                    flagged
+                    saturday_delivery
+                    ignore_address_validation_errors
+                    skip_address_validation
+                    priority_flag
+                    allocation_priority
+                    allocations {
+                      ...ContainersBoundaryOrderWarehouseAllocationFields
+                    }
+                    source
+                    third_party_shipper {
+                      ...ContainersBoundaryOrderThirdPartyShipperFields
+                    }
+                    gift_invoice
+                    allow_partial
+                    require_signature
+                    adult_signature_required
+                    alcohol
+                    expected_weight_in_oz
+                    insurance
+                    insurance_amount
+                    currency
+                    has_dry_ice
+                    allow_split
+                    hold_until_date
+                    incoterms
+                    tax_id
+                    tax_type
+                    dry_ice_weight_in_lbs
+                    ftr_exemption
+                    ftr_exemption_value
+                    address_is_business
+                    tote_qa
+                    do_not_print_invoice
+                    ignore_payment_capture_errors
+                    service_point_id
+                    partner_source_name
+                    order_history {
+                      ...ContainersBoundaryOrderHistoryFields
+                    }
+                    merged_orders {
+                      ...ContainersBoundaryMergedOrderFields
+                    }
+                    attachments {
+                      ...ContainersBoundaryOrderAttachmentQuerySpecConnectionFields
+                    }
+                    wholesale_order {
+                      ...ContainersBoundaryWholesaleOrderFields
+                    }
+                  }
+                  shipment_line_items {
+                    
+                  
+                    pageInfo {
+                      ...ContainersBoundaryPageInfoFields
+                    }
+                    edges {
+                      ...ContainersBoundaryShipmentLineItemEdgeFields
+                    }
+                  }
+                  package_number
+                  parcelview_url
+                  packing_photo_url
+                  packer_name
+                  packing_method
+                  tracking_status
+                  in_shipping_container
+                  shipping_container_id
+                  last_mile_labels {
+                    
+                  
+                    id
+                    legacy_id
+                    shipping_carrier
+                    shipping_method
+                    tracking_number
+                    tracking_url
+                  }
+                  serial_numbers {
+                    
+                  
+                    id
+                    legacy_id
+                    sku
+                    line_item_id
+                    serial_number
+                    scanned
+                    created_at
+                    updated_at
+                  }
+                }
+              }
+              cursor
+            }
+          }
+          note
+          needs_manifest
+          created_at
+          updated_at
+          shipped_at
+        }
+        cursor
+      }
+      total_count
+    }
+  }
+}
+
+fragment ContainersBoundaryAddressFields on Address { name address1 address2 city state country zip phone }
+
+fragment ContainersBoundaryDimensionsFields on Dimensions { weight height width length }
+
+fragment ContainersBoundaryPageInfoFields on PageInfo { hasNextPage hasPreviousPage startCursor endCursor }
+
+fragment ContainersBoundaryWarehouseFields on Warehouse { id legacy_id account_id identifier active }
+
+fragment ContainersBoundaryOrderFields on Order { id legacy_id order_number }
+
+fragment ContainersBoundaryLineItemFields on LineItem { id legacy_id sku quantity }
+
+fragment ContainersBoundaryOrderAttachmentFields on OrderAttachment { id legacy_id order_id account_id description url filename file_type file_size created_at }
+
+fragment ContainersBoundaryReturnFields on Return { id legacy_id account_id order_id status }
+
+fragment ContainersBoundaryShipmentLineItemEdgeFields on ShipmentLineItemEdge { node { id legacy_id line_item_id shipment_id quantity } cursor }
+
+fragment ContainersBoundaryShipmentLineItemConnectionFields on ShipmentLineItemConnection { pageInfo { ...ContainersBoundaryPageInfoFields } edges { node { id legacy_id line_item_id shipment_id quantity } cursor } }
+
+fragment ContainersBoundaryShipmentFields on Shipment { id legacy_id order_id warehouse_id profile created_date completed }
+
+fragment ContainersBoundaryShipmentLineItemFields on ShipmentLineItem { id legacy_id line_item_id shipment_id shipping_label_id quantity }
+
+fragment ContainersBoundaryWholesaleLineItemFields on WholesaleLineItem { id legacy_id unit_of_measure }
+
+fragment ContainersBoundaryShippingLabelFields on ShippingLabel { id legacy_id account_id shipment_id order_id carrier shipping_method tracking_number tracking_url status warehouse_id created_date }
+
+fragment ContainersBoundaryAuthorizationFields on Authorization { transaction_id authorized_amount postauthed_amount refunded_amount card_type date }
+
+fragment ContainersBoundaryLineItemQuerySpecConnectionFields on LineItemQuerySpecConnection { pageInfo { ...ContainersBoundaryPageInfoFields } edges { node { ...ContainersBoundaryLineItemFields } cursor } total_count }
+
+fragment ContainersBoundaryLineItemQuerySpecEdgeFields on LineItemQuerySpecEdge { node { ...ContainersBoundaryLineItemFields } cursor }
+
+fragment ContainersBoundaryMergedOrderFields on MergedOrder { order_id is_master }
+
+fragment ContainersBoundaryOrderAddressFields on OrderAddress { first_name last_name company address1 address2 city state state_code zip country country_code email phone }
+
+fragment ContainersBoundaryOrderAttachmentQuerySpecConnectionFields on OrderAttachmentQuerySpecConnection { pageInfo { ...ContainersBoundaryPageInfoFields } edges { node { ...ContainersBoundaryOrderAttachmentFields } cursor } total_count }
+
+fragment ContainersBoundaryOrderAttachmentQuerySpecEdgeFields on OrderAttachmentQuerySpecEdge { node { ...ContainersBoundaryOrderAttachmentFields } cursor }
+
+fragment ContainersBoundaryOrderHistoryFields on OrderHistory { id legacy_id order_id user_id account_id username order_number information created_at }
+
+fragment ContainersBoundaryOrderHoldsFields on OrderHolds { fraud_hold address_hold shipping_method_hold operator_hold payment_hold client_hold }
+
+fragment ContainersBoundaryOrderLineItemAllocationFields on OrderLineItemAllocation { order_id warehouse_id allocated_at line_item_id sku quantity_allocated is_kit_component allocation_reference }
+
+fragment ContainersBoundaryOrderThirdPartyShipperFields on OrderThirdPartyShipper { account_number zip country }
+
+fragment ContainersBoundaryOrderWarehouseAllocationFields on OrderWarehouseAllocation { order_id warehouse_id allocated_at allocation_reference ready_to_ship is_locked line_items { ...ContainersBoundaryOrderLineItemAllocationFields } }
+
+fragment ContainersBoundaryRMALabelFields on RMALabel { id legacy_id account_id order_id rma_id shipment_id shipping_name tracking_number status carrier shipping_method cost created_at updated_at }
+
+fragment ContainersBoundaryRMALabelTypeFields on RMALabelType { id legacy_id tracking_number status created_date carrier shipping_method cost pdf_location }
+
+fragment ContainersBoundaryReturnAttachmentFields on ReturnAttachment { id legacy_id account_id user_id return_id return_item_id url filename file_type description created_at }
+
+fragment ContainersBoundaryReturnExchangeFields on ReturnExchange { id legacy_id exchange_order_id return_id account_id }
+
+fragment ContainersBoundaryReturnHistoryFields on ReturnHistory { id legacy_id return_id account_id user_id created_at body }
+
+fragment ContainersBoundaryReturnLineItemFields on ReturnLineItem { id legacy_id account_id line_item_id warehouse_id product_id return_id quantity quantity_received restock condition is_component type reason created_at updated_at }
+
+fragment ContainersBoundaryShippingLinesFields on ShippingLines { title carrier method price }
+
+fragment ContainersBoundaryWholesaleLineItemsQuerySpecConnectionFields on WholesaleLineItemsQuerySpecConnection { pageInfo { ...ContainersBoundaryPageInfoFields } edges { node { ...ContainersBoundaryWholesaleLineItemFields } cursor } total_count }
+
+fragment ContainersBoundaryWholesaleOrderFields on WholesaleOrder { id legacy_id order_id version status picking_flow fulfillment_flow shipping_option staging_location_id outbound_progress updated_at }
+
+fragment ContainersBoundaryWholesaleShippingDetailsFields on WholesaleShippingDetails { id legacy_id account_number scac carrier shipping_method bill_of_lading cost trailer_number pro_number gs1_company_prefix courier }

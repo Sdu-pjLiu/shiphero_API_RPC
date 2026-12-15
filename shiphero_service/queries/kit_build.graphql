@@ -1,0 +1,559 @@
+mutation kit_build($data: BuildKitInput!) {
+  kit_build(data: $data) { request_id complexity product { ...ProductFields } }
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment DimensionsFields on Dimensions {
+  weight
+  height
+  width
+  length
+}
+
+fragment DangerousGoodsCodeFields on DangerousGoodsCode {
+  id
+  legacy_id
+  name
+}
+
+fragment AddressFields on Address {
+  name
+  address1
+  address2
+  city
+  state
+  country
+  zip
+  phone
+}
+
+fragment ProductRefFields on Product {
+  id
+  legacy_id
+  account_id
+  name
+  sku
+  price
+  value
+  value_currency
+  barcode
+  country_of_manufacture
+  tariff_code
+  kit
+  kit_build
+  no_air
+  final_sale
+  product_profile_id
+  customs_value
+  customs_description
+  not_owned
+  dropship
+  needs_serial_number
+  thumbnail
+  large_thumbnail
+  created_at
+  updated_at
+  product_note
+  virtual
+  ignore_on_invoice
+  ignore_on_customs
+  active
+  needs_lot_tracking
+  is_assembly
+  packer_note
+  size
+  style
+  merchant_product_id
+  non_standard_manufacturer_product_id
+  standard_manufacturer_product_id
+  vendor_part_number
+  consumer_package_code
+  buyer_part_number
+  buyer_style_number
+  auto_pack
+  must_ship_alone
+  tags
+}
+
+fragment ProductEdgeFields on ProductEdge {
+  node { ...ProductRefFields }
+  cursor
+}
+
+fragment ProductConnectionFields on ProductConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...ProductEdgeFields }
+}
+
+fragment WarehouseFields on Warehouse {
+  id
+  legacy_id
+  account_id
+  identifier
+  dynamic_slotting
+  invoice_email
+  invoice_note
+  invoice_logo_url
+  phone_number
+  profile
+  language
+  manual_order_prefix
+  show_phone_on_invoice
+  only_pick_orders_with_required_ship_date_today_or_earlier
+  exclude_stock_from_available_to_sell
+  address { ...AddressFields }
+  return_address { ...AddressFields }
+  invoice_address { ...AddressFields }
+  label_address { ...AddressFields }
+  company_name
+  company_alias
+  active
+  products(first: 2) { ...ProductConnectionFields }
+}
+
+fragment WarehouseProductInboundFields on WarehouseProductInbound {
+  id
+  legacy_id
+  sku
+  warehouse_id
+  po_id
+  purchase_order_line_item_id
+  po_date
+  quantity
+  quantity_received
+  quantity_rejected
+  sell_ahead
+  status
+}
+
+fragment WarehouseProductInboundEdgeFields on WarehouseProductInboundEdge {
+  node { ...WarehouseProductInboundFields }
+  cursor
+}
+
+fragment WarehouseProductInboundConnectionFields on WarehouseProductInboundConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...WarehouseProductInboundEdgeFields }
+}
+
+fragment LocationTypeFields on LocationType {
+  id
+  legacy_id
+  account_id
+  name
+  daily_storage_cost
+  category
+  is_lpn_allowed
+}
+
+fragment LocationRefFields on Location {
+  id
+  legacy_id
+  account_id
+  warehouse_id
+  name
+  zone
+  pickable
+  sellable
+  is_hospital
+  staging
+  is_cart
+  pick_priority
+  length
+  width
+  height
+  max_weight
+  temperature
+  last_counted
+  created_at
+}
+
+fragment LocationEdgeFields on LocationEdge {
+  node { ...LocationRefFields }
+  cursor
+}
+
+fragment LocationConnectionFields on LocationConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...LocationEdgeFields }
+}
+
+fragment PurchaseOrderFields on PurchaseOrder {
+  id
+  legacy_id
+  po_number
+  account_id
+  warehouse_id
+  vendor_id
+  created_at
+  po_date
+  date_closed
+  arrived_at
+  packing_note
+  fulfillment_status
+  po_note
+  description
+  partner_order_number
+  subtotal
+  discount
+  total_price
+  tax
+  shipping_method
+  shipping_carrier
+  shipping_name
+  shipping_price
+  tracking_number
+  pdf
+  images
+  payment_method
+  payment_due_by
+  payment_note
+  locking
+  locked_by_user_id
+  origin_of_shipment
+  ship_date
+}
+
+fragment PurchaseOrderEdgeFields on PurchaseOrderEdge {
+  node { ...PurchaseOrderFields }
+  cursor
+}
+
+fragment PurchaseOrderConnectionFields on PurchaseOrderConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...PurchaseOrderEdgeFields }
+}
+
+fragment LotFields on Lot {
+  id
+  legacy_id
+  account_id
+  po_id
+  name
+  sku
+  created_at
+  updated_at
+  expires_at
+  received_at
+  is_active
+  locations(first: 2) { ...LocationConnectionFields }
+  purchase_orders(first: 2) { ...PurchaseOrderConnectionFields }
+}
+
+fragment LotEdgeFields on LotEdge {
+  node { ...LotFields }
+  cursor
+}
+
+fragment LotConnectionFields on LotConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...LotEdgeFields }
+}
+
+fragment LocationFields on Location {
+  id
+  legacy_id
+  account_id
+  warehouse_id
+  type { ...LocationTypeFields }
+  name
+  zone
+  pickable
+  sellable
+  is_hospital
+  staging
+  is_cart
+  pick_priority
+  dimensions { ...DimensionsFields }
+  length
+  width
+  height
+  max_weight
+  temperature
+  products(first: 2) { ...ProductConnectionFields }
+  last_counted
+  created_at
+  expiration_lots(first: 2) { ...LotConnectionFields }
+}
+
+fragment OrderRefFields on Order {
+  id
+  legacy_id
+  order_number
+  partner_order_id
+  shop_name
+  fulfillment_status
+  order_date
+  total_tax
+  subtotal
+  total_discounts
+  total_price
+  box_name
+  ready_to_ship
+  auto_print_return_label
+  custom_invoice_url
+  account_id
+  updated_at
+  created_at
+  email
+  profile
+  gift_note
+  packing_note
+  required_ship_date
+  tags
+  flagged
+  saturday_delivery
+  ignore_address_validation_errors
+  skip_address_validation
+  priority_flag
+  allocation_priority
+  source
+  gift_invoice
+  allow_partial
+  require_signature
+  adult_signature_required
+  alcohol
+  expected_weight_in_oz
+  insurance
+  insurance_amount
+  currency
+  has_dry_ice
+  allow_split
+  hold_until_date
+  incoterms
+  tax_id
+  tax_type
+  dry_ice_weight_in_lbs
+  ftr_exemption
+  ftr_exemption_value
+  address_is_business
+  tote_qa
+  do_not_print_invoice
+  ignore_payment_capture_errors
+  service_point_id
+  partner_source_name
+}
+
+fragment LicensePlateNumberFields on LicensePlateNumber {
+  container_type
+  status
+  lpn_id
+  sku
+  units
+  order { ...OrderRefFields }
+}
+
+fragment LicensePlateNumberEdgeFields on LicensePlateNumberEdge {
+  node { ...LicensePlateNumberFields }
+  cursor
+}
+
+fragment LicensePlateNumberConnectionFields on LicensePlateNumberConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...LicensePlateNumberEdgeFields }
+}
+
+fragment WarehouseProductRefFields on WarehouseProduct {
+  id
+  legacy_id
+  account_id
+  sku
+  warehouse_id
+  warehouse_identifier
+  price
+  value
+  value_currency
+  on_hand
+  inventory_bin
+  inventory_overstock_bin
+  reserve_inventory
+  replenishment_level
+  replenishment_max_level
+  replenishment_increment
+  reorder_amount
+  reorder_level
+  backorder
+  allocated
+  available
+  non_sellable_quantity
+  in_tote
+  custom
+  customs_value
+  created_at
+  updated_at
+  sell_ahead
+  active
+}
+
+fragment ItemLocationFields on ItemLocation {
+  id
+  legacy_id
+  account_id
+  warehouse_id
+  location_id
+  sku
+  quantity
+  loose_quantity
+  allocated_quantity
+  created_at
+  updated_at
+  location { ...LocationFields }
+  location_type { ...LocationTypeFields }
+  expiration_lot { ...LotFields }
+  lpns(first: 2) { ...LicensePlateNumberConnectionFields }
+  product { ...ProductRefFields }
+  warehouse_product { ...WarehouseProductRefFields }
+}
+
+fragment ItemLocationEdgeFields on ItemLocationEdge {
+  node { ...ItemLocationFields }
+  cursor
+}
+
+fragment ItemLocationConnectionFields on ItemLocationConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...ItemLocationEdgeFields }
+}
+
+fragment WarehouseProductFields on WarehouseProduct {
+  id
+  legacy_id
+  account_id
+  sku
+  warehouse_id
+  warehouse_identifier
+  price
+  value
+  value_currency
+  on_hand
+  inventory_bin
+  inventory_overstock_bin
+  reserve_inventory
+  replenishment_level
+  replenishment_max_level
+  replenishment_increment
+  reorder_amount
+  reorder_level
+  backorder
+  allocated
+  available
+  non_sellable_quantity
+  in_tote
+  custom
+  customs_value
+  created_at
+  updated_at
+  sell_ahead
+  active
+  warehouse { ...WarehouseFields }
+  product { ...ProductRefFields }
+  inbounds(first: 2) { ...WarehouseProductInboundConnectionFields }
+  locations(first: 2) { ...ItemLocationConnectionFields }
+}
+
+fragment FbaInventoryFields on FbaInventory {
+  id
+  legacy_id
+  quantity
+  marketplace_id
+  merchant_id
+}
+
+fragment ProductImageFields on ProductImage {
+  src
+  position
+}
+
+fragment ProductVendorFields on ProductVendor {
+  vendor_id
+  vendor_sku
+  price
+}
+
+fragment KitComponentFields on KitComponent {
+  id
+  legacy_id
+  account_id
+  sku
+  quantity
+  product { ...ProductRefFields }
+}
+
+fragment AssemblyComponentFields on AssemblyComponent {
+  id
+  legacy_id
+  account_id
+  sku
+  quantity
+}
+
+fragment CaseFields on Case {
+  id
+  legacy_id
+  case_barcode
+  case_quantity
+}
+
+fragment ProductFields on Product {
+  id
+  legacy_id
+  account_id
+  name
+  sku
+  price
+  value
+  value_currency
+  barcode
+  country_of_manufacture
+  dimensions { ...DimensionsFields }
+  tariff_code
+  kit
+  kit_build
+  no_air
+  dangerous_goods_code { ...DangerousGoodsCodeFields }
+  final_sale
+  product_profile_id
+  customs_value
+  customs_description
+  not_owned
+  dropship
+  needs_serial_number
+  thumbnail
+  large_thumbnail
+  created_at
+  updated_at
+  product_note
+  virtual
+  ignore_on_invoice
+  ignore_on_customs
+  active
+  needs_lot_tracking
+  is_assembly
+  packer_note
+  size
+  style
+  merchant_product_id
+  non_standard_manufacturer_product_id
+  standard_manufacturer_product_id
+  vendor_part_number
+  consumer_package_code
+  buyer_part_number
+  buyer_style_number
+  auto_pack
+  must_ship_alone
+  warehouse_products { ...WarehouseProductFields }
+  fba_inventory { ...FbaInventoryFields }
+  images { ...ProductImageFields }
+  tags
+  vendors { ...ProductVendorFields }
+  components { ...ProductRefFields }
+  kit_components { ...KitComponentFields }
+  assembly_components { ...AssemblyComponentFields }
+  cases { ...CaseFields }
+}

@@ -1,0 +1,17 @@
+mutation shipping_container_print_barcode_labels(
+  $data: PrintShippingContainerBarcodeLabelsInput!
+) {
+  shipping_container_print_barcode_labels(
+    data: $data
+  ) {
+    request_id
+    complexity
+    barcode_label_urls {
+      
+    
+      shipping_container_id
+      url
+    }
+    barcode_labels_url
+  }
+}

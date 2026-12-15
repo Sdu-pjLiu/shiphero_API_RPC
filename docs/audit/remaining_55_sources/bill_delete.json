@@ -1,0 +1,49 @@
+{
+  "row": 86,
+  "kind": "mutation",
+  "name": "bill_delete",
+  "document": "bill_delete",
+  "url": "https://developer.shiphero.com/schema/mutations/bill-delete.html",
+  "example": "https://developer.shiphero.com/schema/mutations/bill-delete.html#mutation",
+  "official_query": "mutation bill_delete(\n  $data: DeleteBillInput!\n) {\n  bill_delete(\n    data: $data\n  ) {\n    request_id\n    complexity\n  }\n}",
+  "blocks": [
+    "data",
+    "mutation bill_delete(\n  $data: DeleteBillInput!\n) {\n  bill_delete(\n    data: $data\n  ) {\n    request_id\n    complexity\n  }\n}",
+    "{\n  \"data\": {\n    \"customer_account_id\": \"QWNjb3VudDoxMjM0\",\n    \"id\": \"QmlsbDoxMjM0\"\n  }\n}",
+    "{\n  \"data\": {\n    \"bill_delete\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "bill_delete",
+    "definitions": [
+      {
+        "name": "bill_delete",
+        "kind": "mutation",
+        "args": [
+          {
+            "name": "data",
+            "type": "DeleteBillInput!"
+          }
+        ],
+        "return_type": "MutationOutput",
+        "description": "Deletes a bill."
+      },
+      {
+        "name": "MutationOutput",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

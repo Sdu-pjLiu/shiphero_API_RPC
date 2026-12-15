@@ -1,0 +1,7 @@
+mutation wholesale_order_print_packing_list($data: WholesaleOrderPrintPackingListInput!) {
+  wholesale_order_print_packing_list(data: $data) {
+    request_id
+    complexity
+    packing_list_url
+  }
+}

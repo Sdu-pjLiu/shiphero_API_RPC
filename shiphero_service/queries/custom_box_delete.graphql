@@ -1,0 +1,11 @@
+mutation custom_box_delete(
+  $data: DeleteCustomBoxInput!
+) {
+  custom_box_delete(
+    data: $data
+  ) {
+    request_id
+    complexity
+    ok
+  }
+}

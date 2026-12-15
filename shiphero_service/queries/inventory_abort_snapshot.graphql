@@ -1,0 +1,28 @@
+mutation inventory_abort_snapshot($data: InventoryAbortSnapshotInput!) {
+  inventory_abort_snapshot(data: $data) {
+    request_id
+    complexity
+    snapshot { ...InventorySnapshotFields }
+  }
+}
+
+fragment InventorySnapshotFields on InventorySnapshot {
+  snapshot_id
+  job_user_id
+  job_account_id
+  warehouse_id
+  customer_account_id
+  notification_email
+  email_error
+  post_url
+  post_error
+  post_url_pre_check
+  status
+  error
+  created_at
+  enqueued_at
+  updated_at
+  snapshot_url
+  snapshot_expiration
+  new_format
+}

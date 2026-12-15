@@ -1,0 +1,127 @@
+{
+  "name": "inventory_sync_status",
+  "definitions": [
+    {
+      "name": "inventory_sync_status",
+      "kind": "query",
+      "args": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Filter by ID; pass the public API ID unless the field name says legacy ID. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "analyze",
+          "type": "Boolean",
+          "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+        }
+      ],
+      "return_type": "InventorySyncBatchQueryResult",
+      "description": "Fetch inventory sync status matching the supplied arguments. Example: {id: \"SW52ZW50b3J5U3luY0JhdGNoUXVlcnlSZXN1bHQ6MTIzNA==\"}"
+    },
+    {
+      "name": "InventorySyncBatchQueryResult",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "data",
+          "type": "InventorySyncStatus",
+          "description": "Inventory sync batch returned by this query. Example: {id: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\"}"
+        }
+      ]
+    },
+    {
+      "name": "InventorySyncStatus",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this inventory sync status. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "url",
+          "type": "String",
+          "description": "URL for the URL resource. Example: \"https://example.com/resource\""
+        },
+        {
+          "name": "user_id",
+          "type": "String",
+          "description": "Public API user ID that identifies the related record. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "3PL child/customer account ID this record belongs to; omit on inputs to use the authenticated account. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "total_count",
+          "type": "Int",
+          "description": "Total count as a numeric value. Example: 100"
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "description": "Current status; use the API status values returned by this field when filtering or updating. Example: \"pending\""
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "description": "Error message returned when the operation cannot complete. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "success_count",
+          "type": "Int",
+          "description": "Success count as a numeric value. Example: 2"
+        },
+        {
+          "name": "error_count",
+          "type": "Int",
+          "description": "Error count as a numeric value. Example: 2"
+        },
+        {
+          "name": "finished_count",
+          "type": "Int",
+          "description": "Finished count as a numeric value. Example: 2"
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "name": "minimal",
+      "document": "query InventorySyncStatus { inventory_sync_status { request_id complexity data { id url user_id account_id warehouse_id } } }",
+      "variables": {}
+    }
+  ]
+}

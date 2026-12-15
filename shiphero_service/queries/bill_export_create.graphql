@@ -1,0 +1,20 @@
+mutation bill_export_create(
+  $data: CreateBillExportInput!
+) {
+  bill_export_create(
+    data: $data
+  ) {
+    request_id
+    complexity
+    bill_exports {
+      
+    
+      id
+      legacy_id
+      status
+      file_type
+      created_at
+      file_url
+    }
+  }
+}

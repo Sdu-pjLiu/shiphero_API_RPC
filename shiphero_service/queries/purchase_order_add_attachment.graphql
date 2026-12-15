@@ -1,0 +1,21 @@
+mutation purchase_order_add_attachment($data: AddPurchaseOrderAttachmentInput!) {
+  purchase_order_add_attachment(data: $data) {
+    request_id
+    complexity
+    attachment { ...PurchaseOrderAttachmentFields }
+  }
+}
+
+fragment PurchaseOrderAttachmentFields on PurchaseOrderAttachment {
+  id
+  legacy_id
+  url
+  user_id
+  account_id
+  po_li_sku
+  description
+  filename
+  file_type
+  file_size
+  created_at
+}

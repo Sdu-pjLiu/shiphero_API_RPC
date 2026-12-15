@@ -1,0 +1,96 @@
+{
+  "row": 16,
+  "kind": "query",
+  "name": "data_exports",
+  "document": "data_exports",
+  "url": "https://developer.shiphero.com/schema/queries/data-exports.html",
+  "example": "https://developer.shiphero.com/schema/queries/data-exports.html#query",
+  "official_query": "query data_exports(\n  $export_types: [DataExportType!]!,\n  $timestamp_from: ISODateTime,\n  $timestamp_to: ISODateTime,\n  $modules: [DataExportModuleName!],\n  $analyze: Boolean\n) {\n  data_exports(\n    export_types: $export_types,\n    timestamp_from: $timestamp_from,\n    timestamp_to: $timestamp_to,\n    modules: $modules,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...DataExportFragment+\n    \n      full {\n        ...DataExportRunFragment+\n      \n        run_id\n        modules {\n          ...DataExportModuleFragment+\n        \n          name\n          tables {\n            ...DataExportTableFragment+\n          \n            name\n            files {\n              ...DataExportTableFileFragment+\n            \n              signed_url\n              size\n              created_at\n            }\n          }\n        }\n      }\n      delta {\n        ...DataExportRunFragment+\n      \n        run_id\n        modules {\n          ...DataExportModuleFragment+\n        \n          name\n          tables {\n            ...DataExportTableFragment+\n          \n            name\n            files {\n              ...DataExportTableFileFragment+\n            \n              signed_url\n              size\n              created_at\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+  "blocks": [
+    "export_types",
+    "timestamp_from",
+    "timestamp_to",
+    "modules",
+    "analyze",
+    "Boolean",
+    "query data_exports(\n  $export_types: [DataExportType!]!,\n  $timestamp_from: ISODateTime,\n  $timestamp_to: ISODateTime,\n  $modules: [DataExportModuleName!],\n  $analyze: Boolean\n) {\n  data_exports(\n    export_types: $export_types,\n    timestamp_from: $timestamp_from,\n    timestamp_to: $timestamp_to,\n    modules: $modules,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...DataExportFragment+\n    \n      full {\n        ...DataExportRunFragment+\n      \n        run_id\n        modules {\n          ...DataExportModuleFragment+\n        \n          name\n          tables {\n            ...DataExportTableFragment+\n          \n            name\n            files {\n              ...DataExportTableFileFragment+\n            \n              signed_url\n              size\n              created_at\n            }\n          }\n        }\n      }\n      delta {\n        ...DataExportRunFragment+\n      \n        run_id\n        modules {\n          ...DataExportModuleFragment+\n        \n          name\n          tables {\n            ...DataExportTableFragment+\n          \n            name\n            files {\n              ...DataExportTableFileFragment+\n            \n              signed_url\n              size\n              created_at\n            }\n          }\n        }\n      }\n    }\n  }\n}",
+    "{\n  \"export_types\": [\"[FULL, DELTA]\"],\n  \"timestamp_from\": \"2026-08-10T08:00:00Z\",\n  \"timestamp_to\": \"2026-08-10T12:00:00Z\",\n  \"modules\": [\"[ORDERS]\"],\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"data_exports\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": DataExport\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "data_exports",
+    "definitions": [
+      {
+        "name": "data_exports",
+        "kind": "query",
+        "args": [
+          {
+            "name": "export_types",
+            "type": "[DataExportType!]!",
+            "description": "Export types to return. Full and Delta may be requested together. Example: [FULL, DELTA]"
+          },
+          {
+            "name": "timestamp_from",
+            "type": "ISODateTime",
+            "description": "Inclusive UTC start. Omit both timestamps for the latest exports. Example: \"2026-08-10T08:00:00Z\""
+          },
+          {
+            "name": "timestamp_to",
+            "type": "ISODateTime",
+            "description": "Exclusive UTC end. Requires timestamp_from and defaults to the current time. Example: \"2026-08-10T12:00:00Z\""
+          },
+          {
+            "name": "modules",
+            "type": "[DataExportModuleName!]",
+            "description": "Restrict the response to these export modules. Example: [ORDERS]"
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "DataExportsQueryResult",
+        "description": "Fetch data export files for the authenticated account."
+      },
+      {
+        "name": "DataExportsQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "DataExport",
+            "description": "Full and delta export runs for the requested UTC range."
+          }
+        ]
+      },
+      {
+        "name": "DataExport",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "full",
+            "type": "[DataExportRun]",
+            "description": "List of full exports."
+          },
+          {
+            "name": "delta",
+            "type": "[DataExportRun]",
+            "description": "List of delta exports."
+          }
+        ]
+      }
+    ],
+    "examples": []
+  }
+}

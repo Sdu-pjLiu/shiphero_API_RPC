@@ -1,0 +1,55 @@
+query billing_profiles(
+  $customer_account_id: String
+  $name: String
+  $include_archived: Boolean
+  $analyze: Boolean
+) {
+  billing_profiles(
+    customer_account_id: $customer_account_id
+    name: $name
+    include_archived: $include_archived
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data { ...BillingProfileConnectionFields }
+  }
+}
+
+fragment BillingProfileCustomerFields on BillingProfileCustomer {
+  account_id
+  name
+}
+
+fragment BillingProfileRateCountFields on BillingProfileRateCount {
+  category
+  total
+  active
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment BillingProfileFields on BillingProfile {
+  id
+  legacy_id
+  name
+  archived
+  last_changed_at
+  customers { ...BillingProfileCustomerFields }
+  rate_counts { ...BillingProfileRateCountFields }
+}
+
+fragment BillingProfileEdgeFields on BillingProfileEdge {
+  node { ...BillingProfileFields }
+  cursor
+}
+
+fragment BillingProfileConnectionFields on BillingProfileConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...BillingProfileEdgeFields }
+}

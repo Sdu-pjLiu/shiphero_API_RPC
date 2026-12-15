@@ -1,0 +1,66 @@
+query data_exports(
+  $export_types: [DataExportType!]!,
+  $timestamp_from: ISODateTime,
+  $timestamp_to: ISODateTime,
+  $modules: [DataExportModuleName!],
+  $analyze: Boolean
+) {
+  data_exports(
+    export_types: $export_types,
+    timestamp_from: $timestamp_from,
+    timestamp_to: $timestamp_to,
+    modules: $modules,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      full {
+        
+      
+        run_id
+        modules {
+          
+        
+          name
+          tables {
+            
+          
+            name
+            files {
+              
+            
+              signed_url
+              size
+              created_at
+            }
+          }
+        }
+      }
+      delta {
+        
+      
+        run_id
+        modules {
+          
+        
+          name
+          tables {
+            
+          
+            name
+            files {
+              
+            
+              signed_url
+              size
+              created_at
+            }
+          }
+        }
+      }
+    }
+  }
+}

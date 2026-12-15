@@ -1,0 +1,47 @@
+query webhooks_call_logs(
+  $webhook_id: String!
+  $date_from: ISODateTime
+  $date_to: ISODateTime
+  $first: Int
+  $after: String
+  $analyze: Boolean
+) {
+  webhooks_call_logs(
+    webhook_id: $webhook_id
+    date_from: $date_from
+    date_to: $date_to
+    first: $first
+    after: $after
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data { ...WebhookCallLogPageFields }
+  }
+}
+
+fragment WebhookCallLogFields on WebhookCallLog {
+  id
+  webhook_type
+  url
+  timestamp
+  status_code
+  response
+}
+
+fragment WebhookCallLogEdgeFields on WebhookCallLogEdge {
+  cursor
+  node { ...WebhookCallLogFields }
+}
+
+fragment WebhookCallLogPageInfoFields on WebhookCallLogPageInfo {
+  has_next_page
+  has_previous_page
+  start_cursor
+  end_cursor
+}
+
+fragment WebhookCallLogPageFields on WebhookCallLogPage {
+  edges { ...WebhookCallLogEdgeFields }
+  page_info { ...WebhookCallLogPageInfoFields }
+}

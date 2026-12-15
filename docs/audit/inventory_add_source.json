@@ -1,0 +1,315 @@
+{
+  "name": "inventory_add",
+  "definitions": [
+    {
+      "name": "inventory_add",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "UpdateInventoryInput!"
+        }
+      ],
+      "return_type": "UpdateInventoryOutput",
+      "description": "Adds on-hand quantity of a SKU to a warehouse location or license plate (LPN)."
+    },
+    {
+      "name": "UpdateInventoryOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "warehouse_product",
+          "type": "WarehouseProduct",
+          "description": "Warehouse product associated with this inventory. Example: {sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}"
+        }
+      ]
+    },
+    {
+      "name": "WarehouseProduct",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "sku",
+          "type": "String",
+          "description": "Stock Keeping Unit. Example: \"BLUE-TEE-M\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "warehouse_identifier",
+          "type": "String",
+          "description": "Warehouse display identifier, usually Primary or Secondary. Use warehouse_id for the public API warehouse ID. Example: \"Primary Warehouse\""
+        },
+        {
+          "name": "price",
+          "type": "String",
+          "description": "Customer-facing product price as a decimal monetary amount; distinct from value/customs_value used for declared value. Example: \"19.99\""
+        },
+        {
+          "name": "value",
+          "type": "String",
+          "description": "Declared or purchase value as a decimal monetary amount; distinct from customer-facing price. Example: \"19.99\""
+        },
+        {
+          "name": "value_currency",
+          "type": "String",
+          "description": "ISO 4217 currency code for the monetary values on this warehouse product. Example: \"19.99\""
+        },
+        {
+          "name": "on_hand",
+          "type": "Int",
+          "description": "The total count of a SKU physically in the warehouse. (Note, Available is the count indicated in your sales channels). Example: 2"
+        },
+        {
+          "name": "inventory_bin",
+          "type": "String",
+          "description": "The name of the bin where the product is stored. Example: \"A01-01-01\""
+        },
+        {
+          "name": "inventory_overstock_bin",
+          "type": "String",
+          "description": "The name of the bin where overstock is stored. Example: \"OVR-01\""
+        },
+        {
+          "name": "reserve_inventory",
+          "type": "Int",
+          "description": "Count of a SKU that is not to be sold in your sales channel. For example, if you’re running a flash sale and want to hold some stock for returns or exchanges, you would enter your full inventory of, say, 100 units as the On Hand and a Reserve of 5 units. We’ll then tell the platform that you have 95 available for sale (On Hand minus Reserve). The Available count will remain 100. Example: 2"
+        },
+        {
+          "name": "replenishment_level",
+          "type": "Int",
+          "description": "Used specifically for replenishment reports. SKUs will appear on the replenishment report if inventory allocated and not enough in pickable bins, or if the pickable bin inventory is less than the replenishment level. Example: 2"
+        },
+        {
+          "name": "replenishment_max_level",
+          "type": "Int",
+          "description": "The maximum inventory level in the pickable bin. Replenishment quantities are capped so that stock in the pickable bin does not exceed this value. Example: 2"
+        },
+        {
+          "name": "replenishment_increment",
+          "type": "Int",
+          "description": "The increment used when replenishing inventory. The replenishment quantity is rounded up to the nearest multiple of this value. Example: 2"
+        },
+        {
+          "name": "reorder_amount",
+          "type": "Int",
+          "description": "The number that should be reordered when a SKU reaches the Reorder Level. Example: 2"
+        },
+        {
+          "name": "reorder_level",
+          "type": "Int",
+          "description": "The Available value a SKU must reach to trigger a Reorder. (See Reorder Amount). Setting this to 0 will prevent a SKU from automatically being added to a PO. Example: 2"
+        },
+        {
+          "name": "backorder",
+          "type": "Int",
+          "description": "Count of how many units you owe to customers for open orders and don’t have stock for in the warehouse. Example: 2"
+        },
+        {
+          "name": "allocated",
+          "type": "Int",
+          "description": "Count of how many units you have in stock and owe to customers for open orders. Example: 2"
+        },
+        {
+          "name": "available",
+          "type": "Int",
+          "description": "The number of available stock for any given SKU that is pushed to any connected sales channel. This is On Hand minus any allocations to open orders. Example: 2"
+        },
+        {
+          "name": "non_sellable_quantity",
+          "type": "Int",
+          "description": "Count of non sellable units of a SKU in the warehouse. Example: 2"
+        },
+        {
+          "name": "in_tote",
+          "type": "Int",
+          "description": "Total number of units picked in totes. Example: 2"
+        },
+        {
+          "name": "custom",
+          "type": "Boolean",
+          "description": "Whether this warehouse product uses custom configuration. Example: true"
+        },
+        {
+          "name": "customs_value",
+          "type": "String",
+          "description": "Declared or purchase value as a decimal monetary amount; distinct from customer-facing price. Example: \"19.99\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "sell_ahead",
+          "type": "Int",
+          "description": "Quantity allowed to sell ahead of receipt for this warehouse product. Example: 2"
+        },
+        {
+          "name": "active",
+          "type": "Boolean",
+          "description": "Whether this warehouse product is active. Example: true"
+        },
+        {
+          "name": "warehouse",
+          "type": "Warehouse",
+          "description": "Warehouse display value or nested warehouse object for this record. Use warehouse_id when passing a warehouse reference. Example: {id: \"V2FyZWhvdXNlOjEyMzQ=\", identifier: \"Primary Warehouse\"}"
+        },
+        {
+          "name": "product",
+          "type": "Product",
+          "description": "Product associated with this warehouse product. Example: {sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}"
+        },
+        {
+          "name": "inbounds",
+          "type": "WarehouseProductInboundConnection",
+          "description": "Inbounds for this warehouse product. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]",
+          "args": [
+            {
+              "name": "status",
+              "type": "String",
+              "description": "Filter by status; use values returned by the corresponding status field. Example: \"pending\""
+            },
+            {
+              "name": "created_from",
+              "type": "ISODateTime",
+              "description": "Inclusive start of the created range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+            },
+            {
+              "name": "created_to",
+              "type": "ISODateTime",
+              "description": "Inclusive end of the created range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+            },
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        },
+        {
+          "name": "locations",
+          "type": "ItemLocationConnection",
+          "description": "List of locations associated with this warehouse product. Example: [{sku: \"BLUE-TEE-M\", name: \"Blue Tee\"}]",
+          "args": [
+            {
+              "name": "customer_account_id",
+              "type": "String",
+              "description": "Filter by 3PL child/customer account ID; omit to use the authenticated account. Example: \"QWNjb3VudDoxMjM0\""
+            },
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UpdateInventoryInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Use this when you are a 3PL acting on behalf of one of your customers. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "sku",
+          "type": "String!",
+          "description": "SKU. SKU matching is case-insensitive and ignores surrounding whitespace. Example: \"BLUE-TEE-M\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String!",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "quantity",
+          "type": "Int!",
+          "description": "Quantity as a whole-unit count. Example: 2"
+        },
+        {
+          "name": "reason",
+          "type": "String",
+          "description": "Human-readable reason for this inventory. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "location_id",
+          "type": "String",
+          "description": "Public API location ID that identifies the related record. Required when lpn_id is omitted. Example: \"TG9jYXRpb246MTIzNA==\""
+        },
+        {
+          "name": "lpn_id",
+          "type": "String",
+          "description": "Public API LPN ID that identifies the related record. Required when location_id is omitted. Example: \"TGljZW5zZVBsYXRlTnVtYmVyOjEyMzQ=\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

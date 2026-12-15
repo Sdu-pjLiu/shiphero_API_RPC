@@ -1,0 +1,32 @@
+query product_stores($sku: String!, $customer_account_id: String, $analyze: Boolean) {
+  product_stores(sku: $sku, customer_account_id: $customer_account_id, analyze: $analyze) {
+    request_id
+    complexity
+    data(first: 10) { ...ProductStoreConnectionFields }
+  }
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment ProductStoreFields on ProductStore {
+  id
+  channel
+  shop_name
+  eligible_for_inventory_management
+  manage_inventory
+}
+
+fragment ProductStoreEdgeFields on ProductStoreEdge {
+  node { ...ProductStoreFields }
+  cursor
+}
+
+fragment ProductStoreConnectionFields on ProductStoreConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...ProductStoreEdgeFields }
+}

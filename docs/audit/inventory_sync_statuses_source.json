@@ -1,0 +1,221 @@
+{
+  "name": "inventory_sync_statuses",
+  "definitions": [
+    {
+      "name": "inventory_sync_statuses",
+      "kind": "query",
+      "args": [
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Filter by public API warehouse ID. Use this ID field when selecting a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "Filter by 3PL child/customer account ID; omit to use the authenticated account. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "description": "Any of the following statuses:\n\n**pending**: Queued for processing\n\n**processing**: Being processed\n\n**success**: Finished successfully\n\n**error**: Matches all error states below\n\n**error_all**: All rows failed\n\n**error_partial**: Some rows failed\n\n**error_unknown**: Terminated early due to an error\n\n**aborted**: Aborted by the user\n\nMultiple statuses can be combined using: **,** e.g. **status: \"pending,processing\"**\n\nOne or more statuses can be excluded using: **!** e.g. **status: \"!error_all,error_partial\"**\n\nExample: \"pending\"\n"
+        },
+        {
+          "name": "analyze",
+          "type": "Boolean",
+          "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+        }
+      ],
+      "return_type": "InventorySyncBatchesQueryResult",
+      "description": "Fetch inventory sync statuses matching the supplied arguments. Example: {id: \"SW52ZW50b3J5U3luY0JhdGNoZXNRdWVyeVJlc3VsdDoxMjM0\"}"
+    },
+    {
+      "name": "InventorySyncBatchesQueryResult",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "data",
+          "type": "InventorySyncStatusConnection",
+          "description": "Paginated inventory sync batches returned by this query. Example: [{id: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\"}]",
+          "args": [
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "InventorySyncStatusConnection",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "pageInfo",
+          "type": "PageInfo!",
+          "description": "Pagination data for this connection."
+        },
+        {
+          "name": "edges",
+          "type": "[InventorySyncStatusEdge]!",
+          "description": "Contains the nodes in this connection."
+        }
+      ]
+    },
+    {
+      "name": "InventorySyncStatusEdge",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "node",
+          "type": "InventorySyncStatus",
+          "description": "The item at the end of the edge"
+        },
+        {
+          "name": "cursor",
+          "type": "String!",
+          "description": "A cursor for use in pagination"
+        }
+      ],
+      "description": "A Relay edge containing a `InventorySyncStatus` and its cursor."
+    },
+    {
+      "name": "InventorySyncStatus",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this inventory sync status. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "url",
+          "type": "String",
+          "description": "URL for the URL resource. Example: \"https://example.com/resource\""
+        },
+        {
+          "name": "user_id",
+          "type": "String",
+          "description": "Public API user ID that identifies the related record. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "3PL child/customer account ID this record belongs to; omit on inputs to use the authenticated account. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "total_count",
+          "type": "Int",
+          "description": "Total count as a numeric value. Example: 100"
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "description": "Current status; use the API status values returned by this field when filtering or updating. Example: \"pending\""
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "description": "Error message returned when the operation cannot complete. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "success_count",
+          "type": "Int",
+          "description": "Success count as a numeric value. Example: 2"
+        },
+        {
+          "name": "error_count",
+          "type": "Int",
+          "description": "Error count as a numeric value. Example: 2"
+        },
+        {
+          "name": "finished_count",
+          "type": "Int",
+          "description": "Finished count as a numeric value. Example: 2"
+        }
+      ]
+    },
+    {
+      "name": "PageInfo",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "hasNextPage",
+          "type": "Boolean!",
+          "description": "When paginating forwards, are there more items?"
+        },
+        {
+          "name": "hasPreviousPage",
+          "type": "Boolean!",
+          "description": "When paginating backwards, are there more items?"
+        },
+        {
+          "name": "startCursor",
+          "type": "String",
+          "description": "When paginating backwards, the cursor to continue."
+        },
+        {
+          "name": "endCursor",
+          "type": "String",
+          "description": "When paginating forwards, the cursor to continue."
+        }
+      ],
+      "description": "The Relay compliant `PageInfo` type, containing data necessary to paginate this connection."
+    }
+  ],
+  "examples": [
+    {
+      "name": "minimal",
+      "document": "query InventorySyncStatuses($first: Int) { inventory_sync_statuses { request_id complexity data(first: $first) { pageInfo { hasNextPage endCursor } edges { node { id url user_id account_id warehouse_id } } } } }",
+      "variables": {
+        "first": 10
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+mutation bill_update(
+  $data: UpdateBillInput!
+) {
+  bill_update(
+    data: $data
+  ) {
+    request_id
+    complexity
+  }
+}

@@ -1,0 +1,331 @@
+{
+  "row": 62,
+  "kind": "query",
+  "name": "shipping_containers",
+  "document": "shipping_containers",
+  "url": "https://developer.shiphero.com/schema/queries/shipping-containers.html",
+  "example": "https://developer.shiphero.com/schema/queries/shipping-containers.html#query",
+  "official_query": "query shipping_containers(\n  $warehouse_id: String,\n  $carrier: String,\n  $shipping_method: String,\n  $created_from: ISODateTime,\n  $created_to: ISODateTime,\n  $updated_from: ISODateTime,\n  $updated_to: ISODateTime,\n  $shipped_date_from: ISODateTime,\n  $shipped_date_to: ISODateTime,\n  $analyze: Boolean\n) {\n  shipping_containers(\n    warehouse_id: $warehouse_id,\n    carrier: $carrier,\n    shipping_method: $shipping_method,\n    created_from: $created_from,\n    created_to: $created_to,\n    updated_from: $updated_from,\n    updated_to: $updated_to,\n    shipped_date_from: $shipped_date_from,\n    shipped_date_to: $shipped_date_to,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...ShippingContainerConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...ShippingContainerEdgeFragment+\n      \n        node {\n          ...ShippingContainerFragment+\n        \n          id\n          legacy_id\n          account_id\n          warehouse_id\n          container_id\n          carrier\n          shipping_methods\n          shipping_labels {\n            ...ShippingLabelConnectionFragment+\n          \n            pageInfo {\n              ...PageInfoFragment+\n            \n              hasNextPage\n              hasPreviousPage\n              startCursor\n              endCursor\n            }\n            edges {\n              ...ShippingLabelEdgeFragment+\n            \n              node {\n                ...ShippingLabelFragment+\n              \n                id\n                legacy_id\n                account_id\n                shipment_id\n                order_id\n                box_id\n                box_name\n                status\n                tracking_number\n                alternate_tracking_id\n                order_number\n                order_account_id\n                carrier\n                shipping_name\n                shipping_method\n                cost\n                box_code\n                device_id\n                delivered\n                picked_up\n                refunded\n                needs_refund\n                profile\n                partner_fulfillment_id\n                full_size_to_print\n                packing_slip\n                warehouse\n                warehouse_id\n                insurance_amount\n                carrier_account_id\n                source\n                created_date\n                tracking_url\n                dimensions {\n                  ...DimensionsFragment+\n                \n                  weight\n                  height\n                  width\n                  length\n                }\n                label {\n                  ...LabelResourceFragment+\n                \n                  pdf_location\n                  paper_pdf_location\n                  thermal_pdf_location\n                  image_location\n                }\n                address {\n                  ...AddressFragment+\n                \n                  name\n                  address1\n                  address2\n                  city\n                  state\n                  country\n                  zip\n                  phone\n                }\n                order {\n                  ...OrderFragment+\n                \n                  id\n                  legacy_id\n                  order_number\n                  partner_order_id\n                  shop_name\n                  fulfillment_status\n                  order_date\n                  total_tax\n                  subtotal\n                  total_discounts\n                  total_price\n                  box_name\n                  ready_to_ship\n                  auto_print_return_label\n                  custom_invoice_url\n                  account_id\n                  updated_at\n                  created_at\n                  email\n                  profile\n                  gift_note\n                  packing_note\n                  required_ship_date\n                  shipping_lines {\n                    ...ShippingLinesFragment+\n                  \n                    title\n                    carrier\n                    method\n                    price\n                  }\n                  shipping_address {\n                    ...OrderAddressFragment+\n                  \n                    first_name\n                    last_name\n                    company\n                    address1\n                    address2\n                    city\n                    state\n                    state_code\n                    zip\n                    country\n                    country_code\n                    email\n                    phone\n                  }\n                  billing_address {\n                    ...OrderAddressFragment+\n                  \n                    first_name\n                    last_name\n                    company\n                    address1\n                    address2\n                    city\n                    state\n                    state_code\n                    zip\n                    country\n                    country_code\n                    email\n                    phone\n                  }\n                  tags\n                  line_items {\n                    ...LineItemQuerySpecConnectionFragment+\n                  \n                    pageInfo {\n                      ...PageInfoFragment\n                    }\n                    edges {\n                      ...LineItemQuerySpecEdgeFragment\n                    }\n                    total_count\n                  }\n                  authorizations {\n                    ...AuthorizationFragment+\n                  \n                    transaction_id\n                    authorized_amount\n                    postauthed_amount\n                    refunded_amount\n                    card_type\n                    date\n                  }\n                  holds {\n                    ...OrderHoldsFragment+\n                  \n                    fraud_hold\n                    address_hold\n                    shipping_method_hold\n                    operator_hold\n                    payment_hold\n                    client_hold\n                  }\n                  shipments {\n                    ...ShipmentFragment+\n                  \n                    id\n                    legacy_id\n                    order_id\n                    user_id\n                    warehouse_id\n                    pending_shipment_id\n                    address {\n                      ...AddressFragment\n                    }\n                    profile\n                    picked_up\n                    needs_refund\n                    refunded\n                    delivered\n                    shipped_off_shiphero\n                    dropshipment\n                    completed\n                    created_date\n                    line_items {\n                      ...ShipmentLineItemConnectionFragment\n                    }\n                    shipping_labels {\n                      ...ShippingLabelFragment\n                    }\n                    warehouse {\n                      ...WarehouseFragment\n                    }\n                    order {\n                      ...OrderFragment\n                    }\n                    total_packages\n                    ready_to_ship\n                    station_name\n                    customer_name\n                    has_pack_vision_video\n                  }\n                  returns {\n                    ...ReturnFragment+\n                  \n                    id\n                    legacy_id\n                    account_id\n                    order_id\n                    partner_id\n                    reason\n                    status\n                    label_type\n                    label_cost\n                    labels {\n                      ...RMALabelTypeFragment\n                    }\n                    cost_to_customer\n                    shipping_carrier\n                    shipping_method\n                    dimensions {\n                      ...DimensionsFragment\n                    }\n                    address {\n                      ...AddressFragment\n                    }\n                    line_items {\n                      ...ReturnLineItemFragment\n                    }\n                    total_items_expected\n                    total_items_received\n                    total_items_restocked\n                    created_at\n                    display_issue_refund\n                    order {\n                      ...OrderFragment\n                    }\n                    exchanges {\n                      ...ReturnExchangeFragment\n                    }\n                    return_history {\n                      ...ReturnHistoryFragment\n                    }\n                    attachments {\n                      ...ReturnAttachmentFragment\n                    }\n                  }\n                  rma_labels {\n                    ...RMALabelFragment+\n                  \n                    id\n                    legacy_id\n                    account_id\n                    order_id\n                    rma_id\n                    shipment_id\n                    shipping_name\n                    tracking_number\n                    status\n                    carrier\n                    shipping_method\n                    cost\n                    box_code\n                    dimensions {\n                      ...DimensionsFragment\n                    }\n                    address {\n                      ...AddressFragment\n                    }\n                    paper_pdf_location\n                    thermal_pdf_location\n                    pdf_location\n                    image_location\n                    delivered\n                    picked_up\n                    refunded\n                    needs_refund\n                    profile\n                    full_size_to_print\n                    partner_fulfillment_id\n                    created_at\n                    updated_at\n                  }\n                  flagged\n                  saturday_delivery\n                  ignore_address_validation_errors\n                  skip_address_validation\n                  priority_flag\n                  allocation_priority\n                  allocations {\n                    ...OrderWarehouseAllocationFragment+\n                  \n                    order_id\n                    warehouse_id\n                    allocated_at\n                    allocation_reference\n                    ready_to_ship\n                    line_items {\n                      ...OrderLineItemAllocationFragment\n                    }\n                    is_locked\n                  }\n                  source\n                  third_party_shipper {\n                    ...OrderThirdPartyShipperFragment+\n                  \n                    account_number\n                    zip\n                    country\n                  }\n                  gift_invoice\n                  allow_partial\n                  require_signature\n                  adult_signature_required\n                  alcohol\n                  expected_weight_in_oz\n                  insurance\n                  insurance_amount\n                  currency\n                  has_dry_ice\n                  allow_split\n                  hold_until_date\n                  incoterms\n                  tax_id\n                  tax_type\n                  dry_ice_weight_in_lbs\n                  ftr_exemption\n                  ftr_exemption_value\n                  address_is_business\n                  tote_qa\n                  do_not_print_invoice\n                  ignore_payment_capture_errors\n                  service_point_id\n                  partner_source_name\n                  order_history {\n                    ...OrderHistoryFragment+\n                  \n                    id\n                    legacy_id\n                    order_id\n                    user_id\n                    account_id\n                    username\n                    order_number\n                    information\n                    created_at\n                    order {\n                      ...OrderFragment\n                    }\n                  }\n                  merged_orders {\n                    ...MergedOrderFragment+\n                  \n                    order_id\n                    is_master\n                  }\n                  attachments {\n                    ...OrderAttachmentQuerySpecConnectionFragment+\n                  \n                    pageInfo {\n                      ...PageInfoFragment\n                    }\n                    edges {\n                      ...OrderAttachmentQuerySpecEdgeFragment\n                    }\n                    total_count\n                  }\n                  wholesale_order {\n                    ...WholesaleOrderFragment+\n                  \n                    id\n                    legacy_id\n                    version\n                    fulfillment_flow\n                    shipping_option\n                    staging_location_id\n                    picking_flow\n                    outbound_progress\n                    pickup_date\n                    status\n                    status_message\n                    updated_at\n                    preparation_date\n                    is_packed_externally\n                    packing_layout\n                    order_type\n                    gs1_labels_required\n                    trading_partner_id\n                    trading_partner_name\n                    store_location_number\n                    store_address1\n                    store_city\n                    store_country\n                    store_state\n                    store_zip\n                    distribution_center\n                    distribution_center_number\n                    purchase_order_type\n                    vendor\n                    vendor_id\n                    requested_delivery_date\n                    ship_not_before_date\n                    ship_no_later_than_date\n                    depositor_order_number\n                    department\n                    department_number\n                    customer_po_number\n                    division\n                    service_level\n                    internal_supplier_number\n                    terms_of_sale\n                    retailer_notes\n                    quote_number\n                    sales_requirement_code\n                    reference_fields\n                    order_id\n                    order {\n                      ...OrderFragment\n                    }\n                    wholesale_shipping_details {\n                      ...WholesaleShippingDetailsFragment\n                    }\n                    wholesale_line_items {\n                      ...WholesaleLineItemsQuerySpecConnectionFragment\n                    }\n                  }\n                }\n                shipment_line_items {\n                  ...ShipmentLineItemConnectionFragment+\n                \n                  pageInfo {\n                    ...PageInfoFragment+\n                  \n                    hasNextPage\n                    hasPreviousPage\n                    startCursor\n                    endCursor\n                  }\n                  edges {\n                    ...ShipmentLineItemEdgeFragment+\n                  \n                    node {\n                      ...ShipmentLineItemFragment\n                    }\n                    cursor\n                  }\n                }\n                package_number\n                parcelview_url\n                packing_photo_url\n                packer_name\n                packing_method\n                tracking_status\n                in_shipping_container\n                shipping_container_id\n                last_mile_labels {\n                  ...LastMileLabelFragment+\n                \n                  id\n                  legacy_id\n                  shipping_carrier\n                  shipping_method\n                  tracking_number\n                  tracking_url\n                }\n                serial_numbers {\n                  ...LineItemSerialNumberFragment+\n                \n                  id\n                  legacy_id\n                  sku\n                  line_item_id\n                  serial_number\n                  scanned\n                  created_at\n                  updated_at\n                }\n              }\n              cursor\n            }\n          }\n          shipping_container_labels {\n            ...ShippingContainerLabelConnectionFragment+\n          \n            pageInfo {\n              ...PageInfoFragment+\n            \n              hasNextPage\n              hasPreviousPage\n              startCursor\n              endCursor\n            }\n            edges {\n              ...ShippingContainerLabelEdgeFragment+\n            \n              node {\n                ...ShippingContainerLabelFragment+\n              \n                id\n                legacy_id\n                user_id\n                created_at\n                shipping_label {\n                  ...ShippingLabelFragment+\n                \n                  id\n                  legacy_id\n                  account_id\n                  shipment_id\n                  order_id\n                  box_id\n                  box_name\n                  status\n                  tracking_number\n                  alternate_tracking_id\n                  order_number\n                  order_account_id\n                  carrier\n                  shipping_name\n                  shipping_method\n                  cost\n                  box_code\n                  device_id\n                  delivered\n                  picked_up\n                  refunded\n                  needs_refund\n                  profile\n                  partner_fulfillment_id\n                  full_size_to_print\n                  packing_slip\n                  warehouse\n                  warehouse_id\n                  insurance_amount\n                  carrier_account_id\n                  source\n                  created_date\n                  tracking_url\n                  dimensions {\n                    ...DimensionsFragment+\n                  \n                    weight\n                    height\n                    width\n                    length\n                  }\n                  label {\n                    ...LabelResourceFragment+\n                  \n                    pdf_location\n                    paper_pdf_location\n                    thermal_pdf_location\n                    image_location\n                  }\n                  address {\n                    ...AddressFragment+\n                  \n                    name\n                    address1\n                    address2\n                    city\n                    state\n                    country\n                    zip\n                    phone\n                  }\n                  order {\n                    ...OrderFragment+\n                  \n                    id\n                    legacy_id\n                    order_number\n                    partner_order_id\n                    shop_name\n                    fulfillment_status\n                    order_date\n                    total_tax\n                    subtotal\n                    total_discounts\n                    total_price\n                    box_name\n                    ready_to_ship\n                    auto_print_return_label\n                    custom_invoice_url\n                    account_id\n                    updated_at\n                    created_at\n                    email\n                    profile\n                    gift_note\n                    packing_note\n                    required_ship_date\n                    shipping_lines {\n                      ...ShippingLinesFragment\n                    }\n                    shipping_address {\n                      ...OrderAddressFragment\n                    }\n                    billing_address {\n                      ...OrderAddressFragment\n                    }\n                    tags\n                    line_items {\n                      ...LineItemQuerySpecConnectionFragment\n                    }\n                    authorizations {\n                      ...AuthorizationFragment\n                    }\n                    holds {\n                      ...OrderHoldsFragment\n                    }\n                    shipments {\n                      ...ShipmentFragment\n                    }\n                    returns {\n                      ...ReturnFragment\n                    }\n                    rma_labels {\n                      ...RMALabelFragment\n                    }\n                    flagged\n                    saturday_delivery\n                    ignore_address_validation_errors\n                    skip_address_validation\n                    priority_flag\n                    allocation_priority\n                    allocations {\n                      ...OrderWarehouseAllocationFragment\n                    }\n                    source\n                    third_party_shipper {\n                      ...OrderThirdPartyShipperFragment\n                    }\n                    gift_invoice\n                    allow_partial\n                    require_signature\n                    adult_signature_required\n                    alcohol\n                    expected_weight_in_oz\n                    insurance\n                    insurance_amount\n                    currency\n                    has_dry_ice\n                    allow_split\n                    hold_until_date\n                    incoterms\n                    tax_id\n                    tax_type\n                    dry_ice_weight_in_lbs\n                    ftr_exemption\n                    ftr_exemption_value\n                    address_is_business\n                    tote_qa\n                    do_not_print_invoice\n                    ignore_payment_capture_errors\n                    service_point_id\n                    partner_source_name\n                    order_history {\n                      ...OrderHistoryFragment\n                    }\n                    merged_orders {\n                      ...MergedOrderFragment\n                    }\n                    attachments {\n                      ...OrderAttachmentQuerySpecConnectionFragment\n                    }\n                    wholesale_order {\n                      ...WholesaleOrderFragment\n                    }\n                  }\n                  shipment_line_items {\n                    ...ShipmentLineItemConnectionFragment+\n                  \n                    pageInfo {\n                      ...PageInfoFragment\n                    }\n                    edges {\n                      ...ShipmentLineItemEdgeFragment\n                    }\n                  }\n                  package_number\n                  parcelview_url\n                  packing_photo_url\n                  packer_name\n                  packing_method\n                  tracking_status\n                  in_shipping_container\n                  shipping_container_id\n                  last_mile_labels {\n                    ...LastMileLabelFragment+\n                  \n                    id\n                    legacy_id\n                    shipping_carrier\n                    shipping_method\n                    tracking_number\n                    tracking_url\n                  }\n                  serial_numbers {\n                    ...LineItemSerialNumberFragment+\n                  \n                    id\n                    legacy_id\n                    sku\n                    line_item_id\n                    serial_number\n                    scanned\n                    created_at\n                    updated_at\n                  }\n                }\n              }\n              cursor\n            }\n          }\n          note\n          needs_manifest\n          created_at\n          updated_at\n          shipped_at\n        }\n        cursor\n      }\n      total_count\n    }\n  }\n}",
+  "blocks": [
+    "warehouse_id",
+    "String",
+    "carrier",
+    "String",
+    "shipping_method",
+    "String",
+    "created_from",
+    "created_to",
+    "updated_from",
+    "updated_to",
+    "shipped_date_from",
+    "shipped_date_to",
+    "analyze",
+    "Boolean",
+    "query shipping_containers(\n  $warehouse_id: String,\n  $carrier: String,\n  $shipping_method: String,\n  $created_from: ISODateTime,\n  $created_to: ISODateTime,\n  $updated_from: ISODateTime,\n  $updated_to: ISODateTime,\n  $shipped_date_from: ISODateTime,\n  $shipped_date_to: ISODateTime,\n  $analyze: Boolean\n) {\n  shipping_containers(\n    warehouse_id: $warehouse_id,\n    carrier: $carrier,\n    shipping_method: $shipping_method,\n    created_from: $created_from,\n    created_to: $created_to,\n    updated_from: $updated_from,\n    updated_to: $updated_to,\n    shipped_date_from: $shipped_date_from,\n    shipped_date_to: $shipped_date_to,\n    analyze: $analyze\n  ) {\n    request_id\n    complexity\n    data {\n      ...ShippingContainerConnectionFragment+\n    \n      pageInfo {\n        ...PageInfoFragment+\n      \n        hasNextPage\n        hasPreviousPage\n        startCursor\n        endCursor\n      }\n      edges {\n        ...ShippingContainerEdgeFragment+\n      \n        node {\n          ...ShippingContainerFragment+\n        \n          id\n          legacy_id\n          account_id\n          warehouse_id\n          container_id\n          carrier\n          shipping_methods\n          shipping_labels {\n            ...ShippingLabelConnectionFragment+\n          \n            pageInfo {\n              ...PageInfoFragment+\n            \n              hasNextPage\n              hasPreviousPage\n              startCursor\n              endCursor\n            }\n            edges {\n              ...ShippingLabelEdgeFragment+\n            \n              node {\n                ...ShippingLabelFragment+\n              \n                id\n                legacy_id\n                account_id\n                shipment_id\n                order_id\n                box_id\n                box_name\n                status\n                tracking_number\n                alternate_tracking_id\n                order_number\n                order_account_id\n                carrier\n                shipping_name\n                shipping_method\n                cost\n                box_code\n                device_id\n                delivered\n                picked_up\n                refunded\n                needs_refund\n                profile\n                partner_fulfillment_id\n                full_size_to_print\n                packing_slip\n                warehouse\n                warehouse_id\n                insurance_amount\n                carrier_account_id\n                source\n                created_date\n                tracking_url\n                dimensions {\n                  ...DimensionsFragment+\n                \n                  weight\n                  height\n                  width\n                  length\n                }\n                label {\n                  ...LabelResourceFragment+\n                \n                  pdf_location\n                  paper_pdf_location\n                  thermal_pdf_location\n                  image_location\n                }\n                address {\n                  ...AddressFragment+\n                \n                  name\n                  address1\n                  address2\n                  city\n                  state\n                  country\n                  zip\n                  phone\n                }\n                order {\n                  ...OrderFragment+\n                \n                  id\n                  legacy_id\n                  order_number\n                  partner_order_id\n                  shop_name\n                  fulfillment_status\n                  order_date\n                  total_tax\n                  subtotal\n                  total_discounts\n                  total_price\n                  box_name\n                  ready_to_ship\n                  auto_print_return_label\n                  custom_invoice_url\n                  account_id\n                  updated_at\n                  created_at\n                  email\n                  profile\n                  gift_note\n                  packing_note\n                  required_ship_date\n                  shipping_lines {\n                    ...ShippingLinesFragment+\n                  \n                    title\n                    carrier\n                    method\n                    price\n                  }\n                  shipping_address {\n                    ...OrderAddressFragment+\n                  \n                    first_name\n                    last_name\n                    company\n                    address1\n                    address2\n                    city\n                    state\n                    state_code\n                    zip\n                    country\n                    country_code\n                    email\n                    phone\n                  }\n                  billing_address {\n                    ...OrderAddressFragment+\n                  \n                    first_name\n                    last_name\n                    company\n                    address1\n                    address2\n                    city\n                    state\n                    state_code\n                    zip\n                    country\n                    country_code\n                    email\n                    phone\n                  }\n                  tags\n                  line_items {\n                    ...LineItemQuerySpecConnectionFragment+\n                  \n                    pageInfo {\n                      ...PageInfoFragment\n                    }\n                    edges {\n                      ...LineItemQuerySpecEdgeFragment\n                    }\n                    total_count\n                  }\n                  authorizations {\n                    ...AuthorizationFragment+\n                  \n                    transaction_id\n                    authorized_amount\n                    postauthed_amount\n                    refunded_amount\n                    card_type\n                    date\n                  }\n                  holds {\n                    ...OrderHoldsFragment+\n                  \n                    fraud_hold\n                    address_hold\n                    shipping_method_hold\n                    operator_hold\n                    payment_hold\n                    client_hold\n                  }\n                  shipments {\n                    ...ShipmentFragment+\n                  \n                    id\n                    legacy_id\n                    order_id\n                    user_id\n                    warehouse_id\n                    pending_shipment_id\n                    address {\n                      ...AddressFragment\n                    }\n                    profile\n                    picked_up\n                    needs_refund\n                    refunded\n                    delivered\n                    shipped_off_shiphero\n                    dropshipment\n                    completed\n                    created_date\n                    line_items {\n                      ...ShipmentLineItemConnectionFragment\n                    }\n                    shipping_labels {\n                      ...ShippingLabelFragment\n                    }\n                    warehouse {\n                      ...WarehouseFragment\n                    }\n                    order {\n                      ...OrderFragment\n                    }\n                    total_packages\n                    ready_to_ship\n                    station_name\n                    customer_name\n                    has_pack_vision_video\n                  }\n                  returns {\n                    ...ReturnFragment+\n                  \n                    id\n                    legacy_id\n                    account_id\n                    order_id\n                    partner_id\n                    reason\n                    status\n                    label_type\n                    label_cost\n                    labels {\n                      ...RMALabelTypeFragment\n                    }\n                    cost_to_customer\n                    shipping_carrier\n                    shipping_method\n                    dimensions {\n                      ...DimensionsFragment\n                    }\n                    address {\n                      ...AddressFragment\n                    }\n                    line_items {\n                      ...ReturnLineItemFragment\n                    }\n                    total_items_expected\n                    total_items_received\n                    total_items_restocked\n                    created_at\n                    display_issue_refund\n                    order {\n                      ...OrderFragment\n                    }\n                    exchanges {\n                      ...ReturnExchangeFragment\n                    }\n                    return_history {\n                      ...ReturnHistoryFragment\n                    }\n                    attachments {\n                      ...ReturnAttachmentFragment\n                    }\n                  }\n                  rma_labels {\n                    ...RMALabelFragment+\n                  \n                    id\n                    legacy_id\n                    account_id\n                    order_id\n                    rma_id\n                    shipment_id\n                    shipping_name\n                    tracking_number\n                    status\n                    carrier\n                    shipping_method\n                    cost\n                    box_code\n                    dimensions {\n                      ...DimensionsFragment\n                    }\n                    address {\n                      ...AddressFragment\n                    }\n                    paper_pdf_location\n                    thermal_pdf_location\n                    pdf_location\n                    image_location\n                    delivered\n                    picked_up\n                    refunded\n                    needs_refund\n                    profile\n                    full_size_to_print\n                    partner_fulfillment_id\n                    created_at\n                    updated_at\n                  }\n                  flagged\n                  saturday_delivery\n                  ignore_address_validation_errors\n                  skip_address_validation\n                  priority_flag\n                  allocation_priority\n                  allocations {\n                    ...OrderWarehouseAllocationFragment+\n                  \n                    order_id\n                    warehouse_id\n                    allocated_at\n                    allocation_reference\n                    ready_to_ship\n                    line_items {\n                      ...OrderLineItemAllocationFragment\n                    }\n                    is_locked\n                  }\n                  source\n                  third_party_shipper {\n                    ...OrderThirdPartyShipperFragment+\n                  \n                    account_number\n                    zip\n                    country\n                  }\n                  gift_invoice\n                  allow_partial\n                  require_signature\n                  adult_signature_required\n                  alcohol\n                  expected_weight_in_oz\n                  insurance\n                  insurance_amount\n                  currency\n                  has_dry_ice\n                  allow_split\n                  hold_until_date\n                  incoterms\n                  tax_id\n                  tax_type\n                  dry_ice_weight_in_lbs\n                  ftr_exemption\n                  ftr_exemption_value\n                  address_is_business\n                  tote_qa\n                  do_not_print_invoice\n                  ignore_payment_capture_errors\n                  service_point_id\n                  partner_source_name\n                  order_history {\n                    ...OrderHistoryFragment+\n                  \n                    id\n                    legacy_id\n                    order_id\n                    user_id\n                    account_id\n                    username\n                    order_number\n                    information\n                    created_at\n                    order {\n                      ...OrderFragment\n                    }\n                  }\n                  merged_orders {\n                    ...MergedOrderFragment+\n                  \n                    order_id\n                    is_master\n                  }\n                  attachments {\n                    ...OrderAttachmentQuerySpecConnectionFragment+\n                  \n                    pageInfo {\n                      ...PageInfoFragment\n                    }\n                    edges {\n                      ...OrderAttachmentQuerySpecEdgeFragment\n                    }\n                    total_count\n                  }\n                  wholesale_order {\n                    ...WholesaleOrderFragment+\n                  \n                    id\n                    legacy_id\n                    version\n                    fulfillment_flow\n                    shipping_option\n                    staging_location_id\n                    picking_flow\n                    outbound_progress\n                    pickup_date\n                    status\n                    status_message\n                    updated_at\n                    preparation_date\n                    is_packed_externally\n                    packing_layout\n                    order_type\n                    gs1_labels_required\n                    trading_partner_id\n                    trading_partner_name\n                    store_location_number\n                    store_address1\n                    store_city\n                    store_country\n                    store_state\n                    store_zip\n                    distribution_center\n                    distribution_center_number\n                    purchase_order_type\n                    vendor\n                    vendor_id\n                    requested_delivery_date\n                    ship_not_before_date\n                    ship_no_later_than_date\n                    depositor_order_number\n                    department\n                    department_number\n                    customer_po_number\n                    division\n                    service_level\n                    internal_supplier_number\n                    terms_of_sale\n                    retailer_notes\n                    quote_number\n                    sales_requirement_code\n                    reference_fields\n                    order_id\n                    order {\n                      ...OrderFragment\n                    }\n                    wholesale_shipping_details {\n                      ...WholesaleShippingDetailsFragment\n                    }\n                    wholesale_line_items {\n                      ...WholesaleLineItemsQuerySpecConnectionFragment\n                    }\n                  }\n                }\n                shipment_line_items {\n                  ...ShipmentLineItemConnectionFragment+\n                \n                  pageInfo {\n                    ...PageInfoFragment+\n                  \n                    hasNextPage\n                    hasPreviousPage\n                    startCursor\n                    endCursor\n                  }\n                  edges {\n                    ...ShipmentLineItemEdgeFragment+\n                  \n                    node {\n                      ...ShipmentLineItemFragment\n                    }\n                    cursor\n                  }\n                }\n                package_number\n                parcelview_url\n                packing_photo_url\n                packer_name\n                packing_method\n                tracking_status\n                in_shipping_container\n                shipping_container_id\n                last_mile_labels {\n                  ...LastMileLabelFragment+\n                \n                  id\n                  legacy_id\n                  shipping_carrier\n                  shipping_method\n                  tracking_number\n                  tracking_url\n                }\n                serial_numbers {\n                  ...LineItemSerialNumberFragment+\n                \n                  id\n                  legacy_id\n                  sku\n                  line_item_id\n                  serial_number\n                  scanned\n                  created_at\n                  updated_at\n                }\n              }\n              cursor\n            }\n          }\n          shipping_container_labels {\n            ...ShippingContainerLabelConnectionFragment+\n          \n            pageInfo {\n              ...PageInfoFragment+\n            \n              hasNextPage\n              hasPreviousPage\n              startCursor\n              endCursor\n            }\n            edges {\n              ...ShippingContainerLabelEdgeFragment+\n            \n              node {\n                ...ShippingContainerLabelFragment+\n              \n                id\n                legacy_id\n                user_id\n                created_at\n                shipping_label {\n                  ...ShippingLabelFragment+\n                \n                  id\n                  legacy_id\n                  account_id\n                  shipment_id\n                  order_id\n                  box_id\n                  box_name\n                  status\n                  tracking_number\n                  alternate_tracking_id\n                  order_number\n                  order_account_id\n                  carrier\n                  shipping_name\n                  shipping_method\n                  cost\n                  box_code\n                  device_id\n                  delivered\n                  picked_up\n                  refunded\n                  needs_refund\n                  profile\n                  partner_fulfillment_id\n                  full_size_to_print\n                  packing_slip\n                  warehouse\n                  warehouse_id\n                  insurance_amount\n                  carrier_account_id\n                  source\n                  created_date\n                  tracking_url\n                  dimensions {\n                    ...DimensionsFragment+\n                  \n                    weight\n                    height\n                    width\n                    length\n                  }\n                  label {\n                    ...LabelResourceFragment+\n                  \n                    pdf_location\n                    paper_pdf_location\n                    thermal_pdf_location\n                    image_location\n                  }\n                  address {\n                    ...AddressFragment+\n                  \n                    name\n                    address1\n                    address2\n                    city\n                    state\n                    country\n                    zip\n                    phone\n                  }\n                  order {\n                    ...OrderFragment+\n                  \n                    id\n                    legacy_id\n                    order_number\n                    partner_order_id\n                    shop_name\n                    fulfillment_status\n                    order_date\n                    total_tax\n                    subtotal\n                    total_discounts\n                    total_price\n                    box_name\n                    ready_to_ship\n                    auto_print_return_label\n                    custom_invoice_url\n                    account_id\n                    updated_at\n                    created_at\n                    email\n                    profile\n                    gift_note\n                    packing_note\n                    required_ship_date\n                    shipping_lines {\n                      ...ShippingLinesFragment\n                    }\n                    shipping_address {\n                      ...OrderAddressFragment\n                    }\n                    billing_address {\n                      ...OrderAddressFragment\n                    }\n                    tags\n                    line_items {\n                      ...LineItemQuerySpecConnectionFragment\n                    }\n                    authorizations {\n                      ...AuthorizationFragment\n                    }\n                    holds {\n                      ...OrderHoldsFragment\n                    }\n                    shipments {\n                      ...ShipmentFragment\n                    }\n                    returns {\n                      ...ReturnFragment\n                    }\n                    rma_labels {\n                      ...RMALabelFragment\n                    }\n                    flagged\n                    saturday_delivery\n                    ignore_address_validation_errors\n                    skip_address_validation\n                    priority_flag\n                    allocation_priority\n                    allocations {\n                      ...OrderWarehouseAllocationFragment\n                    }\n                    source\n                    third_party_shipper {\n                      ...OrderThirdPartyShipperFragment\n                    }\n                    gift_invoice\n                    allow_partial\n                    require_signature\n                    adult_signature_required\n                    alcohol\n                    expected_weight_in_oz\n                    insurance\n                    insurance_amount\n                    currency\n                    has_dry_ice\n                    allow_split\n                    hold_until_date\n                    incoterms\n                    tax_id\n                    tax_type\n                    dry_ice_weight_in_lbs\n                    ftr_exemption\n                    ftr_exemption_value\n                    address_is_business\n                    tote_qa\n                    do_not_print_invoice\n                    ignore_payment_capture_errors\n                    service_point_id\n                    partner_source_name\n                    order_history {\n                      ...OrderHistoryFragment\n                    }\n                    merged_orders {\n                      ...MergedOrderFragment\n                    }\n                    attachments {\n                      ...OrderAttachmentQuerySpecConnectionFragment\n                    }\n                    wholesale_order {\n                      ...WholesaleOrderFragment\n                    }\n                  }\n                  shipment_line_items {\n                    ...ShipmentLineItemConnectionFragment+\n                  \n                    pageInfo {\n                      ...PageInfoFragment\n                    }\n                    edges {\n                      ...ShipmentLineItemEdgeFragment\n                    }\n                  }\n                  package_number\n                  parcelview_url\n                  packing_photo_url\n                  packer_name\n                  packing_method\n                  tracking_status\n                  in_shipping_container\n                  shipping_container_id\n                  last_mile_labels {\n                    ...LastMileLabelFragment+\n                  \n                    id\n                    legacy_id\n                    shipping_carrier\n                    shipping_method\n                    tracking_number\n                    tracking_url\n                  }\n                  serial_numbers {\n                    ...LineItemSerialNumberFragment+\n                  \n                    id\n                    legacy_id\n                    sku\n                    line_item_id\n                    serial_number\n                    scanned\n                    created_at\n                    updated_at\n                  }\n                }\n              }\n              cursor\n            }\n          }\n          note\n          needs_manifest\n          created_at\n          updated_at\n          shipped_at\n        }\n        cursor\n      }\n      total_count\n    }\n  }\n}",
+    "{\n  \"warehouse_id\": \"V2FyZWhvdXNlOjEyMzQ=\",\n  \"carrier\": \"ups\",\n  \"shipping_method\": \"ups_ground\",\n  \"created_from\": \"2026-07-09T15:30:00Z\",\n  \"created_to\": \"2026-07-09T15:30:00Z\",\n  \"updated_from\": \"2026-07-09T15:30:00Z\",\n  \"updated_to\": \"2026-07-09T15:30:00Z\",\n  \"shipped_date_from\": \"2026-07-09T15:30:00Z\",\n  \"shipped_date_to\": \"2026-07-09T15:30:00Z\",\n  \"analyze\": true\n}",
+    "{\n  \"data\": {\n    \"shipping_containers\": {\n      \"request_id\": \"UmVjb3JkOjEyMzQ=\",\n      \"complexity\": 100,\n      \"data\": [{id: \"U2hpcHBpbmdDb250YWluZXJDb25uZWN0aW9uOjEyMzQ=\"}]\n    }\n  }\n}"
+  ],
+  "schema_source": {
+    "name": "shipping_containers",
+    "definitions": [
+      {
+        "name": "shipping_containers",
+        "kind": "query",
+        "args": [
+          {
+            "name": "warehouse_id",
+            "type": "String",
+            "description": "Filter by public API warehouse ID. Use this ID field when selecting a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+          },
+          {
+            "name": "carrier",
+            "type": "String",
+            "description": "Filter by carrier. Example: \"ups\""
+          },
+          {
+            "name": "shipping_method",
+            "type": "String",
+            "description": "Filter by shipping method. Example: \"ups_ground\""
+          },
+          {
+            "name": "created_from",
+            "type": "ISODateTime",
+            "description": "Inclusive start of the created range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "created_to",
+            "type": "ISODateTime",
+            "description": "Inclusive end of the created range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "updated_from",
+            "type": "ISODateTime",
+            "description": "Inclusive start of the updated range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "updated_to",
+            "type": "ISODateTime",
+            "description": "Inclusive end of the updated range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "shipped_date_from",
+            "type": "ISODateTime",
+            "description": "Inclusive start of the shipped date range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "shipped_date_to",
+            "type": "ISODateTime",
+            "description": "Inclusive end of the shipped date range, in ISO-8601 datetime format. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "analyze",
+            "type": "Boolean",
+            "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+          }
+        ],
+        "return_type": "ShippingContainersQueryResult",
+        "description": "Fetch shipping containers matching the supplied arguments. Example: {id: \"U2hpcHBpbmdDb250YWluZXJzUXVlcnlSZXN1bHQ6MTIzNA==\"}"
+      },
+      {
+        "name": "ShippingContainersQueryResult",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "request_id",
+            "type": "String",
+            "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "complexity",
+            "type": "Int",
+            "description": "Complexity as a numeric value. Example: 100"
+          },
+          {
+            "name": "data",
+            "type": "ShippingContainerConnection",
+            "description": "Paginated shipping containers returned by this query. Example: [{id: \"U2hpcHBpbmdDb250YWluZXJDb25uZWN0aW9uOjEyMzQ=\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "search",
+                "type": "GenericScalar"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ShippingContainerConnection",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "pageInfo",
+            "type": "PageInfo!",
+            "description": "Pagination data for this connection."
+          },
+          {
+            "name": "edges",
+            "type": "[ShippingContainerEdge]!",
+            "description": "Contains the nodes in this connection."
+          },
+          {
+            "name": "total_count",
+            "type": "Int"
+          }
+        ]
+      },
+      {
+        "name": "ShippingContainerEdge",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "node",
+            "type": "ShippingContainer",
+            "description": "The item at the end of the edge"
+          },
+          {
+            "name": "cursor",
+            "type": "String!",
+            "description": "A cursor for use in pagination"
+          }
+        ],
+        "description": "A Relay edge containing a `ShippingContainer` and its cursor."
+      },
+      {
+        "name": "ShippingContainer",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "id",
+            "type": "String",
+            "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "legacy_id",
+            "type": "BigInt",
+            "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+          },
+          {
+            "name": "account_id",
+            "type": "String",
+            "description": "Public API account ID that identifies the related record. Example: \"QWNjb3VudDoxMjM0\""
+          },
+          {
+            "name": "warehouse_id",
+            "type": "String",
+            "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+          },
+          {
+            "name": "container_id",
+            "type": "String",
+            "description": "Public API container ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+          },
+          {
+            "name": "carrier",
+            "type": "String",
+            "description": "Carrier name or carrier code used for shipping. Example: \"ups\""
+          },
+          {
+            "name": "shipping_methods",
+            "type": "[String]",
+            "description": "List of shipping methods for this shipping container. Example: [\"ups_ground\", \"fedex_2day\"]"
+          },
+          {
+            "name": "shipping_labels",
+            "type": "ShippingLabelConnection",
+            "description": "Shipping labels for this shipping container. Example: [{tracking_number: \"1Z999AA10123456784\", carrier: \"ups\"}]",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          },
+          {
+            "name": "shipping_container_labels",
+            "type": "ShippingContainerLabelConnection",
+            "description": "Shipping container label associations, including the user and creation time.",
+            "args": [
+              {
+                "name": "sort",
+                "type": "String"
+              },
+              {
+                "name": "before",
+                "type": "String"
+              },
+              {
+                "name": "after",
+                "type": "String"
+              },
+              {
+                "name": "first",
+                "type": "Int"
+              },
+              {
+                "name": "last",
+                "type": "Int"
+              }
+            ]
+          },
+          {
+            "name": "note",
+            "type": "String",
+            "description": "Human-readable note for this shipping container. Example: \"Customer requested expedited handling.\""
+          },
+          {
+            "name": "needs_manifest",
+            "type": "Boolean",
+            "description": "True when this shipping container needs manifest; false otherwise. Example: true"
+          },
+          {
+            "name": "created_at",
+            "type": "ISODateTime",
+            "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "updated_at",
+            "type": "ISODateTime",
+            "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          },
+          {
+            "name": "shipped_at",
+            "type": "ISODateTime",
+            "description": "Shipped at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+          }
+        ]
+      },
+      {
+        "name": "PageInfo",
+        "kind": "object",
+        "fields": [
+          {
+            "name": "hasNextPage",
+            "type": "Boolean!",
+            "description": "When paginating forwards, are there more items?"
+          },
+          {
+            "name": "hasPreviousPage",
+            "type": "Boolean!",
+            "description": "When paginating backwards, are there more items?"
+          },
+          {
+            "name": "startCursor",
+            "type": "String",
+            "description": "When paginating backwards, the cursor to continue."
+          },
+          {
+            "name": "endCursor",
+            "type": "String",
+            "description": "When paginating forwards, the cursor to continue."
+          }
+        ],
+        "description": "The Relay compliant `PageInfo` type, containing data necessary to paginate this connection."
+      }
+    ],
+    "examples": [
+      {
+        "name": "minimal",
+        "document": "query ShippingContainers($first: Int) { shipping_containers { request_id complexity data(first: $first) { pageInfo { hasNextPage endCursor } edges { node { id account_id warehouse_id container_id carrier } } } } }",
+        "variables": {
+          "first": 10
+        }
+      }
+    ]
+  }
+}

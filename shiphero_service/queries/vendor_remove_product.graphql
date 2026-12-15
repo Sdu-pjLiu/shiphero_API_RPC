@@ -1,0 +1,6 @@
+mutation vendor_remove_product($data: RemoveProductFromVendorInput!) {
+  vendor_remove_product(data: $data) {
+    request_id
+    complexity
+  }
+}

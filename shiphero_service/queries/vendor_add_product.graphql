@@ -1,0 +1,6 @@
+mutation vendor_add_product($data: AddProductToVendorInput!) {
+  vendor_add_product(data: $data) {
+    request_id
+    complexity
+  }
+}

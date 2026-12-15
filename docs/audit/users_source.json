@@ -1,0 +1,271 @@
+{
+  "name": "users",
+  "definitions": [
+    {
+      "name": "users",
+      "kind": "query",
+      "args": [
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "If you are a 3PL you can specify one of your customer's account. Example: \"QWNjb3VudDoxMjM0\""
+        },
+        {
+          "name": "search",
+          "type": "String",
+          "description": "Text search on first name, last name, or email. Example: \"customer@example.com\""
+        },
+        {
+          "name": "default_warehouse_id",
+          "type": "String",
+          "description": "Only include users with this default warehouse id. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "is_active",
+          "type": "Boolean",
+          "description": "Only include users with this activation status. Example: true"
+        },
+        {
+          "name": "is_developer",
+          "type": "Boolean",
+          "description": "Filter users by developer status. Example: true"
+        },
+        {
+          "name": "analyze",
+          "type": "Boolean",
+          "description": "If true, the query will only be analyzed (cost estimated) without executing it. Example: true"
+        }
+      ],
+      "return_type": "UsersQueryResult",
+      "description": "Fetch users matching the supplied arguments. Example: {id: \"VXNlcnNRdWVyeVJlc3VsdDoxMjM0\"}"
+    },
+    {
+      "name": "UsersQueryResult",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "data",
+          "type": "UserConnection",
+          "description": "Paginated users returned by this query. Example: [{id: \"VXNlcjoxMjM0\"}]",
+          "args": [
+            {
+              "name": "sort",
+              "type": "String"
+            },
+            {
+              "name": "before",
+              "type": "String"
+            },
+            {
+              "name": "after",
+              "type": "String"
+            },
+            {
+              "name": "first",
+              "type": "Int"
+            },
+            {
+              "name": "last",
+              "type": "Int"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UserConnection",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "pageInfo",
+          "type": "PageInfo!",
+          "description": "Pagination data for this connection."
+        },
+        {
+          "name": "edges",
+          "type": "[UserEdge]!",
+          "description": "Contains the nodes in this connection."
+        }
+      ]
+    },
+    {
+      "name": "UserEdge",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "node",
+          "type": "User",
+          "description": "The item at the end of the edge"
+        },
+        {
+          "name": "cursor",
+          "type": "String!",
+          "description": "A cursor for use in pagination"
+        }
+      ],
+      "description": "A Relay edge containing a `User` and its cursor."
+    },
+    {
+      "name": "User",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this identifiable. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "legacy_id",
+          "type": "BigInt",
+          "description": "Numeric legacy ID for this identifiable; use only where legacy IDs are required. Example: 1234"
+        },
+        {
+          "name": "email",
+          "type": "String",
+          "description": "Email address for the contact. Example: \"customer@example.com\""
+        },
+        {
+          "name": "first_name",
+          "type": "String",
+          "description": "First name for the address or contact. Example: \"Ada\""
+        },
+        {
+          "name": "last_name",
+          "type": "String",
+          "description": "Last name for the address or contact. Example: \"Lovelace\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "last_login",
+          "type": "ISODateTime",
+          "description": "Stored last login timestamp as an ISO-8601 datetime, or null when none is stored. Users can set this value; it may be missing or stale. Example: \"2026-07-09T15:30:00\""
+        },
+        {
+          "name": "is_admin",
+          "type": "Boolean",
+          "description": "Whether this user is admin. Example: true"
+        },
+        {
+          "name": "profile_image",
+          "type": "String",
+          "description": "Profile image for this user. Example: \"default\""
+        },
+        {
+          "name": "default_picking_option",
+          "type": "String",
+          "description": "Default picking option for this user. Example: \"batch\""
+        },
+        {
+          "name": "position",
+          "type": "String",
+          "description": "Position for this user. Example: \"picker\""
+        },
+        {
+          "name": "hourly_rate",
+          "type": "Decimal",
+          "description": "Monetary amount as a decimal value in the record currency; not cents. Example: 19.99"
+        },
+        {
+          "name": "payroll_id",
+          "type": "String",
+          "description": "Public API payroll ID that identifies the related record. Example: \"UGF5cm9sbDoxMjM0\""
+        },
+        {
+          "name": "default_order_status",
+          "type": "String",
+          "description": "Current default order status; use the API status values returned by this field when filtering or updating. Example: \"pending\""
+        },
+        {
+          "name": "default_warehouse_id",
+          "type": "String",
+          "description": "Public API default warehouse ID that identifies the related record. Example: \"V2FyZWhvdXNlOjEyMzQ=\""
+        },
+        {
+          "name": "is_active",
+          "type": "Boolean",
+          "description": "Whether this user is active. Example: true"
+        },
+        {
+          "name": "is_developer",
+          "type": "Boolean",
+          "description": "Whether this user is developer. Example: true"
+        },
+        {
+          "name": "default_pick_order_tag",
+          "type": "String",
+          "description": "Default pick order tag for this user. Example: \"priority\""
+        },
+        {
+          "name": "account",
+          "type": "Account",
+          "description": "Account for this user. Example: {id: \"QWNjb3VudDoxMjM0\"}"
+        },
+        {
+          "name": "allowed_warehouses",
+          "type": "[Warehouse]",
+          "description": "List of allowed warehouses for this user. Example: [{id: \"V2FyZWhvdXNlOjEyMzQ=\", identifier: \"Primary Warehouse\"}]"
+        },
+        {
+          "name": "stores",
+          "type": "[Store]",
+          "description": "List of stores for this user. Example: [{id: \"U3RvcmU6MTIzNA==\"}]"
+        }
+      ]
+    },
+    {
+      "name": "PageInfo",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "hasNextPage",
+          "type": "Boolean!",
+          "description": "When paginating forwards, are there more items?"
+        },
+        {
+          "name": "hasPreviousPage",
+          "type": "Boolean!",
+          "description": "When paginating backwards, are there more items?"
+        },
+        {
+          "name": "startCursor",
+          "type": "String",
+          "description": "When paginating backwards, the cursor to continue."
+        },
+        {
+          "name": "endCursor",
+          "type": "String",
+          "description": "When paginating forwards, the cursor to continue."
+        }
+      ],
+      "description": "The Relay compliant `PageInfo` type, containing data necessary to paginate this connection."
+    }
+  ],
+  "examples": [
+    {
+      "name": "minimal",
+      "document": "query Users($first: Int) { users { request_id complexity data(first: $first) { pageInfo { hasNextPage endCursor } edges { node { id email first_name last_name created_at } } } } }",
+      "variables": {
+        "first": 10
+      }
+    }
+  ]
+}

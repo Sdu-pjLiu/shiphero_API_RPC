@@ -1,0 +1,25 @@
+query inventory_sync_items_status($id: String!, $status: String, $analyze: Boolean) {
+  inventory_sync_items_status(id: $id, status: $status, analyze: $analyze) {
+    request_id
+    complexity
+    data {
+      pageInfo { hasNextPage hasPreviousPage startCursor endCursor }
+      edges {
+        node {
+          id
+          row
+          sku
+          quantity
+          action
+          reason
+          location
+          status
+          error
+          created_at
+          updated_at
+        }
+        cursor
+      }
+    }
+  }
+}

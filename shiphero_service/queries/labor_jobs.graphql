@@ -1,0 +1,62 @@
+query labor_jobs(
+  $warehouse_id: String!,
+  $first: Int,
+  $cursor: String,
+  $analyze: Boolean
+) {
+  labor_jobs(
+    warehouse_id: $warehouse_id,
+    first: $first,
+    cursor: $cursor,
+    analyze: $analyze
+  ) {
+    request_id
+    complexity
+    data {
+      
+    
+      edges {
+        
+      
+        node {
+          
+        
+          id
+          type
+          name
+          activated
+          parent_job {
+            
+          
+            id
+            name
+            type
+            parent_job {
+              id name type
+            }
+          }
+          subjobs {
+            
+          
+            id
+            name
+            type
+            parent_job {
+              id name type
+            }
+          }
+          created_at
+          updated_at
+        }
+      }
+      page_info {
+        
+      
+        has_next_page
+        has_previous_page
+        start_cursor
+        end_cursor
+      }
+    }
+  }
+}

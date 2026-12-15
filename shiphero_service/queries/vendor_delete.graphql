@@ -1,0 +1,6 @@
+mutation vendor_delete($data: DeleteVendorInput!) {
+  vendor_delete(data: $data) {
+    request_id
+    complexity
+  }
+}

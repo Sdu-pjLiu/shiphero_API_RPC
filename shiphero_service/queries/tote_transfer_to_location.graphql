@@ -1,0 +1,11 @@
+mutation tote_transfer_to_location(
+  $data: TransferToteToLocationInput!
+) {
+  tote_transfer_to_location(
+    data: $data
+  ) {
+    request_id
+    complexity
+    ok
+  }
+}

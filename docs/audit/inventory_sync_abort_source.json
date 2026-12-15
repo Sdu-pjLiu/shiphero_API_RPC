@@ -1,0 +1,131 @@
+{
+  "name": "inventory_sync_abort",
+  "definitions": [
+    {
+      "name": "inventory_sync_abort",
+      "kind": "mutation",
+      "args": [
+        {
+          "name": "data",
+          "type": "AbortInventorySyncInput!"
+        }
+      ],
+      "return_type": "AbortInventorySyncOutput",
+      "description": "Cancels an inventory sync that is still pending or running."
+    },
+    {
+      "name": "AbortInventorySyncOutput",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "request_id",
+          "type": "String",
+          "description": "Public API request ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "complexity",
+          "type": "Int",
+          "description": "Complexity as a numeric value. Example: 100"
+        },
+        {
+          "name": "sync",
+          "type": "InventorySyncStatus",
+          "description": "Sync for this inventory sync. Example: {id: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\"}"
+        }
+      ]
+    },
+    {
+      "name": "InventorySyncStatus",
+      "kind": "object",
+      "fields": [
+        {
+          "name": "id",
+          "type": "String",
+          "description": "Public API ID for this inventory sync status. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "url",
+          "type": "String",
+          "description": "URL for the URL resource. Example: \"https://example.com/resource\""
+        },
+        {
+          "name": "user_id",
+          "type": "String",
+          "description": "Public API user ID that identifies the related record. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "account_id",
+          "type": "String",
+          "description": "Public API account ID that identifies the related record. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "warehouse_id",
+          "type": "String",
+          "description": "Public API warehouse ID. Use this when passing or filtering by a warehouse; warehouse fields are display values or nested objects. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "customer_account_id",
+          "type": "String",
+          "description": "3PL child/customer account ID this record belongs to; omit on inputs to use the authenticated account. Example: \"SW52ZW50b3J5U3luY1N0YXR1czoxMjM0\""
+        },
+        {
+          "name": "total_count",
+          "type": "Int",
+          "description": "Total count as a numeric value. Example: 100"
+        },
+        {
+          "name": "status",
+          "type": "String",
+          "description": "Current status; use the API status values returned by this field when filtering or updating. Example: \"pending\""
+        },
+        {
+          "name": "error",
+          "type": "String",
+          "description": "Error message returned when the operation cannot complete. Example: \"Customer requested expedited handling.\""
+        },
+        {
+          "name": "created_at",
+          "type": "ISODateTime",
+          "description": "Created at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "updated_at",
+          "type": "ISODateTime",
+          "description": "Updated at as an ISO-8601 datetime, returned in UTC unless otherwise noted. Example: \"2026-07-09T15:30:00Z\""
+        },
+        {
+          "name": "success_count",
+          "type": "Int",
+          "description": "Success count as a numeric value. Example: 2"
+        },
+        {
+          "name": "error_count",
+          "type": "Int",
+          "description": "Error count as a numeric value. Example: 2"
+        },
+        {
+          "name": "finished_count",
+          "type": "Int",
+          "description": "Finished count as a numeric value. Example: 2"
+        }
+      ]
+    },
+    {
+      "name": "AbortInventorySyncInput",
+      "kind": "input",
+      "input_fields": [
+        {
+          "name": "sync_id",
+          "type": "String!",
+          "description": "Public API sync ID that identifies the related record. Example: \"UmVjb3JkOjEyMzQ=\""
+        },
+        {
+          "name": "reason",
+          "type": "String",
+          "description": "Human-readable reason for this inventory sync. Example: \"Customer requested expedited handling.\""
+        }
+      ]
+    }
+  ],
+  "examples": []
+}

@@ -1,0 +1,12 @@
+mutation order_bulk_add_tags($data: BulkUpdateTagsInput!) {
+  order_bulk_add_tags(data: $data) {
+    request_id
+    complexity
+    errors { ...OperationErrorFields }
+  }
+}
+
+fragment OperationErrorFields on OperationError {
+  code
+  error
+}

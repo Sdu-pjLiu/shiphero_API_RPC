@@ -1,0 +1,32 @@
+# 按费用编号查询单条账单费用。
+query GetBillCharge(
+  $id: String!
+  $analyze: Boolean
+) {
+  bill_charge(id: $id, analyze: $analyze) {
+    request_id
+    complexity
+    data { ...BillChargeFields }
+  }
+}
+
+fragment BillChargeReferenceFields on BillChargeReference {
+  label
+  record_type
+  record_id
+}
+
+fragment BillChargeFields on BillCharge {
+  id
+  legacy_id
+  bill_id
+  category
+  type
+  label
+  description
+  quantity
+  rate
+  amount
+  occurred_at
+  charged_for { ...BillChargeReferenceFields }
+}
