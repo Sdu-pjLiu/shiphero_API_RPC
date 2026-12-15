@@ -1,0 +1,77 @@
+# 按账单编号查询账单、分类汇总和导出记录。
+query GetBill(
+  $id: String!
+  $analyze: Boolean
+) {
+  bill(id: $id, analyze: $analyze) {
+    request_id
+    complexity
+    data { ...BillFields }
+  }
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment FeeCategoryTotalFields on FeeCategoryTotal {
+  id
+  legacy_id
+  amount
+  label
+  category
+  quantity
+}
+
+fragment FeeCategoryTotalEdgeFields on FeeCategoryTotalEdge {
+  node { ...FeeCategoryTotalFields }
+  cursor
+}
+
+fragment FeeCategoryTotalPageFields on FeeCategoryTotalConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...FeeCategoryTotalEdgeFields }
+}
+
+fragment BillExportsFields on BillExports {
+  id
+  legacy_id
+  status
+  file_type
+  created_at
+  file_url
+}
+
+fragment BillExportsEdgeFields on BillExportsEdge {
+  node { ...BillExportsFields }
+  cursor
+}
+
+fragment BillExportsPageFields on BillExportsConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...BillExportsEdgeFields }
+}
+
+fragment BillingPeriodFields on BillingPeriod {
+  start
+  end
+}
+
+fragment BillFields on Bill {
+  id
+  legacy_id
+  status
+  customer_name
+  profile_name
+  created_at
+  due_date
+  amount
+  totals { ...FeeCategoryTotalPageFields }
+  bill_exports { ...BillExportsPageFields }
+  billing_period { ...BillingPeriodFields }
+  billing_frequency
+  out_of_date
+}

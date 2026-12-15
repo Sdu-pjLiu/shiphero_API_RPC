@@ -1,0 +1,51 @@
+# 按编号、客户、账单或日期查询一页临时费用。
+query ListAdHocCharges(
+  $ids: [String]
+  $bill_id: String
+  $customer_account_id: String
+  $date_from: Date
+  $date_to: Date
+  $sort: String
+  $before: String
+  $after: String
+  $first: Int
+  $last: Int
+  $analyze: Boolean
+) {
+  ad_hoc_charges(ids: $ids, bill_id: $bill_id, customer_account_id: $customer_account_id, date_from: $date_from, date_to: $date_to, analyze: $analyze) {
+    request_id
+    complexity
+    data(sort: $sort, before: $before, after: $after, first: $first, last: $last) { ...AdHocChargePageFields }
+  }
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment AdHocChargeFields on AdHocCharge {
+  id
+  legacy_id
+  name
+  description
+  occurred_at
+  labor_unit_id
+  unit_amount
+  rate
+  amount
+  customer_account_id
+  bill_id
+}
+
+fragment AdHocChargeEdgeFields on AdHocChargeEdge {
+  node { ...AdHocChargeFields }
+  cursor
+}
+
+fragment AdHocChargePageFields on AdHocChargeConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...AdHocChargeEdgeFields }
+}

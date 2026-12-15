@@ -1,0 +1,1659 @@
+syntax = "proto3";
+
+package shiphero_service_api.shiphero_service;
+
+import "google/protobuf/struct.proto";
+
+service ShipHeroRpcController {
+    rpc GetAccount(GetAccountRequest) returns (GetAccountResponse) {}
+    rpc GetBill(GetBillRequest) returns (GetBillResponse) {}
+    rpc GetBillCharge(GetBillChargeRequest) returns (GetBillChargeResponse) {}
+    rpc GetOrder(GetOrderRequest) returns (GetOrderResponse) {}
+    rpc ListAdHocCharges(ListAdHocChargesRequest) returns (ListAdHocChargesResponse) {}
+    rpc ListBillCharges(ListBillChargesRequest) returns (ListBillChargesResponse) {}
+    rpc ListOrders(ListOrdersRequest) returns (ListOrdersResponse) {}
+}
+
+message AccountCustomerEdgeResponse {
+    optional AccountCustomerResponse node = 1;
+    optional string cursor = 2;
+}
+
+message AccountCustomerPageResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated AccountCustomerEdgeResponse edges = 2;
+}
+
+message AccountCustomerResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string email = 3;
+    optional string username = 4;
+    optional string status = 5;
+}
+
+message AccountLotTrackingSettingsResponse {
+    optional bool is_active = 1;
+    optional string priority = 2;
+    optional int32 picking_disabled_period_in_days = 3;
+    optional bool verify_lot_when_packing = 4;
+    optional bool exclude_expired_quantity_from_available = 5;
+    optional string lots_about_to_expire_email = 6;
+}
+
+message AccountResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string email = 3;
+    optional string username = 4;
+    optional string status = 5;
+    optional bool dynamic_slotting = 6;
+    optional bool is_multi_warehouse = 7;
+    optional bool is_3pl = 8;
+    optional bool cycle_count_enabled = 9;
+    optional bool ship_backorders = 10;
+    optional WarehouseRelationshipResponse warehouse_relationship = 11;
+    optional AccountLotTrackingSettingsResponse lot_tracking_settings = 12;
+    optional AccountCustomerPageResponse customers = 13;
+    repeated AccountWarehouseResponse warehouses = 14;
+}
+
+message AccountWarehouseResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string identifier = 4;
+    optional bool dynamic_slotting = 5;
+    optional string company_name = 6;
+    optional string company_alias = 7;
+    optional bool active = 8;
+    optional string invoice_email = 9;
+    optional string invoice_note = 10;
+    optional string invoice_logo_url = 11;
+    optional string phone_number = 12;
+    optional string profile = 13;
+    optional string language = 14;
+    optional string manual_order_prefix = 15;
+    optional bool show_phone_on_invoice = 16;
+    optional bool only_pick_orders_with_required_ship_date_today_or_earlier = 17;
+    optional bool exclude_stock_from_available_to_sell = 18;
+    optional WarehouseAddressResponse address = 19;
+    optional WarehouseAddressResponse return_address = 20;
+    optional WarehouseAddressResponse invoice_address = 21;
+    optional WarehouseAddressResponse label_address = 22;
+}
+
+message AdHocChargeEdgeResponse {
+    optional AdHocChargeResponse node = 1;
+    optional string cursor = 2;
+}
+
+message AdHocChargePageResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated AdHocChargeEdgeResponse edges = 2;
+}
+
+message AdHocChargeResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string name = 3;
+    optional string description = 4;
+    optional string occurred_at = 5;
+    optional string labor_unit_id = 6;
+    optional string unit_amount = 7;
+    optional string rate = 8;
+    optional string amount = 9;
+    optional string customer_account_id = 10;
+    optional string bill_id = 11;
+}
+
+message AddressResponse {
+    optional string name = 1;
+    optional string address1 = 2;
+    optional string address2 = 3;
+    optional string city = 4;
+    optional string state = 5;
+    optional string country = 6;
+    optional string zip = 7;
+    optional string phone = 8;
+}
+
+message AssemblyComponentResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string sku = 4;
+    optional int32 quantity = 5;
+}
+
+message AuthorizationResponse {
+    optional string transaction_id = 1;
+    optional string authorized_amount = 2;
+    optional string postauthed_amount = 3;
+    optional string refunded_amount = 4;
+    optional string card_type = 5;
+    optional string date = 6;
+}
+
+message BillChargeEdgeResponse {
+    optional BillChargeResponse node = 1;
+    optional string cursor = 2;
+}
+
+message BillChargePageResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated BillChargeEdgeResponse edges = 2;
+}
+
+message BillChargeReferenceResponse {
+    optional string label = 1;
+    optional string record_type = 2;
+    optional string record_id = 3;
+}
+
+message BillChargeResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string bill_id = 3;
+    optional string category = 4;
+    optional string type = 5;
+    optional string label = 6;
+    optional string description = 7;
+    optional string quantity = 8;
+    optional string rate = 9;
+    optional string amount = 10;
+    optional string occurred_at = 11;
+    optional BillChargeReferenceResponse charged_for = 12;
+}
+
+message BillExportsEdgeResponse {
+    optional BillExportsResponse node = 1;
+    optional string cursor = 2;
+}
+
+message BillExportsPageResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated BillExportsEdgeResponse edges = 2;
+}
+
+message BillExportsResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string status = 3;
+    optional string file_type = 4;
+    optional string created_at = 5;
+    optional string file_url = 6;
+}
+
+message BillResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string status = 3;
+    optional string customer_name = 4;
+    optional string profile_name = 5;
+    optional string created_at = 6;
+    optional string due_date = 7;
+    optional string amount = 8;
+    optional FeeCategoryTotalPageResponse totals = 9;
+    optional BillExportsPageResponse bill_exports = 10;
+    optional BillingPeriodResponse billing_period = 11;
+    optional string billing_frequency = 12;
+    optional bool out_of_date = 13;
+}
+
+message BillingPeriodResponse {
+    optional string start = 1;
+    optional string end = 2;
+}
+
+message CaseResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string case_barcode = 3;
+    optional int32 case_quantity = 4;
+}
+
+message DangerousGoodsCodeResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string name = 3;
+}
+
+message DimensionsResponse {
+    optional string weight = 1;
+    optional string height = 2;
+    optional string width = 3;
+    optional string length = 4;
+}
+
+message FbaInventoryResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional int32 quantity = 3;
+    optional string marketplace_id = 4;
+    optional string merchant_id = 5;
+}
+
+message FeeCategoryTotalEdgeResponse {
+    optional FeeCategoryTotalResponse node = 1;
+    optional string cursor = 2;
+}
+
+message FeeCategoryTotalPageResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated FeeCategoryTotalEdgeResponse edges = 2;
+}
+
+message FeeCategoryTotalResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string amount = 3;
+    optional string label = 4;
+    optional string category = 5;
+    optional int32 quantity = 6;
+}
+
+message GetAccountPayloadResponse {
+    optional GetAccountResultResponse account = 1;
+}
+
+message GetAccountRequest {
+    optional bool analyze = 1;
+}
+
+message GetAccountResponse {
+    optional int32 code = 1;
+    optional string msg = 2;
+    optional string request_id = 3;
+    optional GetAccountPayloadResponse data = 4;
+}
+
+message GetAccountResultResponse {
+    optional string request_id = 1;
+    optional int32 complexity = 2;
+    optional AccountResponse data = 3;
+}
+
+message GetBillChargePayloadResponse {
+    optional GetBillChargeResultResponse bill_charge = 1;
+}
+
+message GetBillChargeRequest {
+    optional string id = 1;
+    optional bool analyze = 2;
+}
+
+message GetBillChargeResponse {
+    optional int32 code = 1;
+    optional string msg = 2;
+    optional string request_id = 3;
+    optional GetBillChargePayloadResponse data = 4;
+}
+
+message GetBillChargeResultResponse {
+    optional string request_id = 1;
+    optional int32 complexity = 2;
+    optional BillChargeResponse data = 3;
+}
+
+message GetBillPayloadResponse {
+    optional GetBillResultResponse bill = 1;
+}
+
+message GetBillRequest {
+    optional string id = 1;
+    optional bool analyze = 2;
+}
+
+message GetBillResponse {
+    optional int32 code = 1;
+    optional string msg = 2;
+    optional string request_id = 3;
+    optional GetBillPayloadResponse data = 4;
+}
+
+message GetBillResultResponse {
+    optional string request_id = 1;
+    optional int32 complexity = 2;
+    optional BillResponse data = 3;
+}
+
+message GetOrderPayloadResponse {
+    optional GetOrderResultResponse order = 1;
+}
+
+message GetOrderRequest {
+    optional string id = 1;
+    optional bool analyze = 2;
+}
+
+message GetOrderResponse {
+    optional int32 code = 1;
+    optional string msg = 2;
+    optional string request_id = 3;
+    optional GetOrderPayloadResponse data = 4;
+}
+
+message GetOrderResultResponse {
+    optional string request_id = 1;
+    optional int32 complexity = 2;
+    optional OrderResponse data = 3;
+}
+
+message ItemLocationConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated ItemLocationEdgeResponse edges = 2;
+}
+
+message ItemLocationEdgeResponse {
+    optional ItemLocationResponse node = 1;
+    optional string cursor = 2;
+}
+
+message ItemLocationResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string warehouse_id = 4;
+    optional string location_id = 5;
+    optional string sku = 6;
+    optional int32 quantity = 7;
+    optional int32 loose_quantity = 8;
+    optional int32 allocated_quantity = 9;
+    optional string created_at = 10;
+    optional string updated_at = 11;
+    optional LocationResponse location = 12;
+    optional LocationTypeResponse location_type = 13;
+    optional LotResponse expiration_lot = 14;
+    optional LicensePlateNumberConnectionResponse lpns = 15;
+    optional ProductRefResponse product = 16;
+    optional WarehouseProductRefResponse warehouse_product = 17;
+}
+
+message KitComponentResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string sku = 4;
+    optional int32 quantity = 5;
+    optional ProductRefResponse product = 6;
+}
+
+message LabelResourceResponse {
+    optional string pdf_location = 1;
+    optional string paper_pdf_location = 2;
+    optional string thermal_pdf_location = 3;
+    optional string image_location = 4;
+}
+
+message LastMileLabelResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string shipping_carrier = 3;
+    optional string shipping_method = 4;
+    optional string tracking_number = 5;
+    optional string tracking_url = 6;
+}
+
+message LicensePlateNumberConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated LicensePlateNumberEdgeResponse edges = 2;
+}
+
+message LicensePlateNumberEdgeResponse {
+    optional LicensePlateNumberResponse node = 1;
+    optional string cursor = 2;
+}
+
+message LicensePlateNumberResponse {
+    optional string container_type = 1;
+    optional string status = 2;
+    optional string lpn_id = 3;
+    optional string sku = 4;
+    optional int32 units = 5;
+    optional OrderRefResponse order = 6;
+}
+
+message LineItemQuerySpecConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated LineItemQuerySpecEdgeResponse edges = 2;
+    optional int32 total_count = 3;
+}
+
+message LineItemQuerySpecEdgeResponse {
+    optional LineItemResponse node = 1;
+    optional string cursor = 2;
+}
+
+message LineItemRefResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string sku = 3;
+    optional string partner_line_item_id = 4;
+    optional string product_id = 5;
+    optional int32 quantity = 6;
+    optional string price = 7;
+    optional string product_name = 8;
+    optional string option_title = 9;
+    optional string fulfillment_status = 10;
+    optional int32 quantity_pending_fulfillment = 11;
+    optional int32 quantity_shipped = 12;
+    optional string warehouse = 13;
+    optional int32 quantity_allocated = 14;
+    optional int32 backorder_quantity = 15;
+    optional google.protobuf.Value custom_options = 16;
+    optional string custom_barcode = 17;
+    optional bool eligible_for_return = 18;
+    optional string customs_value = 19;
+    optional string warehouse_id = 20;
+    optional string locked_to_warehouse_id = 21;
+    optional string subtotal = 22;
+    optional string barcode = 23;
+    optional string created_at = 24;
+    optional string updated_at = 25;
+    optional string order_id = 26;
+    optional string promotion_discount = 27;
+}
+
+message LineItemResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string sku = 3;
+    optional string partner_line_item_id = 4;
+    optional string product_id = 5;
+    optional int32 quantity = 6;
+    optional string price = 7;
+    optional string product_name = 8;
+    optional string option_title = 9;
+    optional string fulfillment_status = 10;
+    optional int32 quantity_pending_fulfillment = 11;
+    optional int32 quantity_shipped = 12;
+    optional string warehouse = 13;
+    optional int32 quantity_allocated = 14;
+    optional int32 backorder_quantity = 15;
+    optional google.protobuf.Value custom_options = 16;
+    optional string custom_barcode = 17;
+    optional bool eligible_for_return = 18;
+    optional string customs_value = 19;
+    optional string warehouse_id = 20;
+    optional string locked_to_warehouse_id = 21;
+    optional string subtotal = 22;
+    optional string barcode = 23;
+    optional string created_at = 24;
+    optional string updated_at = 25;
+    optional string order_id = 26;
+    repeated ShippedLineItemLotResponse shipped_line_item_lots = 27;
+    repeated LineItemSerialNumberResponse serial_numbers = 28;
+    optional string promotion_discount = 29;
+    optional ProductResponse product = 30;
+    optional DangerousGoodsCodeResponse dangerous_goods_code = 31;
+    repeated TotePickResponse tote_picks = 32;
+}
+
+message LineItemSerialNumberResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string sku = 3;
+    optional string line_item_id = 4;
+    optional string serial_number = 5;
+    optional bool scanned = 6;
+    optional string created_at = 7;
+    optional string updated_at = 8;
+}
+
+message ListAdHocChargesPayloadResponse {
+    optional ListAdHocChargesResultResponse ad_hoc_charges = 1;
+}
+
+message ListAdHocChargesRequest {
+    repeated string ids = 1;
+    optional string bill_id = 2;
+    optional string customer_account_id = 3;
+    optional string date_from = 4;
+    optional string date_to = 5;
+    optional string sort = 6;
+    optional string before = 7;
+    optional string after = 8;
+    optional int32 first = 9;
+    optional int32 last = 10;
+    optional bool analyze = 11;
+}
+
+message ListAdHocChargesResponse {
+    optional int32 code = 1;
+    optional string msg = 2;
+    optional string request_id = 3;
+    optional ListAdHocChargesPayloadResponse data = 4;
+}
+
+message ListAdHocChargesResultResponse {
+    optional string request_id = 1;
+    optional int32 complexity = 2;
+    optional AdHocChargePageResponse data = 3;
+}
+
+message ListBillChargesPayloadResponse {
+    optional ListBillChargesResultResponse bill_charges = 1;
+}
+
+message ListBillChargesRequest {
+    optional string bill_id = 1;
+    optional string sort = 2;
+    optional string before = 3;
+    optional string after = 4;
+    optional int32 first = 5;
+    optional int32 last = 6;
+    optional bool analyze = 7;
+}
+
+message ListBillChargesResponse {
+    optional int32 code = 1;
+    optional string msg = 2;
+    optional string request_id = 3;
+    optional ListBillChargesPayloadResponse data = 4;
+}
+
+message ListBillChargesResultResponse {
+    optional string request_id = 1;
+    optional int32 complexity = 2;
+    optional BillChargePageResponse data = 3;
+}
+
+message ListOrdersPayloadResponse {
+    optional ListOrdersResultResponse orders = 1;
+}
+
+message ListOrdersRequest {
+    repeated string ids = 1;
+    optional string shop_name = 2;
+    optional string partner_order_id = 3;
+    optional string order_number = 4;
+    optional string warehouse_id = 5;
+    optional string allocated_warehouse_id = 6;
+    optional string fulfillment_status = 7;
+    optional string sku = 8;
+    optional string email = 9;
+    optional string customer_account_id = 10;
+    optional string profile = 11;
+    optional string tag = 12;
+    repeated string fulfillment_status_not_in = 13;
+    optional string updated_from = 14;
+    optional string updated_to = 15;
+    optional string order_date_from = 16;
+    optional string order_date_to = 17;
+    optional string created_from = 18;
+    optional string created_to = 19;
+    optional string required_ship_date_from = 20;
+    optional string required_ship_date_to = 21;
+    optional string allocated_from = 22;
+    optional string allocated_to = 23;
+    optional bool has_hold = 24;
+    optional bool operator_hold = 25;
+    optional bool address_hold = 26;
+    optional bool payment_hold = 27;
+    optional bool fraud_hold = 28;
+    optional bool ready_to_ship = 29;
+    optional bool has_backorder = 30;
+    optional bool is_wholesale_order = 31;
+    optional bool pause_shipping = 32;
+    optional bool analyze = 33;
+}
+
+message ListOrdersResponse {
+    optional int32 code = 1;
+    optional string msg = 2;
+    optional string request_id = 3;
+    optional ListOrdersPayloadResponse data = 4;
+}
+
+message ListOrdersResultResponse {
+    optional string request_id = 1;
+    optional int32 complexity = 2;
+    optional OrderPageResponse data = 3;
+}
+
+message LocationConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated LocationEdgeResponse edges = 2;
+}
+
+message LocationEdgeResponse {
+    optional LocationRefResponse node = 1;
+    optional string cursor = 2;
+}
+
+message LocationRefResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string warehouse_id = 4;
+    optional string name = 5;
+    optional string zone = 6;
+    optional bool pickable = 7;
+    optional bool sellable = 8;
+    optional bool is_hospital = 9;
+    optional bool staging = 10;
+    optional bool is_cart = 11;
+    optional int32 pick_priority = 12;
+    optional string length = 13;
+    optional string width = 14;
+    optional string height = 15;
+    optional string max_weight = 16;
+    optional string temperature = 17;
+    optional string last_counted = 18;
+    optional string created_at = 19;
+}
+
+message LocationResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string warehouse_id = 4;
+    optional LocationTypeResponse type = 5;
+    optional string name = 6;
+    optional string zone = 7;
+    optional bool pickable = 8;
+    optional bool sellable = 9;
+    optional bool is_hospital = 10;
+    optional bool staging = 11;
+    optional bool is_cart = 12;
+    optional int32 pick_priority = 13;
+    optional DimensionsResponse dimensions = 14;
+    optional string length = 15;
+    optional string width = 16;
+    optional string height = 17;
+    optional string max_weight = 18;
+    optional string temperature = 19;
+    optional ProductConnectionResponse products = 20;
+    optional string last_counted = 21;
+    optional string created_at = 22;
+    optional LotConnectionResponse expiration_lots = 23;
+}
+
+message LocationTypeResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string name = 4;
+    optional string daily_storage_cost = 5;
+    optional string category = 6;
+    optional bool is_lpn_allowed = 7;
+}
+
+message LotConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated LotEdgeResponse edges = 2;
+}
+
+message LotEdgeResponse {
+    optional LotResponse node = 1;
+    optional string cursor = 2;
+}
+
+message LotResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string po_id = 4;
+    optional string name = 5;
+    optional string sku = 6;
+    optional string created_at = 7;
+    optional string updated_at = 8;
+    optional string expires_at = 9;
+    optional string received_at = 10;
+    optional bool is_active = 11;
+    optional LocationConnectionResponse locations = 12;
+    optional PurchaseOrderConnectionResponse purchase_orders = 13;
+}
+
+message MergedOrderResponse {
+    optional string order_id = 1;
+    optional bool is_master = 2;
+}
+
+message OrderAddressResponse {
+    optional string first_name = 1;
+    optional string last_name = 2;
+    optional string company = 3;
+    optional string address1 = 4;
+    optional string address2 = 5;
+    optional string city = 6;
+    optional string state = 7;
+    optional string state_code = 8;
+    optional string zip = 9;
+    optional string country = 10;
+    optional string country_code = 11;
+    optional string email = 12;
+    optional string phone = 13;
+}
+
+message OrderAttachmentQuerySpecConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated OrderAttachmentQuerySpecEdgeResponse edges = 2;
+    optional int32 total_count = 3;
+}
+
+message OrderAttachmentQuerySpecEdgeResponse {
+    optional OrderAttachmentResponse node = 1;
+    optional string cursor = 2;
+}
+
+message OrderAttachmentResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string order_id = 3;
+    optional string account_id = 4;
+    optional string description = 5;
+    optional string url = 6;
+    optional string filename = 7;
+    optional string file_type = 8;
+    optional int32 file_size = 9;
+    optional string created_at = 10;
+}
+
+message OrderHistoryResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string order_id = 3;
+    optional string user_id = 4;
+    optional string account_id = 5;
+    optional string username = 6;
+    optional string order_number = 7;
+    optional string information = 8;
+    optional string created_at = 9;
+    optional OrderRefResponse order = 10;
+}
+
+message OrderHoldsResponse {
+    optional bool fraud_hold = 1;
+    optional bool address_hold = 2;
+    optional bool shipping_method_hold = 3;
+    optional bool operator_hold = 4;
+    optional bool payment_hold = 5;
+    optional bool client_hold = 6;
+}
+
+message OrderLineItemAllocationResponse {
+    optional string order_id = 1;
+    optional string warehouse_id = 2;
+    optional string allocated_at = 3;
+    optional string line_item_id = 4;
+    optional string sku = 5;
+    optional int32 quantity_allocated = 6;
+    optional bool is_kit_component = 7;
+    optional string allocation_reference = 8;
+}
+
+message OrderPageEdgeResponse {
+    optional OrderResponse node = 1;
+    optional string cursor = 2;
+}
+
+message OrderPageResponse {
+    optional int32 total_count = 1;
+    optional PageInfoResponse pageInfo = 2;
+    repeated OrderPageEdgeResponse edges = 3;
+}
+
+message OrderRefResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string order_number = 3;
+    optional string partner_order_id = 4;
+    optional string shop_name = 5;
+    optional string fulfillment_status = 6;
+    optional string order_date = 7;
+    optional string total_tax = 8;
+    optional string subtotal = 9;
+    optional string total_discounts = 10;
+    optional string total_price = 11;
+    optional string box_name = 12;
+    optional bool ready_to_ship = 13;
+    optional bool auto_print_return_label = 14;
+    optional string custom_invoice_url = 15;
+    optional string account_id = 16;
+    optional string updated_at = 17;
+    optional string created_at = 18;
+    optional string email = 19;
+    optional string profile = 20;
+    optional string gift_note = 21;
+    optional string packing_note = 22;
+    optional string required_ship_date = 23;
+    repeated string tags = 24;
+    optional bool flagged = 25;
+    optional bool saturday_delivery = 26;
+    optional bool ignore_address_validation_errors = 27;
+    optional bool skip_address_validation = 28;
+    optional bool priority_flag = 29;
+    optional int32 allocation_priority = 30;
+    optional string source = 31;
+    optional bool gift_invoice = 32;
+    optional bool allow_partial = 33;
+    optional bool require_signature = 34;
+    optional bool adult_signature_required = 35;
+    optional bool alcohol = 36;
+    optional string expected_weight_in_oz = 37;
+    optional bool insurance = 38;
+    optional string insurance_amount = 39;
+    optional string currency = 40;
+    optional bool has_dry_ice = 41;
+    optional bool allow_split = 42;
+    optional string hold_until_date = 43;
+    optional string incoterms = 44;
+    optional string tax_id = 45;
+    optional string tax_type = 46;
+    optional string dry_ice_weight_in_lbs = 47;
+    optional string ftr_exemption = 48;
+    optional string ftr_exemption_value = 49;
+    optional bool address_is_business = 50;
+    optional bool tote_qa = 51;
+    optional bool do_not_print_invoice = 52;
+    optional bool ignore_payment_capture_errors = 53;
+    optional string service_point_id = 54;
+    optional string partner_source_name = 55;
+}
+
+message OrderResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string order_number = 3;
+    optional string partner_order_id = 4;
+    optional string shop_name = 5;
+    optional string fulfillment_status = 6;
+    optional string order_date = 7;
+    optional string total_tax = 8;
+    optional string subtotal = 9;
+    optional string total_discounts = 10;
+    optional string total_price = 11;
+    optional string box_name = 12;
+    optional bool ready_to_ship = 13;
+    optional bool auto_print_return_label = 14;
+    optional string custom_invoice_url = 15;
+    optional string account_id = 16;
+    optional string updated_at = 17;
+    optional string created_at = 18;
+    optional string email = 19;
+    optional string profile = 20;
+    optional string gift_note = 21;
+    optional string packing_note = 22;
+    optional string required_ship_date = 23;
+    optional ShippingLinesResponse shipping_lines = 24;
+    optional OrderAddressResponse shipping_address = 25;
+    optional OrderAddressResponse billing_address = 26;
+    repeated string tags = 27;
+    optional LineItemQuerySpecConnectionResponse line_items = 28;
+    repeated AuthorizationResponse authorizations = 29;
+    optional OrderHoldsResponse holds = 30;
+    repeated ShipmentResponse shipments = 31;
+    repeated ReturnResponse returns = 32;
+    repeated RMALabelResponse rma_labels = 33;
+    optional bool flagged = 34;
+    optional bool saturday_delivery = 35;
+    optional bool ignore_address_validation_errors = 36;
+    optional bool skip_address_validation = 37;
+    optional bool priority_flag = 38;
+    optional int32 allocation_priority = 39;
+    repeated OrderWarehouseAllocationResponse allocations = 40;
+    optional string source = 41;
+    optional OrderThirdPartyShipperResponse third_party_shipper = 42;
+    optional bool gift_invoice = 43;
+    optional bool allow_partial = 44;
+    optional bool require_signature = 45;
+    optional bool adult_signature_required = 46;
+    optional bool alcohol = 47;
+    optional string expected_weight_in_oz = 48;
+    optional bool insurance = 49;
+    optional string insurance_amount = 50;
+    optional string currency = 51;
+    optional bool has_dry_ice = 52;
+    optional bool allow_split = 53;
+    optional string hold_until_date = 54;
+    optional string incoterms = 55;
+    optional string tax_id = 56;
+    optional string tax_type = 57;
+    optional string dry_ice_weight_in_lbs = 58;
+    optional string ftr_exemption = 59;
+    optional string ftr_exemption_value = 60;
+    optional bool address_is_business = 61;
+    optional bool tote_qa = 62;
+    optional bool do_not_print_invoice = 63;
+    optional bool ignore_payment_capture_errors = 64;
+    optional string service_point_id = 65;
+    optional string partner_source_name = 66;
+    repeated OrderHistoryResponse order_history = 67;
+    repeated MergedOrderResponse merged_orders = 68;
+    optional OrderAttachmentQuerySpecConnectionResponse attachments = 69;
+    optional WholesaleOrderResponse wholesale_order = 70;
+}
+
+message OrderThirdPartyShipperResponse {
+    optional string account_number = 1;
+    optional string zip = 2;
+    optional string country = 3;
+}
+
+message OrderWarehouseAllocationResponse {
+    optional string order_id = 1;
+    optional string warehouse_id = 2;
+    optional string allocated_at = 3;
+    optional string allocation_reference = 4;
+    optional bool ready_to_ship = 5;
+    repeated OrderLineItemAllocationResponse line_items = 6;
+    optional bool is_locked = 7;
+}
+
+message PageInfoResponse {
+    optional bool hasNextPage = 1;
+    optional bool hasPreviousPage = 2;
+    optional string startCursor = 3;
+    optional string endCursor = 4;
+}
+
+message ProductConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated ProductEdgeResponse edges = 2;
+}
+
+message ProductEdgeResponse {
+    optional ProductRefResponse node = 1;
+    optional string cursor = 2;
+}
+
+message ProductImageResponse {
+    optional string src = 1;
+    optional int32 position = 2;
+}
+
+message ProductRefResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string name = 4;
+    optional string sku = 5;
+    optional string price = 6;
+    optional string value = 7;
+    optional string value_currency = 8;
+    optional string barcode = 9;
+    optional string country_of_manufacture = 10;
+    optional string tariff_code = 11;
+    optional bool kit = 12;
+    optional bool kit_build = 13;
+    optional bool no_air = 14;
+    optional bool final_sale = 15;
+    optional string product_profile_id = 16;
+    optional string customs_value = 17;
+    optional string customs_description = 18;
+    optional bool not_owned = 19;
+    optional bool dropship = 20;
+    optional bool needs_serial_number = 21;
+    optional string thumbnail = 22;
+    optional string large_thumbnail = 23;
+    optional string created_at = 24;
+    optional string updated_at = 25;
+    optional string product_note = 26;
+    optional bool virtual = 27;
+    optional bool ignore_on_invoice = 28;
+    optional bool ignore_on_customs = 29;
+    optional bool active = 30;
+    optional bool needs_lot_tracking = 31;
+    optional bool is_assembly = 32;
+    optional string packer_note = 33;
+    optional string size = 34;
+    optional string style = 35;
+    optional string merchant_product_id = 36;
+    optional string non_standard_manufacturer_product_id = 37;
+    optional string standard_manufacturer_product_id = 38;
+    optional string vendor_part_number = 39;
+    optional string consumer_package_code = 40;
+    optional string buyer_part_number = 41;
+    optional string buyer_style_number = 42;
+    optional bool auto_pack = 43;
+    optional bool must_ship_alone = 44;
+    repeated string tags = 45;
+}
+
+message ProductResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string name = 4;
+    optional string sku = 5;
+    optional string price = 6;
+    optional string value = 7;
+    optional string value_currency = 8;
+    optional string barcode = 9;
+    optional string country_of_manufacture = 10;
+    optional DimensionsResponse dimensions = 11;
+    optional string tariff_code = 12;
+    optional bool kit = 13;
+    optional bool kit_build = 14;
+    optional bool no_air = 15;
+    optional DangerousGoodsCodeResponse dangerous_goods_code = 16;
+    optional bool final_sale = 17;
+    optional string product_profile_id = 18;
+    optional string customs_value = 19;
+    optional string customs_description = 20;
+    optional bool not_owned = 21;
+    optional bool dropship = 22;
+    optional bool needs_serial_number = 23;
+    optional string thumbnail = 24;
+    optional string large_thumbnail = 25;
+    optional string created_at = 26;
+    optional string updated_at = 27;
+    optional string product_note = 28;
+    optional bool virtual = 29;
+    optional bool ignore_on_invoice = 30;
+    optional bool ignore_on_customs = 31;
+    optional bool active = 32;
+    optional bool needs_lot_tracking = 33;
+    optional bool is_assembly = 34;
+    optional string packer_note = 35;
+    optional string size = 36;
+    optional string style = 37;
+    optional string merchant_product_id = 38;
+    optional string non_standard_manufacturer_product_id = 39;
+    optional string standard_manufacturer_product_id = 40;
+    optional string vendor_part_number = 41;
+    optional string consumer_package_code = 42;
+    optional string buyer_part_number = 43;
+    optional string buyer_style_number = 44;
+    optional bool auto_pack = 45;
+    optional bool must_ship_alone = 46;
+    repeated WarehouseProductResponse warehouse_products = 47;
+    repeated FbaInventoryResponse fba_inventory = 48;
+    repeated ProductImageResponse images = 49;
+    repeated string tags = 50;
+    repeated ProductVendorResponse vendors = 51;
+    repeated ProductRefResponse components = 52;
+    repeated KitComponentResponse kit_components = 53;
+    repeated AssemblyComponentResponse assembly_components = 54;
+    repeated CaseResponse cases = 55;
+}
+
+message ProductVendorResponse {
+    optional string vendor_id = 1;
+    optional string vendor_sku = 2;
+    optional string price = 3;
+}
+
+message PurchaseOrderConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated PurchaseOrderEdgeResponse edges = 2;
+}
+
+message PurchaseOrderEdgeResponse {
+    optional PurchaseOrderResponse node = 1;
+    optional string cursor = 2;
+}
+
+message PurchaseOrderResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string po_number = 3;
+    optional string account_id = 4;
+    optional string warehouse_id = 5;
+    optional string vendor_id = 6;
+    optional string created_at = 7;
+    optional string po_date = 8;
+    optional string date_closed = 9;
+    optional string arrived_at = 10;
+    optional string packing_note = 11;
+    optional string fulfillment_status = 12;
+    optional string po_note = 13;
+    optional string description = 14;
+    optional string partner_order_number = 15;
+    optional string subtotal = 16;
+    optional string discount = 17;
+    optional string total_price = 18;
+    optional string tax = 19;
+    optional string shipping_method = 20;
+    optional string shipping_carrier = 21;
+    optional string shipping_name = 22;
+    optional string shipping_price = 23;
+    optional string tracking_number = 24;
+    optional string pdf = 25;
+    optional string images = 26;
+    optional string payment_method = 27;
+    optional string payment_due_by = 28;
+    optional string payment_note = 29;
+    optional string locking = 30;
+    optional string locked_by_user_id = 31;
+    optional string origin_of_shipment = 32;
+    optional string ship_date = 33;
+}
+
+message RMALabelResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string order_id = 4;
+    optional string rma_id = 5;
+    optional string shipment_id = 6;
+    optional string shipping_name = 7;
+    optional string tracking_number = 8;
+    optional string status = 9;
+    optional string carrier = 10;
+    optional string shipping_method = 11;
+    optional string cost = 12;
+    optional string box_code = 13;
+    optional DimensionsResponse dimensions = 14;
+    optional AddressResponse address = 15;
+    optional string paper_pdf_location = 16;
+    optional string thermal_pdf_location = 17;
+    optional string pdf_location = 18;
+    optional string image_location = 19;
+    optional bool delivered = 20;
+    optional bool picked_up = 21;
+    optional bool refunded = 22;
+    optional bool needs_refund = 23;
+    optional string profile = 24;
+    optional string full_size_to_print = 25;
+    optional string partner_fulfillment_id = 26;
+    optional string created_at = 27;
+    optional string updated_at = 28;
+}
+
+message RMALabelTypeResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string tracking_number = 3;
+    optional string status = 4;
+    optional string created_date = 5;
+    optional string carrier = 6;
+    optional string shipping_method = 7;
+    optional string cost = 8;
+    optional DimensionsResponse dimensions = 9;
+    optional float length = 10;
+    optional float width = 11;
+    optional float height = 12;
+    optional float weight = 13;
+    optional string to_name = 14;
+    optional string address1 = 15;
+    optional string address2 = 16;
+    optional string address_city = 17;
+    optional string address_state = 18;
+    optional string address_zip = 19;
+    optional string address_country = 20;
+    optional string pdf_location = 21;
+}
+
+message ReturnAttachmentResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string user_id = 4;
+    optional string return_id = 5;
+    optional string return_item_id = 6;
+    optional string url = 7;
+    optional string filename = 8;
+    optional string file_type = 9;
+    optional string description = 10;
+    optional string created_at = 11;
+}
+
+message ReturnExchangeItemResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string return_item_id = 3;
+    optional string sku = 4;
+    optional int32 quantity = 5;
+}
+
+message ReturnExchangeResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string exchange_order_id = 3;
+    optional string return_id = 4;
+    optional string account_id = 5;
+    optional OrderRefResponse exchange_order = 6;
+    repeated ReturnExchangeItemResponse exchange_items = 7;
+    optional ReturnRefResponse original_return = 8;
+}
+
+message ReturnHistoryResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string return_id = 3;
+    optional string account_id = 4;
+    optional string user_id = 5;
+    optional string created_at = 6;
+    optional string body = 7;
+}
+
+message ReturnLineItemResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string line_item_id = 4;
+    optional string warehouse_id = 5;
+    optional string product_id = 6;
+    optional string return_id = 7;
+    optional int32 quantity = 8;
+    optional int32 quantity_received = 9;
+    optional int32 restock = 10;
+    optional string condition = 11;
+    optional bool is_component = 12;
+    optional string type = 13;
+    optional string reason = 14;
+    optional string created_at = 15;
+    optional string updated_at = 16;
+    optional LineItemResponse line_item = 17;
+    optional ProductResponse product = 18;
+    optional WarehouseResponse warehouse = 19;
+}
+
+message ReturnRefResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string order_id = 4;
+    optional string partner_id = 5;
+    optional string reason = 6;
+    optional string status = 7;
+    optional string label_type = 8;
+    optional string label_cost = 9;
+    optional string cost_to_customer = 10;
+    optional string shipping_carrier = 11;
+    optional string shipping_method = 12;
+    optional int32 total_items_expected = 13;
+    optional int32 total_items_received = 14;
+    optional int32 total_items_restocked = 15;
+    optional string created_at = 16;
+    optional bool display_issue_refund = 17;
+}
+
+message ReturnResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string order_id = 4;
+    optional string partner_id = 5;
+    optional string reason = 6;
+    optional string status = 7;
+    optional string label_type = 8;
+    optional string label_cost = 9;
+    repeated RMALabelTypeResponse labels = 10;
+    optional string cost_to_customer = 11;
+    optional string shipping_carrier = 12;
+    optional string shipping_method = 13;
+    optional DimensionsResponse dimensions = 14;
+    optional AddressResponse address = 15;
+    repeated ReturnLineItemResponse line_items = 16;
+    optional int32 total_items_expected = 17;
+    optional int32 total_items_received = 18;
+    optional int32 total_items_restocked = 19;
+    optional string created_at = 20;
+    optional bool display_issue_refund = 21;
+    optional OrderRefResponse order = 22;
+    repeated ReturnExchangeResponse exchanges = 23;
+    repeated ReturnHistoryResponse return_history = 24;
+    repeated ReturnAttachmentResponse attachments = 25;
+}
+
+message ShipmentLineItemConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated ShipmentLineItemEdgeResponse edges = 2;
+}
+
+message ShipmentLineItemEdgeResponse {
+    optional ShipmentLineItemResponse node = 1;
+    optional string cursor = 2;
+}
+
+message ShipmentLineItemResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string line_item_id = 3;
+    optional string shipment_id = 4;
+    optional string shipping_label_id = 5;
+    optional int32 quantity = 6;
+    optional LineItemResponse line_item = 7;
+    optional LotResponse lot = 8;
+    repeated ShippedLineItemLotResponse lots = 9;
+}
+
+message ShipmentResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string order_id = 3;
+    optional string user_id = 4;
+    optional string warehouse_id = 5;
+    optional string pending_shipment_id = 6;
+    optional AddressResponse address = 7;
+    optional string profile = 8;
+    optional bool picked_up = 9;
+    optional bool needs_refund = 10;
+    optional bool refunded = 11;
+    optional bool delivered = 12;
+    optional bool shipped_off_shiphero = 13;
+    optional bool dropshipment = 14;
+    optional bool completed = 15;
+    optional string created_date = 16;
+    optional ShipmentLineItemConnectionResponse line_items = 17;
+    repeated ShippingLabelResponse shipping_labels = 18;
+    optional WarehouseResponse warehouse = 19;
+    optional OrderRefResponse order = 20;
+    optional int32 total_packages = 21;
+    optional string ready_to_ship = 22;
+    optional string station_name = 23;
+    optional string customer_name = 24;
+    optional bool has_pack_vision_video = 25;
+}
+
+message ShippedLineItemLotResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string line_item_id = 3;
+    optional string lot_id = 4;
+    optional string lot_name = 5;
+    optional string lot_expiration_date = 6;
+    optional int32 quantity = 7;
+}
+
+message ShippingLabelResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string shipment_id = 4;
+    optional string order_id = 5;
+    optional string box_id = 6;
+    optional string box_name = 7;
+    optional string status = 8;
+    optional string tracking_number = 9;
+    optional string alternate_tracking_id = 10;
+    optional string order_number = 11;
+    optional string order_account_id = 12;
+    optional string carrier = 13;
+    optional string shipping_name = 14;
+    optional string shipping_method = 15;
+    optional string cost = 16;
+    optional string box_code = 17;
+    optional string device_id = 18;
+    optional bool delivered = 19;
+    optional bool picked_up = 20;
+    optional bool refunded = 21;
+    optional bool needs_refund = 22;
+    optional string profile = 23;
+    optional string partner_fulfillment_id = 24;
+    optional string full_size_to_print = 25;
+    optional string packing_slip = 26;
+    optional string warehouse = 27;
+    optional string warehouse_id = 28;
+    optional string insurance_amount = 29;
+    optional string carrier_account_id = 30;
+    optional string source = 31;
+    optional string created_date = 32;
+    optional string tracking_url = 33;
+    optional DimensionsResponse dimensions = 34;
+    optional LabelResourceResponse label = 35;
+    optional AddressResponse address = 36;
+    optional OrderRefResponse order = 37;
+    optional ShipmentLineItemConnectionResponse shipment_line_items = 38;
+    optional int32 package_number = 39;
+    optional string parcelview_url = 40;
+    optional string packing_photo_url = 41;
+    optional string packer_name = 42;
+    optional string packing_method = 43;
+    optional string tracking_status = 44;
+    optional bool in_shipping_container = 45;
+    optional string shipping_container_id = 46;
+    optional LastMileLabelResponse last_mile_labels = 47;
+    repeated LineItemSerialNumberResponse serial_numbers = 48;
+}
+
+message ShippingLinesResponse {
+    optional string title = 1;
+    optional string carrier = 2;
+    optional string method = 3;
+    optional string price = 4;
+}
+
+message StagedInventoryItemTypeResponse {
+    optional string line_item_id = 1;
+    optional string sku = 2;
+    optional int32 quantity = 3;
+    optional string case_type = 4;
+    optional string lot_id = 5;
+    optional string lot_name = 6;
+    optional string lot_expiration_date = 7;
+    optional string location_id = 8;
+    optional string location_name = 9;
+}
+
+message TotePickResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string sku = 3;
+    optional string created_at = 4;
+    optional string updated_at = 5;
+    optional string tote_id = 6;
+    optional int32 current = 7;
+    optional int32 picked_quantity = 8;
+    optional int32 quantity = 9;
+    optional string inventory_bin = 10;
+    optional LineItemRefResponse line_item = 11;
+    optional LocationResponse location = 12;
+    optional bool deducted = 13;
+}
+
+message WarehouseAddressResponse {
+    optional string name = 1;
+    optional string address1 = 2;
+    optional string address2 = 3;
+    optional string city = 4;
+    optional string state = 5;
+    optional string country = 6;
+    optional string zip = 7;
+    optional string phone = 8;
+}
+
+message WarehouseProductInboundConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated WarehouseProductInboundEdgeResponse edges = 2;
+}
+
+message WarehouseProductInboundEdgeResponse {
+    optional WarehouseProductInboundResponse node = 1;
+    optional string cursor = 2;
+}
+
+message WarehouseProductInboundResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string sku = 3;
+    optional string warehouse_id = 4;
+    optional string po_id = 5;
+    optional string purchase_order_line_item_id = 6;
+    optional string po_date = 7;
+    optional int32 quantity = 8;
+    optional int32 quantity_received = 9;
+    optional int32 quantity_rejected = 10;
+    optional int32 sell_ahead = 11;
+    optional string status = 12;
+}
+
+message WarehouseProductRefResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string sku = 4;
+    optional string warehouse_id = 5;
+    optional string warehouse_identifier = 6;
+    optional string price = 7;
+    optional string value = 8;
+    optional string value_currency = 9;
+    optional int32 on_hand = 10;
+    optional string inventory_bin = 11;
+    optional string inventory_overstock_bin = 12;
+    optional int32 reserve_inventory = 13;
+    optional int32 replenishment_level = 14;
+    optional int32 replenishment_max_level = 15;
+    optional int32 replenishment_increment = 16;
+    optional int32 reorder_amount = 17;
+    optional int32 reorder_level = 18;
+    optional int32 backorder = 19;
+    optional int32 allocated = 20;
+    optional int32 available = 21;
+    optional int32 non_sellable_quantity = 22;
+    optional int32 in_tote = 23;
+    optional bool custom = 24;
+    optional string customs_value = 25;
+    optional string created_at = 26;
+    optional string updated_at = 27;
+    optional int32 sell_ahead = 28;
+    optional bool active = 29;
+}
+
+message WarehouseProductResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string sku = 4;
+    optional string warehouse_id = 5;
+    optional string warehouse_identifier = 6;
+    optional string price = 7;
+    optional string value = 8;
+    optional string value_currency = 9;
+    optional int32 on_hand = 10;
+    optional string inventory_bin = 11;
+    optional string inventory_overstock_bin = 12;
+    optional int32 reserve_inventory = 13;
+    optional int32 replenishment_level = 14;
+    optional int32 replenishment_max_level = 15;
+    optional int32 replenishment_increment = 16;
+    optional int32 reorder_amount = 17;
+    optional int32 reorder_level = 18;
+    optional int32 backorder = 19;
+    optional int32 allocated = 20;
+    optional int32 available = 21;
+    optional int32 non_sellable_quantity = 22;
+    optional int32 in_tote = 23;
+    optional bool custom = 24;
+    optional string customs_value = 25;
+    optional string created_at = 26;
+    optional string updated_at = 27;
+    optional int32 sell_ahead = 28;
+    optional bool active = 29;
+    optional WarehouseResponse warehouse = 30;
+    optional ProductRefResponse product = 31;
+    optional WarehouseProductInboundConnectionResponse inbounds = 32;
+    optional ItemLocationConnectionResponse locations = 33;
+}
+
+message WarehouseRelationshipResponse {
+    optional string from_name = 1;
+    optional bool pause_shipping = 2;
+}
+
+message WarehouseResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_id = 3;
+    optional string identifier = 4;
+    optional bool dynamic_slotting = 5;
+    optional string invoice_email = 6;
+    optional string invoice_note = 7;
+    optional string invoice_logo_url = 8;
+    optional string phone_number = 9;
+    optional string profile = 10;
+    optional string language = 11;
+    optional string manual_order_prefix = 12;
+    optional bool show_phone_on_invoice = 13;
+    optional bool only_pick_orders_with_required_ship_date_today_or_earlier = 14;
+    optional bool exclude_stock_from_available_to_sell = 15;
+    optional AddressResponse address = 16;
+    optional AddressResponse return_address = 17;
+    optional AddressResponse invoice_address = 18;
+    optional AddressResponse label_address = 19;
+    optional string company_name = 20;
+    optional string company_alias = 21;
+    optional bool active = 22;
+    optional ProductConnectionResponse products = 23;
+}
+
+message WholesaleLineItemResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional LineItemResponse line_item = 3;
+    optional string unit_of_measure = 4;
+    repeated StagedInventoryItemTypeResponse staged_inventory = 5;
+}
+
+message WholesaleLineItemsQuerySpecConnectionResponse {
+    optional PageInfoResponse pageInfo = 1;
+    repeated WholesaleLineItemsQuerySpecEdgeResponse edges = 2;
+    optional int32 total_count = 3;
+}
+
+message WholesaleLineItemsQuerySpecEdgeResponse {
+    optional WholesaleLineItemResponse node = 1;
+    optional string cursor = 2;
+}
+
+message WholesaleOrderResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string version = 3;
+    optional string fulfillment_flow = 4;
+    optional string shipping_option = 5;
+    optional int32 staging_location_id = 6;
+    optional string picking_flow = 7;
+    optional string outbound_progress = 8;
+    optional string pickup_date = 9;
+    optional string status = 10;
+    optional string status_message = 11;
+    optional string updated_at = 12;
+    optional string preparation_date = 13;
+    optional bool is_packed_externally = 14;
+    optional google.protobuf.Value packing_layout = 15;
+    optional string order_type = 16;
+    optional bool gs1_labels_required = 17;
+    optional string trading_partner_id = 18;
+    optional string trading_partner_name = 19;
+    optional string store_location_number = 20;
+    optional string store_address1 = 21;
+    optional string store_city = 22;
+    optional string store_country = 23;
+    optional string store_state = 24;
+    optional string store_zip = 25;
+    optional string distribution_center = 26;
+    optional string distribution_center_number = 27;
+    optional string purchase_order_type = 28;
+    optional string vendor = 29;
+    optional string vendor_id = 30;
+    optional string requested_delivery_date = 31;
+    optional string ship_not_before_date = 32;
+    optional string ship_no_later_than_date = 33;
+    optional string depositor_order_number = 34;
+    optional string department = 35;
+    optional string department_number = 36;
+    optional string customer_po_number = 37;
+    optional string division = 38;
+    optional string service_level = 39;
+    optional string internal_supplier_number = 40;
+    optional string terms_of_sale = 41;
+    optional string retailer_notes = 42;
+    optional string quote_number = 43;
+    optional string sales_requirement_code = 44;
+    optional google.protobuf.Value reference_fields = 45;
+    optional string order_id = 46;
+    optional OrderRefResponse order = 47;
+    repeated WholesaleShippingDetailsResponse wholesale_shipping_details = 48;
+    optional WholesaleLineItemsQuerySpecConnectionResponse wholesale_line_items = 49;
+}
+
+message WholesaleShippingDetailsResponse {
+    optional string id = 1;
+    optional int64 legacy_id = 2;
+    optional string account_number = 3;
+    optional string scac = 4;
+    optional string carrier = 5;
+    optional string shipping_method = 6;
+    optional string bill_of_lading = 7;
+    optional string cost = 8;
+    optional string trailer_number = 9;
+    optional string pro_number = 10;
+    optional string gs1_company_prefix = 11;
+    optional string courier = 12;
+}
+

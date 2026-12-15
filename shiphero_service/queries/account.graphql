@@ -1,0 +1,102 @@
+# 查询当前账户、客户和仓库信息。
+query GetAccount(
+  $analyze: Boolean
+) {
+  account(analyze: $analyze) {
+    request_id
+    complexity
+    data { ...AccountFields }
+  }
+}
+
+fragment WarehouseRelationshipFields on WarehouseRelationship {
+  from_name
+  pause_shipping
+}
+
+fragment AccountLotTrackingSettingsFields on AccountLotTrackingSettings {
+  is_active
+  priority
+  picking_disabled_period_in_days
+  verify_lot_when_packing
+  exclude_expired_quantity_from_available
+  lots_about_to_expire_email
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment AccountCustomerFields on Account {
+  id
+  legacy_id
+  email
+  username
+  status
+}
+
+fragment AccountCustomerEdgeFields on AccountEdge {
+  node { ...AccountCustomerFields }
+  cursor
+}
+
+fragment AccountCustomerPageFields on AccountConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...AccountCustomerEdgeFields }
+}
+
+fragment WarehouseAddressFields on Address {
+  name
+  address1
+  address2
+  city
+  state
+  country
+  zip
+  phone
+}
+
+fragment AccountWarehouseFields on Warehouse {
+  id
+  legacy_id
+  account_id
+  identifier
+  dynamic_slotting
+  company_name
+  company_alias
+  active
+  invoice_email
+  invoice_note
+  invoice_logo_url
+  phone_number
+  profile
+  language
+  manual_order_prefix
+  show_phone_on_invoice
+  only_pick_orders_with_required_ship_date_today_or_earlier
+  exclude_stock_from_available_to_sell
+  address { ...WarehouseAddressFields }
+  return_address { ...WarehouseAddressFields }
+  invoice_address { ...WarehouseAddressFields }
+  label_address { ...WarehouseAddressFields }
+}
+
+fragment AccountFields on Account {
+  id
+  legacy_id
+  email
+  username
+  status
+  dynamic_slotting
+  is_multi_warehouse
+  is_3pl
+  cycle_count_enabled
+  ship_backorders
+  warehouse_relationship { ...WarehouseRelationshipFields }
+  lot_tracking_settings { ...AccountLotTrackingSettingsFields }
+  customers { ...AccountCustomerPageFields }
+  warehouses { ...AccountWarehouseFields }
+}

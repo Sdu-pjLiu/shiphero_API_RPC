@@ -1,0 +1,54 @@
+# 按账单编号查询一页费用。
+query ListBillCharges(
+  $bill_id: String!
+  $sort: String
+  $before: String
+  $after: String
+  $first: Int
+  $last: Int
+  $analyze: Boolean
+) {
+  bill_charges(bill_id: $bill_id, analyze: $analyze) {
+    request_id
+    complexity
+    data(sort: $sort, before: $before, after: $after, first: $first, last: $last) { ...BillChargePageFields }
+  }
+}
+
+fragment PageInfoFields on PageInfo {
+  hasNextPage
+  hasPreviousPage
+  startCursor
+  endCursor
+}
+
+fragment BillChargeReferenceFields on BillChargeReference {
+  label
+  record_type
+  record_id
+}
+
+fragment BillChargeFields on BillCharge {
+  id
+  legacy_id
+  bill_id
+  category
+  type
+  label
+  description
+  quantity
+  rate
+  amount
+  occurred_at
+  charged_for { ...BillChargeReferenceFields }
+}
+
+fragment BillChargeEdgeFields on BillChargeEdge {
+  node { ...BillChargeFields }
+  cursor
+}
+
+fragment BillChargePageFields on BillChargeConnection {
+  pageInfo { ...PageInfoFields }
+  edges { ...BillChargeEdgeFields }
+}
