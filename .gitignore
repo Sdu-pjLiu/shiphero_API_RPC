@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+/db.sqlite3
+/db.sqlite3-*
+/postman/globals/workspace.globals.yaml
+.env
+.env.local
